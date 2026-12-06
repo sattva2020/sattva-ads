@@ -69,7 +69,7 @@ Render as Markdown (no code blocks around tables). Plans in the owner's language
 
 The official Google Ads MCP server can read search terms, keywords and metrics via GAQL [GOOGLE:DEV-MCP]; setup and safety in `google-ads-audit`. By default the server is "read and partial mutate" (assets, videos, labels); switch on its read-only setting so nothing is written. Negatives and keywords are added by a person. Record the date range of every number pulled.
 
-**Neighbour skills:** the plugin's start skill [meta-start](../meta-start/SKILL.md) (entry and routing) · [google-campaign-builder](../google-campaign-builder/SKILL.md) (uses the keyword plan; bids, budgets, bid-strategy moves) · [google-ads-copy](../google-ads-copy/SKILL.md) (one ad per ad group, policy) · [google-pmax](../google-pmax/SKILL.md) (PMax negatives, brand exclusions) · [google-ads-audit](../google-ads-audit/SKILL.md) · [google-tracking-ga4](../google-tracking-ga4/SKILL.md) (the primary conversion the gate depends on) · [google-remarketing](../google-remarketing/SKILL.md) (when Search hits its ceiling)
+**Neighbour skills:** the Google entry [google-start](../google-start/SKILL.md) (entry, routing, launch pipeline) · [google-campaign-builder](../google-campaign-builder/SKILL.md) (uses the keyword plan; bids, budgets, bid-strategy moves) · [google-ads-copy](../google-ads-copy/SKILL.md) (one ad per ad group, policy) · [google-pmax](../google-pmax/SKILL.md) (PMax negatives, brand exclusions) · [google-ads-audit](../google-ads-audit/SKILL.md) · [google-tracking-ga4](../google-tracking-ga4/SKILL.md) (the primary conversion the gate depends on) · [google-remarketing](../google-remarketing/SKILL.md) (when Search hits its ceiling)
 
 ## Files
 

@@ -65,7 +65,7 @@ Render as Markdown (no code blocks around tables).
 
 The official Google Ads MCP server can read conversion actions and conversion columns via GAQL, read-only [GOOGLE:DEV-MCP]; setup and safety in `google-ads-audit`. It does not upload offline conversions or change goals; uploads go through Data Manager. Record the date range of every number pulled.
 
-**Neighbour skills:** the plugin's start skill [meta-start](../meta-start/SKILL.md) (entry and routing) · [google-ads-audit](../google-ads-audit/SKILL.md) · [google-campaign-builder](../google-campaign-builder/SKILL.md) (uses the gate) · [google-pmax](../google-pmax/SKILL.md) · [google-remarketing](../google-remarketing/SKILL.md) · [google-keywords](../google-keywords/SKILL.md) · [google-ads-copy](../google-ads-copy/SKILL.md) · [meta-tracking](../meta-tracking/SKILL.md) (Meta side of the same sites)
+**Neighbour skills:** the Google entry [google-start](../google-start/SKILL.md) (entry, routing, launch pipeline) · [google-ads-audit](../google-ads-audit/SKILL.md) · [google-campaign-builder](../google-campaign-builder/SKILL.md) (uses the gate) · [google-pmax](../google-pmax/SKILL.md) · [google-remarketing](../google-remarketing/SKILL.md) · [google-keywords](../google-keywords/SKILL.md) · [google-ads-copy](../google-ads-copy/SKILL.md) · [meta-tracking](../meta-tracking/SKILL.md) (Meta side of the same sites)
 
 ## Files
 

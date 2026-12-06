@@ -45,6 +45,7 @@ or just ask: *"launch ads for <product> in Poland"*, *"audit our Meta ad account
 | meta-audiences-crm | `/sattva-ads:meta-audiences-crm` | Customer lists and lookalikes from CRM leads by product, stage and market; exclusions; GDPR |
 | meta-tracking | `/sattva-ads:meta-tracking` | Pixel, Conversions API, dedup, EMQ, data source categories and health-data restrictions — per site |
 | meta-creative | `/sattva-ads:meta-creative` | Briefs and ad copy, formats and safe zones, multi-language ads, health-policy copy review |
+| google-start | `/sattva-ads:google-start` | Google entry point: classifies the request and runs a Google Ads launch step by step (steps 0–13) with gates and approval |
 | google-campaign-builder | `/sattva-ads:google-campaign-builder` | Google Ads launch pipeline with gates: unit-economics verdict, campaign type choice (Search, brand, PMax, Demand Gen, Video, AI Max), precise-launch structure, geo, budgets, bid-strategy ladder, scaling, launch plan — built **paused** |
 | google-keywords | `/sattva-ads:google-keywords` | Keyword research, match types, ad group structure, negative-keyword protocol, search-terms review, multi-language keywords, AI Overviews impact |
 | google-pmax | `/sattva-ads:google-pmax` | Performance Max and AI Max for B2B leads: go / not-yet gate, asset groups, signals, negatives and brand exclusions, reports, lead-quality traps |
@@ -55,7 +56,7 @@ or just ask: *"launch ads for <product> in Poland"*, *"audit our Meta ad account
 
 Launch flow: `meta-start` → `meta-grill` → brief → `meta-tracking` → creative inventory (`meta-campaign-builder`) → audiences (`meta-audiences-crm`) → plan → copy (`meta-creative`) → approval → paused build → checks on days 3 / 5 / 7 (`meta-ads-audit`).
 
-Google launch flow: start skill → `google-campaign-builder` (decisions, economics gate) → `google-tracking-ga4` (tracking gate) → `google-keywords` → plan → `google-ads-copy` → approval → paused build → control days (`google-ads-audit`); `google-pmax` and `google-remarketing` only after their gates pass.
+Google launch flow: `google-start` → `google-campaign-builder` (decisions, economics gate) → `google-tracking-ga4` (tracking gate) → `google-keywords` → plan → `google-ads-copy` → approval → paused build → control days (`google-ads-audit`); `google-pmax` and `google-remarketing` only after their gates pass.
 
 Rules are based on Meta's and Google's official documentation and our own practice. Platform facts carry a source tag that links to the official page: `[META:…]` — Meta documentation; `[GOOGLE:…]` — Google Ads, GA4 and GTM help (checked 2026-12-06, [`docs/research/google-docs-check.md`](docs/research/google-docs-check.md)); `[RULE]` — the plugin's own heuristics. Google tags and URLs: [`google-source-map.md`](skills/google-ads-audit/references/google-source-map.md).
 
@@ -124,6 +125,6 @@ Independent project, not affiliated with, endorsed or sponsored by Meta Platform
 
 Плагин Claude Code для рекламы в Meta (Facebook / Instagram) и Google Ads для продавцов B2B-оборудования: опрос решений, бриф по странице товара, трекинг, разбор креативов, аудитории из CRM, план, тексты, создание кампании в кабинете **на паузе** и проверки на 3 / 5 / 7 день.
 
-Установка: `/plugin marketplace add sattva2020/sattva-ads`, затем `/plugin install sattva-ads@sattva-ads`. Начало: `/sattva-ads:meta-start` или запрос «запусти рекламу <товар> на Польшу».
+Установка: `/plugin marketplace add sattva2020/sattva-ads`, затем `/plugin install sattva-ads@sattva-ads`. Начало: `/sattva-ads:meta-start`, или `/sattva-ads:google-start` для Google Ads, или запрос «запусти рекламу <товар> на Польшу».
 
 Плагин универсальный: данных конкретного клиента в нём нет. Скиллы читают профиль `~/.claude/sattva-ads/profile.md`, если он есть; без него спрашивают у пользователя. Шаблон профиля — `profiles/example.md`. Meta Ads MCP и Google Ads MCP (только чтение) подключаются отдельно — команды и права выше. Ничего не включается, не удаляется и не меняет бюджет без явного «да» в чате.

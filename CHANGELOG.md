@@ -10,6 +10,7 @@ All notable changes to this plugin. Format: [Keep a Changelog](https://keepachan
 - `docs/research/google-docs-check.md` now holds 191 source tags (was 85).
 
 ### Added
+- google-start — entry point for Google Ads: routes the request to one google-* skill and runs the gated launch pipeline (decision interview in rounds, economics, tracking, landing, plan, approval, paused build, control days).
 - google-campaign-builder: landing-page check before spend.
 - google-keywords: competitor scan.
 

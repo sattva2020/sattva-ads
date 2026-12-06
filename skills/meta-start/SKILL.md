@@ -1,6 +1,6 @@
 ---
 name: meta-start
-description: "Entry point for any paid-ads task on Meta or Google Ads (Search, Performance Max, remarketing, YouTube via the google-* skills): sorts the request into one route and runs it — a new campaign launch (gated pipeline: decision interview, product brief, tracking gate, creatives inventory, CRM audiences, launch plan, copy, approval, PAUSED build, day 3/5/7 reviews), an account audit, a bad-day diagnosis, CRM audiences, a tracking check, copy review, creative production (renders with a CTA end card) or lead-route design. Use first when the user says 'launch ads', 'start a campaign', 'run Facebook/Instagram ads for <product>', 'запусти рекламу', 'запусти Google Ads', 'Google реклама', 'launch Google ads', 'с чего начать', 'what do I start with', or is unsure which sattva-ads skill fits."
+description: "Entry point for any paid-ads task on Meta or Google Ads (Search, Performance Max, remarketing, YouTube via the google-* skills): sorts the request into one route and runs it — a new campaign launch (gated pipeline: decision interview, product brief, tracking gate, creatives inventory, CRM audiences, launch plan, copy, approval, PAUSED build, day 3/5/7 reviews), an account audit, a bad-day diagnosis, CRM audiences, a tracking check, copy review, creative production (renders with a CTA end card) or lead-route design. Use first when the user says 'launch ads', 'start a campaign', 'run Facebook/Instagram ads for <product>', 'запусти рекламу', 'с чего начать', 'what do I start with', or is unsure which sattva-ads skill fits."
 argument-hint: "[launch|audit|bad-day|audiences|tracking|creative|lead-route] <product, market or request>"
 ---
 
@@ -21,7 +21,7 @@ The front door of the `sattva-ads` family. Each request gets exactly one route, 
 
 **Step 0 — platform.** Ask once: Meta, Google or both? Default from the profile `## Owner decisions` if set.
 - **Meta** → the Meta routes in the table below.
-- **Google** → route by intent: launch / campaign type / budget / bidding / scaling → [google-campaign-builder](../google-campaign-builder/SKILL.md) (owns the Google launch pipeline); keywords / negatives / search terms → [google-keywords](../google-keywords/SKILL.md); Performance Max / AI Max → [google-pmax](../google-pmax/SKILL.md); conversions / GTM / offline import / GA4 → [google-tracking-ga4](../google-tracking-ga4/SKILL.md); remarketing / audiences / Customer Match / YouTube → [google-remarketing](../google-remarketing/SKILL.md); ad copy / assets / images / video scripts / policy → [google-ads-copy](../google-ads-copy/SKILL.md); audit / bad day / troubleshooting / post-launch checks → [google-ads-audit](../google-ads-audit/SKILL.md).
+- **Google** → [google-start](../google-start/SKILL.md) (Google routing and launch pipeline).
 - **Both** → run each platform's pipeline as its own launch (one product × one market × one platform per work folder); share the tracking gate and CRM fields; one approval per platform.
 
 | Request | Route |

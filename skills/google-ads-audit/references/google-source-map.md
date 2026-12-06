@@ -224,4 +224,4 @@ Rules for every skill:
 | Audience strategy, RLSA, visual and YouTube remarketing, Demand Gen audiences, Customer Match, Health sensitive-category limits | `google-remarketing` | HC-7365594, HC-6379332, POL-6299717, HC-7476585, HC-13541369, HC-16902001, GA4-12800258, POL-16701855, POL-143465, HC-14509385 |
 | RSA and assets, display / Demand Gen creatives, video scripts, policy check (healthcare, unreliable claims), multi-language copy | `google-ads-copy` | HC-7684791, HC-9921843, HC-12073962, HC-2375416, HC-6079510, HC-6280012, HC-6340491, POL-176031, POL-15595718, POL-16257516, POL-15936857 |
 | Lead form assets and webhooks | `google-tracking-ga4` (data path) · `google-campaign-builder` (whether to use them) | HC-9423234, HC-16729613, HC-17051188 |
-| Entry and routing for a new request | the plugin's start skill `meta-start` | — |
+| Entry, routing and the step-by-step launch | `google-start` | — |

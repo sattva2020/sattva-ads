@@ -68,7 +68,7 @@ Render as Markdown (no code blocks around tables). Plans in the owner's language
 
 The official Google Ads MCP server can read campaigns, asset groups, search terms and metrics via GAQL; its only write tools cover assets and labels [GOOGLE:DEV-MCP]. Keep it read-only (setup in `google-ads-audit`); every setting change is made by a person. Record the date range of every number pulled.
 
-**Neighbour skills:** the plugin's start skill [meta-start](../meta-start/SKILL.md) (entry and routing) · [google-campaign-builder](../google-campaign-builder/SKILL.md) (type choice, Search ladder, budgets) · [google-tracking-ga4](../google-tracking-ga4/SKILL.md) (qualified-lead import the gate depends on) · [google-keywords](../google-keywords/SKILL.md) (Search side, exact keywords, shared negatives) · [google-ads-copy](../google-ads-copy/SKILL.md) (asset text, images, video, policy) · [google-remarketing](../google-remarketing/SKILL.md) (audience lists, Demand Gen) · [google-ads-audit](../google-ads-audit/SKILL.md) (account audit, source map)
+**Neighbour skills:** the Google entry [google-start](../google-start/SKILL.md) (entry, routing, launch pipeline) · [google-campaign-builder](../google-campaign-builder/SKILL.md) (type choice, Search ladder, budgets) · [google-tracking-ga4](../google-tracking-ga4/SKILL.md) (qualified-lead import the gate depends on) · [google-keywords](../google-keywords/SKILL.md) (Search side, exact keywords, shared negatives) · [google-ads-copy](../google-ads-copy/SKILL.md) (asset text, images, video, policy) · [google-remarketing](../google-remarketing/SKILL.md) (audience lists, Demand Gen) · [google-ads-audit](../google-ads-audit/SKILL.md) (account audit, source map)
 
 ## Files
 

@@ -9,7 +9,7 @@ argument-hint: "[launch|economics|type|plan|build|bidding|scale] <product, marke
 **Purpose.** Launch Google Ads only when the money works and the signal is clean: decide, prove the unit economics, prove tracking, then build exactly the approved plan, paused. Output: a launch plan the owner approves line by line, a unit-economics verdict, a type / bidding / geo / scaling recommendation, or a manual build checklist.
 
 **Use for:** whole launch pipeline · unit-economics (ROI) gate · campaign type choice · brand campaign · precise non-brand Search architecture and launch settings · geo and location options · budgets · bid strategy and the move to Smart Bidding · scaling a working campaign · launch plan and paused build checklist.
-**Not for:** conversion and CRM tracking design (`google-tracking-ga4`) · keyword lists, match types, negatives, search terms (`google-keywords`) · ad and asset copy, policy check (`google-ads-copy`) · Performance Max / AI Max build-out (`google-pmax`) · remarketing and Customer Match (`google-remarketing`) · audits, bad days, control-day checks (`google-ads-audit`) · Meta (`meta-campaign-builder`). Entry for a new user: the plugin's start skill `meta-start`.
+**Not for:** conversion and CRM tracking design (`google-tracking-ga4`) · keyword lists, match types, negatives, search terms (`google-keywords`) · ad and asset copy, policy check (`google-ads-copy`) · Performance Max / AI Max build-out (`google-pmax`) · remarketing and Customer Match (`google-remarketing`) · audits, bad days, control-day checks (`google-ads-audit`) · Meta (`meta-campaign-builder`). Entry for a new user: `google-start` (routing and the step-by-step launch).
 
 ## Inputs to ask for
 
@@ -75,7 +75,7 @@ Render as Markdown (no code blocks around tables).
 
 The official Google Ads MCP server can read campaigns, settings and metrics via GAQL; it has no campaign, budget or bid mutations [GOOGLE:DEV-MCP]. So the build is always the manual checklist; the MCP only verifies it afterwards. Setup and safety: `google-ads-audit`. Record the date range of every number pulled.
 
-**Neighbour skills:** the plugin's start skill [meta-start](../meta-start/SKILL.md) (entry and routing) · [google-tracking-ga4](../google-tracking-ga4/SKILL.md) (tracking gate) · [google-keywords](../google-keywords/SKILL.md) · [google-ads-copy](../google-ads-copy/SKILL.md) · [google-pmax](../google-pmax/SKILL.md) · [google-remarketing](../google-remarketing/SKILL.md) · [google-ads-audit](../google-ads-audit/SKILL.md) (control days, audits) · [meta-campaign-builder](../meta-campaign-builder/SKILL.md) (Meta side)
+**Neighbour skills:** the Google entry [google-start](../google-start/SKILL.md) (entry, routing, launch pipeline) · [google-tracking-ga4](../google-tracking-ga4/SKILL.md) (tracking gate) · [google-keywords](../google-keywords/SKILL.md) · [google-ads-copy](../google-ads-copy/SKILL.md) · [google-pmax](../google-pmax/SKILL.md) · [google-remarketing](../google-remarketing/SKILL.md) · [google-ads-audit](../google-ads-audit/SKILL.md) (control days, audits) · [meta-campaign-builder](../meta-campaign-builder/SKILL.md) (Meta side)
 
 ## Files
 
