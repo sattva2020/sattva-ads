@@ -46,7 +46,7 @@ Ask once via AskUserQuestion: `Route: <route> — <one-line reason>` (recommende
 | 3 | **Tracking gate**: primary conversion = qualified lead, import path | google-tracking-ga4 workflow C | gate report · 🔴 = no spend |
 | 4 | **Landing-page check** in the market language | [google-landing-check](../google-campaign-builder/references/google-landing-check.md) | verdict + top fixes · 🔴 = no spend |
 | 5 | **Type and architecture**: brand first, tight non-brand Search; AI Max off at creation | [google-campaign-types](../google-campaign-builder/references/google-campaign-types.md) | campaigns + ad groups in `plan.md` |
-| 6 | **Keywords and negatives**, bids ≤ allowed CPC | google-keywords | keyword map, negative lists |
+| 6 | **Keywords and negatives**, bids ≤ allowed CPC; keyword data and seeds from the site's SEO tool reused when it has them | google-keywords | keyword map, negative lists |
 | 7 | **Geo, budget, bidding** — budget written by the approver, never proposed by the skill [RULE] | [google-geo-bidding-scaling](../google-campaign-builder/references/google-geo-bidding-scaling.md) | rows in `plan.md` |
 | 8 | **Launch plan**, every row with its source | [google-launch-plan-template](../google-campaign-builder/references/google-launch-plan-template.md) | `plan.md` |
 | 9 | **Copy and assets** in the market language + policy check | google-ads-copy | copy rows in `plan.md` |

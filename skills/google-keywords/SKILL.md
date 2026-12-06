@@ -19,14 +19,15 @@ Read the client profile first (`~/.claude/sattva-ads/profile.md`: `## Business`,
 2. **What is not offered**: consumer version, rental, used, repair or parts, training, adjacent services. This list drives the negatives.
 3. Markets and languages; brand and product-line names; competitor brands and the owner's decision on bidding on them.
 4. Max CPC and target cost per qualified lead from the ROI math (`google-campaign-builder`). Without them, research runs but bid feasibility is "not assessable".
-5. Keyword Planner exports per market + language (the user runs them), with date and settings. An empty export for health-adjacent or very rare terms is a tool limit, not zero demand.
+5. Keyword Planner data per market + language, with date and settings: an export the user runs in the Google Ads UI, or an export from an SEO tool that pulls Keyword Planner data (research §3a). An empty result for health-adjacent or very rare terms is a tool limit, not zero demand.
 6. Existing account: keyword report with the Status column, search terms report (CSV, columns in [google-search-terms](references/google-search-terms.md) §2), negative lists and where they are applied, campaigns with bid strategy and primary conversions in the last 30 days.
 7. Sales vocabulary: words prospects use in first calls and emails (from sales or CRM notes, never raw exports).
+8. SEO keyword data, if the site has an SEO tool: the core / target queries of the landing page, Search Console queries the page already gets, and the tool's irrelevant-word list — seeds and negative candidates, research §3a.
 
 ## Workflows
 
 **A. Research (seed → semantic core)** — [google-keyword-research](references/google-keyword-research.md)
-1. Context, buyer types, not-offered list — §1; optional competitor scan — [google-competitor-scan](references/google-competitor-scan.md). 2. Seeds on intent axes — §2. 3. User runs Keyword Planner per market + language; stop until the CSV is back (empty for health or very rare terms → proceed with "no data", not zero) — §3. 4. Filter, cluster, pick core keywords, ask ≤ 5 "can you serve this?" questions — §4. 5. Ads in AI Overviews check — §5. 6. Other languages / markets — §6; health-word check — §7.
+1. Context, buyer types, not-offered list — §1; optional competitor scan — [google-competitor-scan](references/google-competitor-scan.md). 2. Seeds on intent axes — §2. 3. User runs Keyword Planner per market + language, or supplies an SEO-tool export with Planner data (§3a); stop until the data is back (empty for health or very rare terms → proceed with "no data", not zero) — §3. 4. Filter, cluster, pick core keywords, ask ≤ 5 "can you serve this?" questions — §4. 5. Ads in AI Overviews check — §5. 6. Other languages / markets — §6; health-word check — §7.
 
 **B. Structure and match types** — [google-match-structure](references/google-match-structure.md)
 1. Match type per keyword by bidding stage — §1–2. 2. Ad groups by intent — §4. 3. Campaign split, brand vs non-brand — §5–6. 4. After upload: status check (low search volume, auto-pause) — §8. Result: the keyword plan table.
@@ -50,7 +51,7 @@ Render as Markdown (no code blocks around tables). Plans in the owner's language
 
 ## Rules
 
-- Never invent search volumes, bids, conversions or match behaviour. Volumes come only from Keyword Planner or account data, with market and date; AI may propose words, never numbers [RULE].
+- Never invent search volumes, bids, conversions or match behaviour. Volumes come only from Keyword Planner (directly or through an SEO tool that names Google Ads as its source) or account data, with market and date; AI may propose words, never numbers [RULE].
 - Platform facts carry `[GOOGLE:…]` tags (tag → URL in `../google-ads-audit/references/google-source-map.md`); own heuristics carry `[RULE]`. Numeric thresholds are practitioner heuristics, not Google benchmarks; amounts in USD. Not in the docs sheet → "(not verified in Google docs)".
 - Precedence: Google docs for how matching works; `[RULE]` for which match type we allow when. Google recommends broad match with Smart Bidding and makes broad the default [GOOGLE:HC-7478529]; this skill keeps phrase + exact until conversion-based Smart Bidding is trained on qualified leads [RULE].
 - Judge keywords and search terms by qualified leads and cost per qualified lead, never by clicks, CTR or Quality Score; Quality Score is a diagnostic, "not an input in the ad auction" and not a KPI [GOOGLE:HC-6167118] [RULE].
@@ -73,7 +74,7 @@ The official Google Ads MCP server can read search terms, keywords and metrics v
 
 ## Files
 
-- `references/google-keyword-research.md` — core-keyword tests, intent axes for B2B seeds, Keyword Planner step and its gaps, filtering and clustering, ads in AI Overviews / zero-click, multi-language and multi-market, health words
+- `references/google-keyword-research.md` — core-keyword tests, intent axes for B2B seeds, Keyword Planner step and its gaps, keyword data from an SEO tool, filtering and clustering, ads in AI Overviews / zero-click, multi-language and multi-market, health words
 - `references/google-competitor-scan.md` — optional pre-launch competitor scan (own searches, Ads Transparency Center), output for copy
 - `references/google-match-structure.md` — match types (Google definitions), match type by bidding stage, broad-match gate, AI Max on the keyword side, ad groups, campaign split, brand vs non-brand, Quality Score, keyword status
 - `references/google-negatives.md` — how negatives match, levels and limits, list architecture, negative match types, three tests, cross-negatives, attach plan

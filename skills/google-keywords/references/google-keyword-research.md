@@ -50,6 +50,17 @@ Ask the AI for seeds per axis and per product, then cut. Examples are illustrati
 - Gaps: very rare keywords "aren't discoverable or forecastable", and sensitive categories such as health often return no ideas or forecast [GOOGLE:HC-7337243]. If the CSV is empty for those terms, record "no data (tool limit)", do not fill numbers, and carry on with sales vocabulary; check real demand in the search terms report after launch [RULE].
 - Stop and wait for the CSV. Never fill volumes from AI or memory [RULE].
 
+## 3a. Keyword data from an SEO tool [RULE]
+
+If the site already has an SEO tool or a keyword-data API, reuse it before asking the user to run Planner by hand.
+
+- **Counts as Planner data** when the export names Google Ads / Keyword Planner as the source, plus location, language and fetch date. Same reading as §3: volume is not split by language, rare and health-adjacent terms come back empty. Volumes the tool estimates from its own model (clickstream, SERP data) are "third-party estimate": show them, but do not use them for the demand test in §1.
+- **Cost columns:** name each column as the tool names it. Prefer top-of-page bid low / high when the export has them; a single "CPC" column is the tool's own figure, not a click price you can bid on.
+- **Freshness:** data older than 3 months, or from another location or language, is pulled again before the plan.
+- **Seeds:** the landing page's core / target queries and the Search Console queries it already gets are real searcher wording. They still pass the four tests in §1; informational SEO queries stay out of lead-gen Search (§5).
+- **Negatives:** the SEO tool's irrelevant-word list is a source of candidates, never a list to paste. Each word goes through the three tests in `google-negatives.md` §5: a word irrelevant for organic pages can be a buying word in ads, and the other way round.
+- **Organic rank is not a reason to drop a keyword.** Whether to pay for a query the site already ranks for is the owner's call, after search terms data.
+
 ## 4. Filter, cluster, choose [RULE]
 
 1. Drop: zero volume in the target market (but not "no data" for rare or health-adjacent terms, §3); wrong language; off-topic; consumer-only, jobs, training, DIY, free, used or rental terms when those are on the not-offered list. Put each dropped theme into the negatives input (`google-negatives.md` §3).

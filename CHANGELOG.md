@@ -13,6 +13,7 @@ All notable changes to this plugin. Format: [Keep a Changelog](https://keepachan
 - google-start — entry point for Google Ads: routes the request to one google-* skill and runs the gated launch pipeline (decision interview in rounds, economics, tracking, landing, plan, approval, paused build, control days).
 - google-campaign-builder: landing-page check before spend.
 - google-keywords: competitor scan.
+- google-keywords — keyword data from the site's SEO tool: an export that names Google Ads / Keyword Planner as its source counts as Planner data (location, language, date); the page's core / Search Console queries as seeds; the tool's irrelevant-word list as negative candidates through the three tests (research §3a). google-start step 6 reuses it.
 
 ## [0.6.1] — 2026-12-06
 
