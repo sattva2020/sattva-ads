@@ -18,13 +18,14 @@ Profile read: {date} · Account read: {screenshots / export / read-only MCP, dat
 | 1 Decisions | google-campaign-builder | D-list below | |
 | 2 Unit economics | google-campaign-builder | section below | |
 | 3 Tracking gate | google-tracking-ga4 | gate report {date} | |
-| 4 Type + architecture | google-campaign-builder | campaigns below | |
-| 5 Keywords + negatives | google-keywords | keyword map, lists | |
-| 6 Geo, budget, bidding | google-campaign-builder | campaigns below | |
-| 7 Copy + assets | google-ads-copy | ads below | |
-| 8 Approval | owner | "approve plan" {date} | |
-| 9 Paused build | owner / contractor | launch-log.md | |
-| 10 Control days | google-ads-audit | launch-log.md | |
+| 4 Landing check | google-campaign-builder | section below | |
+| 5 Type + architecture | google-campaign-builder | campaigns below | |
+| 6 Keywords + negatives | google-keywords | keyword map, lists | |
+| 7 Geo, budget, bidding | google-campaign-builder | campaigns below | |
+| 8 Copy + assets | google-ads-copy | ads below | |
+| 9 Approval | owner | "approve plan" {date} | |
+| 10 Paused build | owner / contractor | launch-log.md | |
+| 11 Control days | google-ads-audit | launch-log.md | |
 
 ## Decisions
 
@@ -57,12 +58,18 @@ Profile read: {date} · Account read: {screenshots / export / read-only MCP, dat
 
 Primary conversion: {action} · gate verdict {🟢/🟡/🔴} {date} · open warnings and fix dates: {…}
 
+## Landing check
+
+Verdict {🟢/🟡/🔴} {date} · URL {final URL} · top fixes (5–7) with owner and date: {…} · rows ⚠️/❌ from the checklist: {…}
+
 ## Account settings (once)
 
 | Setting | Value | Source | Status |
 |---|---|---|---|
 | Auto-apply recommendations | all off | [RULE] [GOOGLE:HC-10276359] | |
 | Primary / secondary actions | | google-tracking-ga4 | |
+| Channel prioritization (account default) | {Search partners / Display Network priority as planned} | [GOOGLE:HC-18385152] | |
+| Account level automated assets | off | [RULE] [GOOGLE:HC-7175034] | |
 | Negative keyword lists | {names, counts} | google-keywords | |
 | Account-level negatives | | google-keywords | |
 
@@ -73,12 +80,13 @@ Primary conversion: {action} · gate verdict {🟢/🟡/🔴} {date} · open war
 | Type | Search | types §1 | |
 | Reason to exist | brand / product × market × language | types §4 | |
 | Goal | primary action only | [GOOGLE:HC-9143218] | |
-| Networks | Search only; partners off; Display not added | types §5 | |
+| Networks | Search only; partners off; Display not added; channel priority checked | types §5 | |
 | Locations | {list} · exclusions {list} | bidding §1 | |
 | Location option | Presence | [GOOGLE:HC-1722038] | |
 | Ad language / landing language | | [GOOGLE:HC-1722078] | |
-| AI Max | off | types §5–6 | |
+| AI Max | off (pre-selected in new campaigns: unticked at creation, confirmed after save) | types §5–6 | |
 | Bid strategy | {Manual CPC / Target impression share + cap} | bidding §4 | |
+| Budget note | daily amount approved; one day can reach 2 × daily | [GOOGLE:HC-1704443] | |
 | Max CPC cap | ≤ allowed CPC | unit economics | |
 | Daily budget | | D# · bidding §3 | |
 | Negative lists attached | | google-keywords | |

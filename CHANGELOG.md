@@ -2,6 +2,17 @@
 
 All notable changes to this plugin. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.6.2] — 2026-12-06
+
+### Fixed
+- Google skills re-checked line by line against official Google help: AI Max and search partners on by default, channel prioritization (from 2026-10-15), Data Manager API for new offline-conversion integrations, no frequency cap or `{network}` in Demand Gen, broader Health category, read-only Google Ads MCP config.
+- Google "Health" sensitive-category rule in meta-creative widened: any physical or mental health, treatment, medical device or cosmetic procedure topic; no advertiser audiences; may apply to the whole domain.
+- `docs/research/google-docs-check.md` now holds 191 source tags (was 85).
+
+### Added
+- google-campaign-builder: landing-page check before spend.
+- google-keywords: competitor scan.
+
 ## [0.6.1] — 2026-12-06
 
 - Plugin icon `.claude-plugin/icon.png` (1024 × 1024).

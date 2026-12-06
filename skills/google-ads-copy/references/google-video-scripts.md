@@ -6,7 +6,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 
 Google video formats: skippable in-stream, non-skippable in-stream, bumper, in-feed, YouTube Shorts [GOOGLE:HC-6340491]. Video action campaigns can no longer be created and are upgraded to Demand Gen [GOOGLE:HC-15110871]; Demand Gen serves video on in-stream, in-feed and Shorts [GOOGLE:HC-13695777].
 
-Format durations and skip timing are not in the docs sheet (not verified in Google docs) — check the current spec before production. Script lengths below are this skill's targets [RULE]:
+Google's lengths [GOOGLE:HC-2375464]: skippable in-stream — skip after 5 s, no maximum (under 3 min recommended); non-skippable — 15–60 s depending on the subtype (the video-campaign page says "15 seconds or less" [GOOGLE:HC-6340491], so check the account); bumper — up to 6 s; in-feed — no maximum; Shorts — under 60 s recommended. Demand Gen video: 10–60 s, under 10 s does not run in-stream [GOOGLE:HC-17091672]. Viewers of non-skippable and bumper ads cannot be added to remarketing lists [GOOGLE:HC-2375464]; sitelinks in video show up to 4, on mobile only (check in the account). Script lengths below are this skill's targets [RULE]:
 
 | Format | Script target | Voiceover words (≈ 2.3 words / s) | Use |
 |---|---|---|---|
@@ -49,7 +49,8 @@ Never reuse a warm script for cold audiences or the reverse.
 - Own footage beats stock: 3–5 short real clips (product working, team, installation) make a template video credible.
 - No AI avatars or AI faces posing as staff, clients or experts; a synthetic voiceover over real footage is acceptable.
 - Captions on (many views are muted); check the captions word by word.
-- Upload ads to a separate advertising channel, visibility Unlisted, not made for kids (which visibility states can serve ads: not verified in Google docs). Title: plain product name; description: site link.
+- Upload ads to a separate advertising channel, visibility Unlisted (public or unlisted videos can serve ads [GOOGLE:HC-2375416]), not made for kids (the "made for kids" setting for ad videos: not verified in Google docs). Title: plain product name; description: site link.
+- Real footage with a synthetic voiceover, or AI-edited footage: set the AI label in the asset library; required when shown in the EEA, California and New York [GOOGLE:HC-17140115] [GOOGLE:POL-17257106]. End cards carry no fake buttons or arrows ("➜") [GOOGLE:POL-6020955].
 - Owner approves the script before production and the cut before upload.
 
 ## 5. Script hand-over format

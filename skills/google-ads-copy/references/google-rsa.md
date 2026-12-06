@@ -13,7 +13,8 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 - Double-width characters count as 2 [GOOGLE:HC-7684791].
 - Text that must appear in every ad has to be pinned to headline 1, headline 2 or description 1 [GOOGLE:HC-7684791].
 - Google: pinning "isn't recommended for most advertisers" and can affect Ad Strength [GOOGLE:HC-7684791].
-- How many headlines and descriptions show at once, and on which devices: (not verified in Google docs). Write so that any headline 1 + headline 2 (+ headline 3) and any description 1 + description 2 read as one message.
+- Up to 3 headlines show in the main position. Headline 1 and description 1 usually show; headline 2, headline 3 and description 2 "aren't guaranteed": on the Display Network headline 2 may be dropped, and description 2 may be cut when an image shows [GOOGLE:HC-7684791] [GOOGLE:HC-9566341]. Write so that any headline 1 + headline 2 (+ headline 3) and any description 1 + description 2 read as one message, and put the filter in headline 2 or description 1 and a call to action also in description 1.
+- Enhanced flexibility: unused headlines and descriptions can show as links in place of sitelinks; sensitive verticals are excluded from asset sharing [GOOGLE:HC-7684791]. Every pool line must also read well as a stand-alone link.
 - Fill all 15 headlines and 4 descriptions: the pinned pools need them [RULE].
 
 ## 2. How many RSAs per ad group
@@ -23,7 +24,9 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 
 ## 3. Pinning by role [RULE]
 
-Pin pools, not single lines: each position gets 4–5 interchangeable candidates, so Google still rotates inside a role but never puts a call to action where the answer to the search should be. (Pinning several assets to one position is how the ad editor works; the docs sheet does not describe it — not verified in Google docs.)
+Pin pools, not single lines: each position gets 4–5 interchangeable candidates, so Google still rotates inside a role but never puts a call to action where the answer to the search should be. Google itself suggests pinning 2–3 unique assets to one position rather than one [GOOGLE:HC-7684791]; lines in one pool must be really different, because near-identical lines on one position cost Ad Strength [GOOGLE:HC-9921843] (5 variants of the same keyword phrase count as one).
+
+Caveats: the roles headline 3 (next step) and description 2 (proof + call to action) may not show, so never leave the only call to action there. Pins are not respected when Final URL expansion is on [GOOGLE:HC-15910187]: the scheme works only with it off (§7).
 
 | Position | Role | Pool | Content |
 |---|---|---|---|
@@ -33,7 +36,7 @@ Pin pools, not single lines: each position gets 4–5 interchangeable candidates
 | Description 1 | Offer + qualifier | 2 | what is sold, to whom, the filter, the first step |
 | Description 2 | Proof + call to action | 2 | documented facts (installs, service area, training), one call to action |
 
-Departure from Google: Google prefers unpinned assets and the pinned set will often rate lower in Ad Strength [GOOGLE:HC-7684791] [GOOGLE:HC-9921843]; this skill accepts that (§6).
+Departure from Google: Google prefers unpinned assets and pinning can lower Ad Strength [GOOGLE:HC-7684791] [GOOGLE:HC-9921843]; this skill accepts that (§6).
 
 ## 4. Writing rules [RULE]
 
@@ -44,7 +47,9 @@ Departure from Google: Google prefers unpinned assets and the pinned set will of
 - Every number, certification, warranty, delivery time or client count comes from the owner; unknown → `{placeholder}` and a question.
 - No emoji, no all caps, no "!!!", no "best / #1 / leading" without a documented source.
 - No "cheap", "discount", "free" — except a free first step that really exists.
-- Keyword insertion: off at launch (it can put an awkward or health-related search term into the ad). Countdown: only with a real end date and a calendar note to remove it. Location insertion: only if the business serves that place. (Mechanics of these customizers: not verified in Google docs.)
+- Keyword insertion: off at launch; search queries that are not added as negatives can end up in the ad text, including awkward or health-related ones [GOOGLE:HC-10279006]. Countdown: only with a real end date and a calendar note to remove it. Location insertion: only if the business serves that place. (Mechanics of countdown and location insertion: not verified in Google docs.)
+- Editorial: no phone number in the ad text; avoid repeating the same words or phrases within one asset or across assets of a group [GOOGLE:POL-6021546]. If a disapproval cites repetition, vary the pool wording before anything else; check the current text of the policy in the account.
+- Price and offer lines ("from 5,000 € net", "free demo") must match the landing page exactly [GOOGLE:POL-6020955].
 
 ## 5. Qualifying copy for high-ticket B2B [RULE]
 
@@ -69,13 +74,15 @@ Departure from Google: Google prefers unpinned assets and the pinned set will of
 
 ## 6. Ad Strength is a non-goal
 
-- **Google's definition:** a feedback tool for the diversity of your assets; it "isn't used to calculate Ad Rank, Quality Score, or auction wins" and does not decide whether the ad can serve. Google reports that going from Poor to Excellent brings 15 % more conversions on average [GOOGLE:HC-9921843].
+- **Google's definition:** a feedback tool for the diversity of your assets; it "isn't used to calculate Ad Rank, Quality Score, or auction wins" and does not decide whether the ad can serve. Google reports that going from Poor to Excellent brings about 15 % more conversions on average for RSAs and sitelinks [GOOGLE:HC-9921843]. The number of sitelinks (6+, dynamic sitelinks included) is a key factor, and there is an "Incomplete" rating; with dynamic sitelinks off and fewer than 6 own sitelinks, Ad Strength falls — accept that as the price of control [GOOGLE:HC-9921843].
 - **Rule:** role-pinned, qualifying RSAs often show Poor or Average. Accept it; never add generic headlines, unpin, or drop qualifiers to move the meter. The measure is cost per qualified lead [RULE].
 - "Improve your ad strength" and "add headlines" recommendations: review by hand, never auto-apply; auto-apply is optional [GOOGLE:HC-10279006]; optimization score is a setup estimate, not a performance KPI [GOOGLE:HC-9061546].
 
 ## 7. AI Max and generated text
 
-- AI Max asset optimization = text customization + Final URL expansion, on by default once AI Max is on, each can be switched off; URL expansion requires text customization; controls include messaging restrictions and term exclusions for generated text and URL exclusions [GOOGLE:HC-15910187].
+- AI Max asset optimization = text customization + Final URL expansion, on by default once AI Max is on, each can be switched off; URL expansion requires text customization; controls include messaging restrictions and term exclusions for generated text and URL exclusions [GOOGLE:HC-15910187]. New Search campaigns can start with AI Max on: untick it at creation.
+- **Pinning and Final URL expansion:** with Final URL expansion on, pinning of RSA assets is not respected, so a pinned disclaimer or qualifier may not show [GOOGLE:HC-15910187]. From September 2026 campaigns with text customization (formerly automatically created assets) are moved to AI Max automatically [GOOGLE:HC-11259373]: in every campaign check whether AI Max or text customization is on, switch off what the owner did not approve, and record the date of the check. With dynamic business information on, AI Max can take or generate a logo [GOOGLE:HC-15910187].
+- If text customization is ever allowed: text guidelines and asset previews show generated lines before they run [GOOGLE:HC-11259373].
 - Rule: AI Max stays off at launch (`google-campaign-builder`). If the owner turns it on (`google-pmax`): text customization off for health-adjacent products; otherwise add messaging restrictions built from the profile's `## Compliance` restricted wording and §3 of [google-policy-check](google-policy-check.md), plus URL exclusions for every page that carries health claims [RULE].
 
 ## 8. Multi-language copy

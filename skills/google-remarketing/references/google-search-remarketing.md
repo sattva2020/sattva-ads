@@ -4,11 +4,12 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 
 ## 1. How it works
 
-- Audience lists on Search sit on top of keywords: Search audiences still need keywords [GOOGLE:HC-7365594]. An ad shows when a person on the list searches one of the keywords.
-- **Observation** = monitor and adjust bids without limiting reach; **Targeting** = show only to the list. Google's default on Search is Observation [GOOGLE:HC-7365594].
-- Smart Bidding sets bids itself and uses audience membership as one of its signals; manual audience bid adjustments matter on manual CPC (not verified in Google docs).
+- Audience lists on Search sit on top of keywords: Search audiences still need keywords [GOOGLE:HC-2701222]. An ad shows when a person on the list searches one of the keywords.
+- **Observation** = monitor and adjust bids without limiting reach; **Targeting** = show only to the list. Google recommends Observation on Search [GOOGLE:HC-7365594].
+- Smart Bidding sets bids itself and uses audience membership as one of its signals; manual audience bid adjustments are not supported with it and matter on manual CPC [GOOGLE:HC-7065882] [GOOGLE:HC-2732132] [GOOGLE:HC-7365594].
 - Customer Match on Search: Observation and exclusions for every compliant advertiser; Targeting only when eligible [GOOGLE:POL-6299717].
 - Adding or changing audiences does not trigger the Smart Bidding "Learning" status [GOOGLE:HC-13020501].
+- Minimum list size is 100 active users [GOOGLE:HC-7476585]; the RLSA article still quotes 1,000 cookies [GOOGLE:HC-2701222].
 
 ## 2. Strategy menu
 
@@ -43,4 +44,4 @@ Typical order for high-ticket B2B lead generation: S1 → S2 → S4 → S3; S5 o
 
 - P1 now (S1 plus one targeting strategy at most); P2 after 2–4 weeks; P3 when lists or conversion volume grow [RULE].
 - Built paused; the owner approves activation and budget [RULE].
-- List-based Search campaigns can take days to start serving (not verified in Google docs). No edits for 7 days except approval checks; first review after 7 days, then monthly [RULE].
+- New lists take 48–72 h to fill [GOOGLE:HC-7476585]; list-based Search campaigns can take days more to start serving (not verified in Google docs). No edits for 7 days except approval checks; first review after 7 days, then monthly [RULE].

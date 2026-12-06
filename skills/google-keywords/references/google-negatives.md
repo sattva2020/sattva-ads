@@ -4,8 +4,10 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 
 ## 1. How negatives match
 
-- Negatives do not match close variants or other expansions: a negative broad `flowers` blocks "red flowers" but not "red flower" [GOOGLE:HC-2453972]. List every plural, spelling and inflected form, per language [RULE].
-- Negative phrase blocks searches containing the words in that order; negative exact blocks only that exact search (standard definitions; not verified in Google docs).
+- Negatives do not match close variants or other expansions: a negative broad `flowers` blocks "red flowers" but not "red flower" [GOOGLE:HC-2453972]. Google accounts for casing and misspellings itself; you must list synonyms, singular and plural forms and inflected forms, per language [GOOGLE:HC-2453972] [RULE].
+- Spellings with diacritics are different negatives: café ≠ cafe. In DE, FR, PL and similar languages enter both forms (illustrative: `österreich` + `osterreich`, `zürich` + `zurich`) [GOOGLE:HC-2453972] [RULE].
+- The symbols `&` and `*` are allowed in negatives; `site:`, `-` and `OR` are ignored; words after the 16th in a query are not checked against negatives [GOOGLE:HC-2453972] [GOOGLE:HC-2472708].
+- Negative phrase blocks searches containing the words in that order; negative exact blocks only that exact search [GOOGLE:HC-2453972].
 - Blocked searches leave no trace you can review (not verified in Google docs), so over-blocking is invisible. That is why every negative passes the tests in §5 [RULE].
 
 ## 2. Levels and limits
@@ -15,7 +17,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 | Account-level negatives | all search and shopping inventory in Search, PMax, App, Shopping, Smart and Local campaigns; no close variants [GOOGLE:HC-11396330] | 1,000 per account [GOOGLE:HC-11396330] | universal junk wrong for every campaign, brand included [RULE] |
 | Negative keyword lists (shared) | the campaigns each list is applied to | 5,000 keywords per list; 20 lists per account [GOOGLE:HC-2453983] [GOOGLE:HC-6372658] | the main lists in §3 [RULE] |
 | Campaign | one campaign | 10,000 per campaign [GOOGLE:HC-6372658] | cross-negatives between campaigns (§6) [RULE] |
-| Ad group | one ad group | (not verified in Google docs) | cross-negatives between ad groups (§6) [RULE] |
+| Ad group | one ad group | (not verified in Google docs; the general limit on the limits page is 20,000 targeting items per ad group [GOOGLE:HC-6372658]) | cross-negatives between ad groups (§6) [RULE] |
 | PMax campaign-level | Search and Shopping inventory of that PMax; no close variants; lists shareable across PMax | 10,000 per campaign [GOOGLE:HC-15726455] [GOOGLE:HC-16127398] [GOOGLE:HC-14587068] | see `google-pmax` |
 
 - Account-level negatives also hit the brand campaign and PMax: never put a word that appears in a brand, product or positive keyword there [RULE].
@@ -33,6 +35,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 
 - Names in Latin script, no health words [RULE].
 - Build lists for each language separately; never translate a list without a native check [RULE].
+- Add accented and plain spellings for languages with diacritics (`NEG_geo_DE`: `österreich` and `osterreich`) [GOOGLE:HC-2453972] [RULE].
 
 ## 4. Match type of each negative [RULE]
 
@@ -51,16 +54,16 @@ Final question for every word: "Am I fine with nobody who types this ever seeing
 
 ## 6. Cross-negatives
 
-- **Between ad groups (same campaign):** when the search terms report shows queries landing in the wrong group, add the other group's golden keywords as **exact** negatives at ad-group level so the query reaches the most relevant ad [RULE]. Google already prefers an identical exact keyword and the more relevant ad group [GOOGLE:HC-7478529], so add cross-negatives only where the report shows wrong routing; never with broad [RULE].
+- **Between ad groups (same campaign):** when the search terms report shows queries landing in the wrong group, add the other group's core keywords as **exact** negatives at ad-group level so the query reaches the most relevant ad [RULE]. Google already prefers an identical exact keyword and the more relevant ad group [GOOGLE:HC-7478529], so add cross-negatives only where the report shows wrong routing; never with broad [RULE].
 - **Brand ↔ non-brand:** `NEG_brand` on non-brand campaigns [RULE].
 - **Between markets / languages:** `NEG_geo_<market>` per campaign; the same keyword in two campaigns of the same market and language makes them compete — avoid, or cross-negate in exact [RULE].
 - **Test vs proven campaign:** a keyword under test lives only in the test campaign; add it as an exact negative in the proven one while the test runs [RULE].
-- **Search vs PMax:** exact keywords identical to the query win over PMax; phrase, broad and PMax search themes share priority [GOOGLE:HC-7478529]. Keep brand in Search with PMax brand exclusions [GOOGLE:HC-15726455]; PMax negatives in `google-pmax`.
+- **Search vs PMax:** exact keywords identical to the query win over PMax; phrase, broad (AI Max included) and PMax search themes share priority only when each matches the query; otherwise the matching PMax theme wins, and a keyword can also lose traffic to PMax when the campaign is budget-limited, the keyword has "Low search volume" status or its ads are disapproved [GOOGLE:HC-7478529]. Keep brand in Search with PMax brand exclusions [GOOGLE:HC-14505308] (new Search brand lists need AI Max; without it `NEG_brand` is the only guard on non-brand Search, `google-match-structure.md` §6); PMax negatives in `google-pmax` [GOOGLE:HC-15726455].
 
 ## 7. Attach plan (pre-launch) [RULE]
 
 1. Inputs: final keyword plan, not-offered list, competitor decision, markets and languages.
-2. Generate per axis (§3) and per language; add all word forms; run §5; owner review.
+2. Generate per axis (§3) and per language; add synonyms, singular/plural and diacritic variants; run §5; owner review.
 3. Output the table (`List | Level | Negative | Match | Axis / reason | Tests 1-2-3`) + Block B.
-4. Every campaign in the build checklist names the lists it must carry; check after creation that each list is applied — a new campaign does not get lists by itself (not verified in Google docs).
+4. Every campaign in the build checklist names the lists it must carry; check after creation that each list is applied — a list works only on the campaigns it is applied to; only account-level negatives apply everywhere on their own [GOOGLE:HC-7102995] [GOOGLE:HC-2453983].
 5. Log date, list and count of every addition so a bad negative can be found and removed fast.

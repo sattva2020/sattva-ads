@@ -4,7 +4,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 
 ## 1. Why it matters
 
-- Smart Bidding optimises toward whatever is counted as a primary conversion; primary actions appear in "Conversions" and can drive bidding, secondary actions are observation-only ("All conversions") unless placed inside a custom goal [GOOGLE:HC-11461796].
+- Smart Bidding optimises toward whatever is counted as a primary conversion; primary actions appear in "Conversions" and can drive bidding, secondary actions are observation-only ("All conversions") unless placed inside a custom goal; primary actions not used for bidding may still help predictions [GOOGLE:HC-11461796].
 - So the primary action defines the customer Google will look for. A cheap, easy action as primary buys more of the cheap, easy people [RULE].
 - Bad setups are common: before any launch, list every existing conversion action with its role and source and remove ambiguity first [RULE].
 
@@ -27,6 +27,7 @@ Trigger: paid deals < 30/month **or** click → payment > 30 days [RULE]. Then:
 
 - **Primary = qualified lead**: a lead that sales confirms as a real prospect (right buyer type, real project, reachable) **within 24 hours** of arrival, recorded as a CRM status and imported with its click ID [RULE] [GOOGLE:HC-15081888].
 - **Not primary:** raw form submit (spam, students, competitors, job seekers inflate it); payment/won deal (too rare, too late); callback or messenger contact without qualification; phone-number clicks [RULE].
+- **Goal categories:** import lead stages under the **Qualified lead** and **Converted lead** goal categories (they replaced "imported leads"); Google names them best practice for imports, and the lead-funnel report and Smart Bidding behaviour depend on them. Usually bid to one stage; give each stage its own action [GOOGLE:HC-11459091] [GOOGLE:HC-10029210].
 - **Won deal with value:** import as a **secondary** action — it gives revenue reporting and a later path to value bidding without training on a slow, rare signal [RULE] [GOOGLE:HC-11461796].
 - **Guardrail:** once the bidder learns "qualified lead", the share of qualified leads that never buy can creep up. Track qualified → won per month and per campaign; if it falls for two consecutive months, tighten the qualification definition with sales before touching bids [RULE].
 - If ≥ 15% of revenue closes offline (here: almost all), offline import is mandatory, not optional [RULE].
@@ -39,13 +40,13 @@ Trigger: paid deals < 30/month **or** click → payment > 30 days [RULE]. Then:
 
 ### CRM stage → Google Ads conversion action (template)
 
-| CRM stage | Google action | Role | Source | Counting | Value |
-|---|---|---|---|---|---|
-| Form submitted | `web_lead` | secondary | Google tag via GTM | One | — |
-| Qualified by sales (≤ 24 h) | `qualified_lead` | **primary** | offline import | One | fixed expected value (optional, §7) |
-| Quote / demo held | `opportunity` | secondary (optional) | offline import | One | — |
-| Won | `deal_won` | secondary | offline import | One (Every if GBRAID/WBRAID only, §5) | deal value |
-| Disqualified, spam, duplicate | — | not uploaded | — | — | — |
+| CRM stage | Google action | Goal category | Role | Source | Counting | Value |
+|---|---|---|---|---|---|---|
+| Form submitted | `web_lead` | Submit lead form | secondary | Google tag via GTM | One | — |
+| Qualified by sales (≤ 24 h) | `qualified_lead` | Qualified lead | **primary** | offline import | One | fixed expected value (optional, §7) |
+| Quote / demo held | `opportunity` | Qualified lead or default | secondary (optional) | offline import | One | — |
+| Won | `deal_won` | Converted lead | secondary | offline import | One (Every if GBRAID/WBRAID only, §5) | deal value |
+| Disqualified, spam, duplicate | — | — | not uploaded | — | — | — |
 
 Names are examples; keep them neutral (no health words) and identical across sites [RULE]. Map the client's actual statuses in the profile `## CRM` → Stage mapping.
 
@@ -55,17 +56,18 @@ Names are examples; keep them neutral (no health words) and identical across sit
 - A campaign left on account defaults optimises toward **all** primary actions in those goals — the usual cause of "it optimises for calls and forms and page views at once" [RULE] [GOOGLE:HC-11461796].
 - Default for this setup: one goal with one primary (`qualified_lead`) at account level; campaign-specific goals only with a written reason [RULE].
 - Actions created from GA4 are secondary by default [GOOGLE:HC-2375435] — check they stay secondary.
+- **Calls from ads** are the opposite: once call reporting is on they join the Conversions column (primary) by themselves — check them whenever a call asset is added [GOOGLE:HC-6095882].
 
 ## 5. Counting
 
 - "One" = one conversion per ad click (Google's pick for leads); "Every" = for sales. Defaults: website, import and in-app actions start on **Every**, calls from ads and Analytics goals on One — so a lead action must be switched to One by hand [GOOGLE:HC-3438531].
-- Offline imports that use GBRAID/WBRAID need "Every" [GOOGLE:HC-15081888]. Then deduplicate in the CRM so each lead/stage is uploaded once [RULE].
+- Offline imports that use GBRAID/WBRAID need "Every": the API rejects them on a One action [GOOGLE:DEV-ADS-UPLOAD-ERRORS]. Then deduplicate in the CRM so each lead/stage is uploaded once [RULE].
 - Same identifier + conversion name + time is counted once on upload [GOOGLE:HC-10029210].
 
 ## 6. Windows and attribution
 
 - Click-through window: default 30 days, range 1–90, 7+ recommended; engaged-view 3 days; view-through 1 day [GOOGLE:HC-3123169].
-- `qualified_lead` (≤ 24 h after the lead) fits the 30-day default. `deal_won` should use 90 days, the import limit for GCLID [GOOGLE:HC-15081888]; whether an import later than the action's own window is rejected: (not verified in Google docs) — set the window to cover the delay to be safe [RULE].
+- `qualified_lead` (≤ 24 h after the lead) fits the 30-day default. `deal_won` should use 90 days, the import limit for GCLID [GOOGLE:HC-10029210]; an import whose click is older than the action's own window is rejected (EXPIRED_EVENT), so set the window to cover the delay [GOOGLE:DEV-ADS-UPLOAD-ERRORS].
 - Attribution: data-driven is the default for most actions; last click remains; first click, linear, time decay and position-based are no longer supported (upgraded to data-driven) [GOOGLE:HC-6259715]. Leave data-driven unless the owner decides otherwise [RULE].
 
 ## 7. Values
@@ -76,4 +78,4 @@ Names are examples; keep them neutral (no health words) and identical across sit
 
 ## 8. Changing the primary later
 
-A significant goal or conversion-action change starts a "Learning" status (never more than 7 days); after a goal change allow 1–2 conversion cycles before judging [GOOGLE:HC-13020501]. New enhanced-conversions-for-leads actions should run as secondary for 2–3 weeks before promotion [GOOGLE:HC-16782203]. Promote only with the owner's yes, and note the date in the change log [RULE].
+A significant goal or conversion-action change starts a "Learning" status (never more than 7 days); after a goal change allow 1–2 conversion cycles before judging [GOOGLE:HC-13020501]. New enhanced-conversions-for-leads actions should run as secondary for 2–3 weeks before promotion, with daily uploads for 1–2 conversion cycles [GOOGLE:HC-16782203] [GOOGLE:HC-10029210]. Promote only with the owner's yes, and note the date in the change log [RULE].

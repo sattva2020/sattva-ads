@@ -18,10 +18,10 @@ Each ✗ becomes a finding with evidence. Missing data is "not assessable", neve
 
 | # | Check | Pass when | Sev. | Ref |
 |---|---|---|---|---|
-| A1 | Auto-apply recommendations | every type off | High | §2 [GOOGLE:HC-10276359] |
-| A2 | No bulk-applied recommendations | change history of the last 90 days shows no bulk recommendation applies, or each was reviewed | High | §2 [RULE] |
+| A1 | Auto-apply recommendations | every type off; if one is on, name it and check who enabled it and when (History tab, Change history); types that widen reach (search partners, Display expansion, broad match, targeting expansion, Maximize clicks) are cross-checked with C1 and C4 | High | §2 [GOOGLE:HC-10276359] [GOOGLE:HC-10279006] |
+| A2 | No bulk-applied recommendations | change history of the last 90 days shows no bulk recommendation applies, or each was reviewed; read in the UI (Change history keeps 2 years), because `change_event` over MCP covers only 30 days | High | §2 [GOOGLE:HC-19888] [GOOGLE:DEV-CHANGE-EVENT] [RULE] |
 | A3 | Scores not used as targets | no change made "to raise Optimization score / Ad Strength"; reports to the owner do not show them as results | Low | §2 [GOOGLE:HC-9061546] [GOOGLE:HC-9921843] |
-| A4 | Access and billing | owner is admin; no former contractors; payer = advertiser entity | Medium | §5 [RULE] |
+| A4 | Access and billing | owner is admin and at least 2 admins exist; contractors have Standard, auditors Read-only; no former contractors; payer = advertiser entity | Medium | §5 [GOOGLE:HC-9978556] [RULE] |
 | A5 | Change discipline | ≤ 1–2 unrelated changes per campaign per week; steps ≤ 20% | Medium | [google-post-launch.md](google-post-launch.md) §3 [RULE] |
 
 **B. Tracking link** — run the gate of `google-tracking-ga4`; do not repeat it here
@@ -31,16 +31,16 @@ Each ✗ becomes a finding with evidence. Missing data is "not assessable", neve
 | B1 | Tracking gate | 🟢 (🟡 = Medium finding per warning) | Critical if 🔴 with spend | `google-tracking-ga4` gate |
 | B2 | Primary conversion | one primary action in the goal each campaign uses; it is a lead or qualified lead, not a page view or click | Critical | [GOOGLE:HC-11461796] [GOOGLE:HC-4677036] |
 | B3 | Ads vs CRM | Google Ads primary conversions within 80–120% of CRM leads from paid Google clicks for the same window | High | [RULE] |
-| B4 | Offline import | qualified-lead uploads ran in the last 7 days with match counts | High | [GOOGLE:HC-15081888] |
+| B4 | Offline import | qualified-lead uploads ran in the last 7 days with match counts [RULE]; each upload is inside the click-ID window (90 days for GCLID imports, 63 days for enhanced conversions for leads); lead-qualification delays longer than the window are flagged | High | [GOOGLE:HC-15081888] [RULE] |
 
 **C. Campaign settings** (per campaign) — hygiene §3
 
 | # | Check | Pass when | Sev. | Ref |
 |---|---|---|---|---|
-| C1 | Networks | search partners off (or a measured test); Display not added / Low priority | High | [GOOGLE:HC-9510373] [GOOGLE:HC-7193800] |
+| C1 | Networks | search partners off (they are on by default; or a measured test); Display not added / Low priority; channel priority checked at account level and in each campaign | High | [GOOGLE:HC-1722047] [GOOGLE:HC-9510373] [GOOGLE:HC-7193800] |
 | C2 | Location option | Presence; exclusions in place | Medium | [GOOGLE:HC-1722038] |
 | C3 | Language | ads and landing page in one market language | Medium | [GOOGLE:HC-1722078] |
-| C4 | AI Max, broad match, auto-created assets | off, or an owner-approved test with a review date | High | [GOOGLE:HC-15910187] [GOOGLE:HC-7478529] |
+| C4 | AI Max, broad match, text customization, account-level automated assets | AI Max status read for every Search campaign (campaigns with former automatically created assets were moved to AI Max from September 2026); all off, or an owner-approved test with a review date; account-level automated assets (Assets → Account level automated assets → Advanced settings) off | High | [GOOGLE:HC-15910187] [GOOGLE:HC-16738708] [GOOGLE:HC-7175034] [GOOGLE:HC-7478529] |
 | C5 | Bid strategy fits the ladder | Manual CPC until ≥ 30 primary conversions in 30 days; Smart Bidding trained on the agreed primary; no Maximize clicks on lead campaigns | High | `google-campaign-builder` [GOOGLE:HC-7065882] [GOOGLE:HC-6167148] |
 | C6 | Budget vs data | a campaign that should learn is not starved; a campaign on AI Max is not limited by budget | Medium | [GOOGLE:HC-15909989] |
 | C7 | Brand vs non-brand | separate campaigns; brand terms do not inflate non-brand results | Medium | `google-keywords` [RULE] |
@@ -58,11 +58,11 @@ Each ✗ becomes a finding with evidence. Missing data is "not assessable", neve
 
 | # | Check | Pass when | Sev. | Ref |
 |---|---|---|---|---|
-| E1 | Policy status | no disapproved or limited ads, assets or landing pages | Critical if serving is blocked | [GOOGLE:POL-176031] [GOOGLE:POL-15936857] |
+| E1 | Policy status | no disapproved ads, assets or landing pages; every "Eligible (limited)" status is explained (limited means it serves with restrictions by location, device, age or certification; a Healthcare label can be correct, a wrong one is appealed in Policy manager) | Critical if serving is blocked | [GOOGLE:POL-9338593] [GOOGLE:POL-176031] [GOOGLE:POL-15936857] |
 | E2 | Health claims | no cure, treatment or guaranteed-result wording; testimonials with results carry a "results vary" disclaimer | High | [GOOGLE:POL-15936857] |
 | E3 | RSA coverage | ≥ 1 RSA per ad group with ≥ 8 distinct headlines; pins only where text must always show | Low | [GOOGLE:HC-7684791] [RULE] |
 | E4 | Assets | ≥ 4 sitelinks, callouts, structured snippets live | Low | [GOOGLE:HC-2375416] [GOOGLE:HC-12073962] |
-| E5 | Message match | search term, headline and landing page speak to the same buyer and offer; price signal present for high-ticket | Medium | [RULE] |
+| E5 | Message match | search term, headline and landing page speak to the same buyer and offer; price signal present for high-ticket; the landing first screen says what, for whom and the benefit, with one main action, a short form and trust proof (reviews, client logos, certificates, real photos); full list: [google-landing-check.md](../../google-campaign-builder/references/google-landing-check.md) | Medium | [RULE] |
 
 **F. PMax and AI Max** (only if present) — `google-pmax`
 
@@ -76,7 +76,7 @@ Each ✗ becomes a finding with evidence. Missing data is "not assessable", neve
 
 | # | Check | Pass when | Sev. | Ref |
 |---|---|---|---|---|
-| G1 | Suitability | content exclusions and placement exclusion list applied | Medium | hygiene §4 (not verified in Google docs) |
+| G1 | Suitability | inventory type, sensitive-content and content-type exclusions and excluded placements applied at account level (also reach search partners) | Medium | hygiene §4 [GOOGLE:HC-12764663] [GOOGLE:HC-7331110] |
 | G2 | Audiences allowed | no advertiser-curated audiences on Health-category ads | Critical | [GOOGLE:POL-16701855] [GOOGLE:POL-143465] |
 | G3 | Targeting scope | remarketing campaigns use only own lists; optimized targeting off where it widens beyond them | Medium | [GOOGLE:HC-13541369] [RULE] |
 | G4 | Judged correctly | view-through conversions read next to click conversions; CRM leads checked | Low | [GOOGLE:HC-3123169] [RULE] |

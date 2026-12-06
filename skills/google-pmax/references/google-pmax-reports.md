@@ -18,13 +18,14 @@ Qualified leads lag by the click → qualified delay; never judge the last delay
 - Google warns that channel-level ROI can mislead and says to judge the campaign's ROI [GOOGLE:HC-16279166]. Use the channel view to spot where spend goes, and the CRM to judge quality [RULE].
 - Read per channel: cost share, PMax-reported conversions, and — via `src` and CRM — leads, qualified leads, junk share [RULE].
 - Warning signs [RULE]: Display/YouTube take > 50 % of cost with qualified leads mostly from Search inventory; a sudden jump of conversions on one channel without a rise in CRM qualified leads; most cost on video while no real video was supplied (auto-made video).
-- Levers, in order: fix the conversion definition (gate G1) → replace weak or auto-made creative (`google-ads-copy`) → tighten signals → lower budget. A tighter Target CPA alone is not a fix (gate §4) [RULE].
+- Placements: review the placements report weekly; add junk sites and apps to the account exclusion list, tighten content-keyword exclusions, and where available set Display network and search partners to Low priority [GOOGLE:HC-14587068] [GOOGLE:HC-18385152] [RULE]. YouTube cannot be switched off alone; defend it with a real video and the conversion definition.
+- Levers, in order: fix the conversion definition (gate G1) → placement exclusions and channel priority → replace weak or auto-made creative (`google-ads-copy`) → tighten signals → lower budget. A tighter Target CPA alone is not a fix (gate §4) [RULE].
 
 ## 3. Search terms report and insights
 
 - PMax has a search terms report (data from March 2023; no store visits or sales columns) and search terms insights, also available for Search and Shopping [GOOGLE:HC-16327396].
 - Review it with the steps of `google-keywords` (search-terms reference): classify each term as target, wrong buyer, not offered, B2C procedure, jobs, competitor, brand [RULE].
-- Act through: campaign-level PMax negatives / the shared PMax list (no close variants — list every form) [GOOGLE:HC-15726455]; brand exclusions for own-brand variants and misspellings [GOOGLE:HC-14505308]; account-level negatives only for junk that is wrong everywhere [GOOGLE:HC-11396330] [RULE].
+- Act through: campaign-level PMax negatives / the shared PMax list (no close variants — list every form) [GOOGLE:HC-14587068] [GOOGLE:HC-15726455]; brand exclusions for own-brand variants and misspellings [GOOGLE:HC-14505308]; account-level negatives only for junk that is wrong everywhere [GOOGLE:HC-11396330] [RULE].
 - Good non-brand terms that convert in PMax but have no Search keyword: candidates for a Search exact keyword (`google-keywords`), so Search takes priority next time [GOOGLE:HC-7478529] [RULE].
 
 ## 4. Lead quality by source [RULE]

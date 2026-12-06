@@ -1,6 +1,6 @@
 # Unit economics gate (allowed cost per lead and per click, verdict)
 
-All rules here are `[RULE]` (own method); the only platform inputs are search volume and bid ranges from Google's Keyword Planner, whose columns are not covered by the plugin's docs sheet (not verified in Google docs). Numeric thresholds are practitioner heuristics, not Google benchmarks. Show every formula with the owner's numbers substituted; label every assumed value ⚠️.
+All rules here are `[RULE]` (own method); the only platform inputs are search volume and bid ranges from Google's Keyword Planner [GOOGLE:HC-3022575]. Numeric thresholds are practitioner heuristics, not Google benchmarks. Show every formula with the owner's numbers substituted; label every assumed value ⚠️.
 
 ## 1. Inputs and definitions
 
@@ -28,10 +28,10 @@ If the owner already set a target cost per qualified lead (profile or D#), compa
 
 ## 3. Market check
 
-- **Market CPC** = for the planned keywords, average of (low + high top-of-page bid) / 2, weighted by monthly searches (Keyword Planner export for the exact market and language; not verified in Google docs). At least 5 keywords with bid data; fewer → ⏸️ ask for a new export.
+- **Market CPC** = for the planned keywords, average of (low + high top-of-page bid) / 2, weighted by monthly searches (Keyword Planner export for the exact market and language). The two columns are bids, roughly the 20th and 80th percentile of the past 30 days' bids for that location and network, not what clicks cost; real CPC is often below the maximum bid, so this market CPC is a conservative (high) estimate [GOOGLE:HC-3022575]. At least 5 keywords with bid data; fewer → ⏸️ ask for a new export.
 - **CPC ratio** = allowed CPC / market CPC.
 - **Clicks needed** = monthly budget / market CPC.
-- **Clicks available** = monthly searches of the planned keywords × assumed click share (default 5 %, scenarios 2 / 5 / 10 %; qualifying ad text lowers it) ⚠️.
+- **Clicks available** = monthly searches of the planned keywords × assumed click share (default 5 %, scenarios 2 / 5 / 10 %; qualifying ad text lowers it) ⚠️. Keyword Planner's average monthly searches is a rounded exact-match figure [GOOGLE:HC-3022575] (check in the account), so for phrase-match keywords it understates reach; say so next to the number [RULE].
 - **Volume ratio** = clicks available / clicks needed.
 - **Demand trend:** last 12 months (5 years for slow-buying, high-ticket products) — flat, rising or falling.
 

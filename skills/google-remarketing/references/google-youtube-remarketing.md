@@ -1,6 +1,6 @@
 # YouTube remarketing: In-Stream, In-Feed, Shorts
 
-Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ads-audit/references/google-source-map.md`). `[RULE]` = this plugin's practitioner heuristic. Numeric thresholds are practitioner heuristics, not Google benchmarks; amounts in USD. Gate (`google-remarketing-gate.md`) must be 🟢; for sensitive-category ads Demand Gen is generally limited to YouTube with predefined Google audiences, which is not remarketing [GOOGLE:POL-143465].
+Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ads-audit/references/google-source-map.md`). `[RULE]` = this plugin's practitioner heuristic. Numeric thresholds are practitioner heuristics, not Google benchmarks; amounts in USD. Gate (`google-remarketing-gate.md`) must be 🟢; for sensitive-category ads Demand Gen is generally limited to YouTube and Discover with predefined Google audiences, which is not remarketing [GOOGLE:POL-143465].
 
 ## 1. Campaign type
 
@@ -11,12 +11,12 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 ## 2. Architecture
 
 - One warm audience set (the same lists as visual remarketing) and **one Demand Gen campaign per placement**: In-Stream, In-Feed, Shorts. Mixed placements let spend drift to the cheapest inventory (often Shorts) and hide which placement works [RULE].
-- Restrict the placement wherever the UI allows it: channel selection at ad group level and the video ad's format setting (UI details not verified in Google docs).
+- Restrict the placement wherever the UI allows it: channel controls are set at ad group level, and a video can be tied to a format through creative preferences [GOOGLE:HC-15973205] [GOOGLE:HC-15110871]. Google's own recommendation is "All Google channels"; one placement per campaign is this plugin's choice for clean budgets and reading [RULE].
 - Order [RULE]:
   1. **In-Stream** first — the most predictable for warm viewers.
   2. **In-Feed** once In-Stream delivers: copy the campaign and switch the placement; same video.
   3. **Shorts** only when both bring qualified leads and budget allows; business buyers rarely decide while scrolling Shorts.
-- Settings = visual checklist (`google-visual-remarketing.md` §3): qualified-lead goal, Maximize conversions without a target, own lists only, optimized targeting off, TV screens off, automatic assets off, no extra assets. Demand Gen minimum USD 5/day [GOOGLE:HC-13695777].
+- Settings = visual checklist (`google-visual-remarketing.md` §3): qualified-lead goal, Maximize conversions without a target, own lists only, optimized targeting off in every ad group, TV screens off, automatic assets off, no extra assets, static source label. No frequency cap exists in Demand Gen (§5 there). Demand Gen minimum USD 5/day [GOOGLE:HC-13695777].
 - After publishing: check after 24 h that impressions started, then no edits for 7–14 days — budget, lists, video and bidding stay as they are [RULE].
 - This warm setup is never reused for cold video prospecting, which needs other audiences, scripts and budgets (`google-campaign-builder`) [RULE].
 
@@ -30,7 +30,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
   4. **One CTA.**
 - Take objections from CRM loss reasons and sales calls, not guesses [RULE].
 - No pattern-interrupt hooks ("stop scrolling") for warm viewers [RULE].
-- Length: horizontal 16:9 of about 60–120 s for In-Stream and In-Feed; vertical 9:16 of up to 60 s for Shorts (Shorts length limit not verified in Google docs) [RULE].
+- Length: horizontal 16:9 of about 60–120 s for In-Stream and In-Feed; vertical 9:16 for Shorts: Google accepts up to 3 min and plays the first 60 s in the feed; keep it under 60 s [GOOGLE:HC-16041697] [RULE]. Video under 10 s does not serve in Demand Gen in-stream; Google advises over 15 s [GOOGLE:HC-17141078].
 - Voice-over and on-screen text are ad content: healthcare and unreliable-claims rules apply; no health outcomes, only business numbers [GOOGLE:POL-176031] [GOOGLE:POL-15936857].
 - One script with a long and a vertical cut; more scripts only when each closes a different objection [RULE].
 - Writing the script and the policy check → `google-ads-copy`.
@@ -39,6 +39,6 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 
 - A simple text-to-video tool is enough for warm viewers; 3–5 short clips of your own (product at client sites, team, installation) beat any stock library. No AI avatars [RULE]. Tool choice is the user's.
 - Make the 16:9 version first, then duplicate and re-frame it to 9:16, replacing shots that don't fit vertical [RULE].
-- Upload to a separate, ads-only YouTube channel owned by the business, never the main channel; visibility **Unlisted**, not made for kids. Private videos cannot serve as ads and Public ones appear on the channel (not verified in Google docs).
+- Upload to a separate, ads-only YouTube channel owned by the business, never the main channel; visibility **Unlisted**, not made for kids. Private videos cannot serve as ads [GOOGLE:HC-6055025]; Unlisted ads show no channel logo or name [GOOGLE:POL-10249050]; Public videos appear on the channel (YouTube behaviour, not in Google Ads docs).
 - Title = plain product or service name; description = site link; the thumbnail matters little for warm in-stream viewers [RULE].
-- Link the business's channel to Google Ads to build viewer lists (`google-audiences.md` §1).
+- Link the business's channel to Google Ads to build viewer lists; bumper and non-skippable in-stream viewers cannot be added, and the video must run at least 11 s (`google-audiences.md` §1) [GOOGLE:HC-2545661].

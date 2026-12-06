@@ -13,33 +13,35 @@ Sitelinks + callouts + structured snippets in every Search campaign; image asset
 
 | Asset | Google spec | This skill |
 |---|---|---|
-| Sitelinks | at least 2 to show; at least 4 active recommended, 6+ with descriptions for high-volume campaigns; up to 6 shown [GOOGLE:HC-2375416] [GOOGLE:HC-12073962] | 4–6, each with both description lines, each to a real page that answers a buying question: models / specs, case studies, financing or leasing (only if offered), certifications, service and warranty, demo request. Not "About us" or "Contact". Text ≤ 25 and descriptions ≤ 35 characters (not verified in Google docs — follow the UI counter) |
+| Sitelinks | at least 2 to show; at least 4 active recommended, 6+ with descriptions for high-volume campaigns; up to 6 shown on desktop, up to 8 on mobile (carousel); up to 20 per level; video and Demand Gen show up to 4 [GOOGLE:HC-2375416] [GOOGLE:HC-12073962] | 4–6, each with both description lines, each to a real page that answers a buying question: models / specs, case studies, financing or leasing (only if offered), certifications, service and warranty, demo request. Not "About us" or "Contact". Text ≤ 25 characters (12 if double-width) [GOOGLE:HC-2375416]; description length: no limit found in the pages checked, follow the UI counter. Rules [GOOGLE:POL-1054210]: no repeated link text, URL on the final URL's domain, no attention symbols (►, "!"); similar texts do not show together. Keep 6–8 for lead generation |
 | Callouts | up to 10 can show, 25 characters each [GOOGLE:HC-6079510] | 6–10 concrete, checkable facts: warranty term, installation included, staff training, service country, delivery time, certification held. No calls to action, no "high quality", "individual approach" |
-| Structured snippets | at least 3 values; aim for 4+ per header; up to 2 headers on desktop, 1 on mobile [GOOGLE:HC-6280012] | 1–2 headers (e.g. Models, Types) with 4+ real values each; header names come from Google's fixed list (not verified in Google docs) |
+| Structured snippets | at least 3 values; aim for 4+ per header; up to 2 headers on desktop, 1 on mobile [GOOGLE:HC-6280012] | 1–2 headers (e.g. Models, Types) with 4+ real values each; header names come from Google's fixed list (Models, Types, Service catalog …) [GOOGLE:HC-6280012] |
 | Images | at least 4 unique images, square and landscape [GOOGLE:HC-12073962] | real product photos only; rules in [google-image-creatives](google-image-creatives.md) §3 |
 | Business name, logo | — | optional; brand exactly as on the site |
 
-- Asset level: account level when every campaign shares the same pages; ad group level when a sitelink belongs to one product. (Available levels: not verified in Google docs — use what the UI offers.)
+- Asset level: account level when every campaign shares the same pages; ad group level when a sitelink belongs to one product. Sitelinks: account, campaign, ad group (asset group in PMax) levels; assets within one branch can show together. Callouts and structured snippets: an asset at a lower level blocks the higher-level ones, so a callout set on an ad group switches off the account callouts for that group [GOOGLE:HC-6079510] [GOOGLE:HC-6280012].
 - Every asset is copy: same language as the ad, same policy check, no health words in sitelink text, descriptions or URLs [RULE].
 
 ## 3. Asset types to leave off or gate [RULE]
 
 | Asset | Default | Why / condition to turn on |
 |---|---|---|
-| Lead form | off | form inside Google: minimal friction brings low-intent leads; leads are kept 60 days, manual CSV download covers only 30 days [GOOGLE:HC-9423234]. On only by owner decision, with the webhook into the CRM [GOOGLE:HC-16729613] and qualification by sales |
+| Lead form | off | form inside Google: minimal friction brings low-intent leads; leads are kept 60 days, manual CSV download covers only 30 days; not available in sensitive verticals, and Demand Gen and migrated Display campaigns do not support it [GOOGLE:HC-9423234] [GOOGLE:HC-17051545]. On only by owner decision, with the webhook into the CRM [GOOGLE:HC-16729613] and qualification by sales |
 | Call | off | the call skips the site, the form's qualifying fields and the click ID path to the CRM. On only by owner decision with call tracking set up in `google-tracking-ga4` (calls from ads count "One" by default [GOOGLE:HC-3438531]) |
 | Message | off | same reasons as call |
-| Location | off | only with a showroom or demo centre buyers actually visit |
+| Location | off | only with a showroom or demo centre buyers actually visit; also switch off automated location assets at account level (§4), or "Location off" does not hold |
 | Price | owner decision | "price on request" businesses: off; a "from {price}" line belongs in headline 2 as a filter instead |
-| Promotion | off | only a real, dated offer with an end date; never a permanent discount — it reprices a premium product |
+| Promotion | off | only a real, dated offer with an end date; never a permanent discount — it reprices a premium product; automated promotions (taken from the site) must be off at account level too (§4) |
 | App | off | no app |
 
 ## 4. Automatically created assets and generated text [RULE]
 
-- Google can generate assets from the site and the ads (for example sitelinks, callouts, snippets, images, headlines). Where the switches sit in the UI and which are on by default: not verified in Google docs — read the account-level asset settings in the current UI and record what you found.
-- Turn off every generated text and image asset; keep only assets the owner approved. Reasons: generated lines can lift health claims from site pages into the ad, link to off-target pages, and break the qualifying message.
+- Account-level automated assets: dynamic sitelinks, dynamic callouts, dynamic structured snippets, dynamic image assets, dynamic business information (name and logo), automated location assets, automated promotions (deals and offers taken from the website) and site visits. Google advises keeping them on [GOOGLE:HC-7175034] [GOOGLE:HC-6058574] [GOOGLE:HC-6098371]; this skill turns off every generated text, image, promotion and location asset [RULE].
+- Path (check in the current UI): Assets → Associations → ⋮ → Account level automated assets → ⋮ → Advanced settings → switch off each type and give a reason [GOOGLE:HC-7175034]. This is separate from the AI Max switches.
+- Reasons: dynamic callouts and snippets take phrases from the landing page, a direct route for health claims into the ad; automated promotions and location can show a discount or address the owner never approved; generated lines can link to off-target pages and break the qualifying message.
 - AI Max text customization and Final URL expansion are separate switches inside AI Max [GOOGLE:HC-15910187] → [google-rsa](google-rsa.md) §7.
 - Recommendations that add or change assets: review by hand, auto-apply off [GOOGLE:HC-10279006].
+- Ad Strength rewards 6+ sitelinks, dynamic ones included [GOOGLE:HC-9921843]; with them off, keep 6 own sitelinks if possible, else accept a lower rating ([google-rsa](google-rsa.md) §6).
 - Monthly: open the asset report, look for assets you did not create; pause them and note the date (never delete) — `google-ads-audit` checks this too.
 
 ## 5. Asset checklist
@@ -48,5 +50,5 @@ Sitelinks + callouts + structured snippets in every Search campaign; image asset
 - [ ] 6–10 callouts, every one checkable
 - [ ] 1–2 structured snippet headers, 4+ values each
 - [ ] Lead form, call, message, location, price, promotion, app: off, or the owner decision (D<n>) recorded
-- [ ] Generated assets and generated text off; what was found in the UI recorded with date
+- [ ] Account-level automated assets (incl. promotions and location) and generated text off; what was found in the UI recorded with date
 - [ ] Policy check passed; owner approval recorded

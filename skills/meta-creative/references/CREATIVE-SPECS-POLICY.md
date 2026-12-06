@@ -85,7 +85,7 @@ The ad review covers the destination too [META:HC-204798856225114] — a clean a
 2. Misleading claims: no miracle cures, no weight loss promised in a time frame or with little effort [GOOGLE:POL-15936857].
 3. Testimonials with specific results need a visible "results vary" disclaimer [GOOGLE:POL-15936857].
 4. Google may defer to local regulators on health claims — check each market separately [GOOGLE:POL-15936857].
-5. Ads about treating chronic conditions or about medical devices fall into the "Health" sensitive interest category: no remarketing, Customer Match or lookalike segments [GOOGLE:POL-16701855].
+5. Ads about physical or mental health conditions, treatments, medical devices or cosmetic procedures fall into the "Health" sensitive interest category: no advertiser audiences at all (remarketing, Customer Match, lookalike, custom segments outside Display, audience expansion); the restriction can apply to the whole domain [GOOGLE:POL-16701855].
 6. In that category Demand Gen may be restricted from serving [GOOGLE:POL-143465].
 7. Voiceover, captions and image content are reviewed like ad text [RULE].
 8. Detox, cellulite and inflammation are not named by Google; flagging them is our own caution [RULE].

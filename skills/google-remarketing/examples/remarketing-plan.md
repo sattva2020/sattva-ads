@@ -14,7 +14,7 @@
 | Consent (EEA) | de / fr / pl | ✅ | consent banner live; consent signals verified in tracking gate 2026-11-28 | lists only from consented users; expect smaller lists |
 | Customer Match eligibility | account | ⚠️ | account history 14 months, lifetime spend below USD 50,000 | Observation and exclusions only |
 
-**Remarketing gate: 🟡 owner decision.** Owner decision D3 (2026-12-01): build a business-case landing page `/de/studio-business/rollpro/` and rewrite the two RSAs without condition wording; lists and remarketing ads use only business-case pages and product pages after the claim is removed. Re-run of the gate after the change: 🟢.
+**Remarketing gate: 🟡 owner decision.** Owner decision D3 (2026-12-01): build a business-case landing page `/de/studio-business/rollpro/` and rewrite the two RSAs without condition wording; lists and remarketing ads use only business-case pages and product pages after the claim is removed. Re-run of the gate after the change: 🟢, conditional: the page sits on the same domain, so the policy status of ads and audiences is checked after the paused build; if the flag stays, the business offer moves to its own domain.
 
 ## 2. Audience set (sizes = active users on Display, invented)
 
@@ -44,14 +44,14 @@ Not created: recency splits (too small), `RM_PMax_Visitors` (no PMax running).
 | Wave | Campaign | Budget/day | Start | Review |
 |---|---|---|---|---|
 | P1 | S1: lists in Observation on `Search_RollPro_de` | — | 2026-12-08 | 2026-12-15, then monthly |
-| P1 | `DG_RM_Display_de` (Demand Gen, Display channel only) | 12 EUR | 2026-12-08 | 2027-01-08 |
-| P2 | `DG_RM_InStream_de` | 15 EUR | 2027-01-05 | 2027-02-05 |
+| P1 | `DG_RM_Display_de` (Demand Gen, Display channel only; campaign suffix `adnet=dg_display`) | 12 EUR | 2026-12-08 | 2027-01-08 |
+| P2 | `DG_RM_InStream_de` (suffix `adnet=dg_instream`) | 15 EUR | 2027-01-05 | 2027-02-05 |
 | P2 | `Search_RM_S4_Research_de_de` | 10 EUR | 2027-01-05 | 2027-01-12, then monthly |
 | P3 | `DG_RM_Discover_de`, Gmail test, In-Feed | — | when P1/P2 deliver | — |
 
-All built paused; owner approves each activation and budget.
+All built paused; owner approves each activation and budget. Demand Gen has no `{network}`, so each Demand Gen campaign carries its own static suffix; optimized targeting is switched off in every ad group.
 
 ## 5. One-month review (invented)
 
 `DG_RM_Display_de`, 2026-12-08 → 2027-01-07: spend 360 EUR · 4 click conversions · 7 view-through conversions · CRM: 3 qualified leads, 0 won yet (cycle 45+ days) · cost per qualified lead 120 EUR vs target 60 · brand searches +12% vs the previous 30 days.
-Verdict: keep running, no edits; judge again after the first deals close. Frequency 6.1/week → add a second creative set and lower to ~4.
+Verdict: keep running, no edits; judge again after the first deals close. Impressions per unique reach are high (about 6 per week) and Demand Gen cannot cap frequency → add a second creative set, shorten `RM_Search_NoLead_180` to 90 days, and exclude `RM_Leads_max`.

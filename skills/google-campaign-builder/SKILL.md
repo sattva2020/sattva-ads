@@ -1,6 +1,6 @@
 ---
 name: google-campaign-builder
-description: "Runs a gated Google Ads launch for high-ticket B2B lead generation: decision interview, unit-economics gate (profit per sale → allowed cost per sale → allowed cost per lead → allowed CPC, traffic-light verdict), tracking gate, keywords, campaign plan, ad copy, owner approval, a paused build checklist and post-launch control days. Chooses the campaign type (Search, brand, Performance Max, Demand Gen, Display, Video, AI Max), designs a precise launch (brand campaign first, tight non-brand Search, settings that must be off), geo and location options, budgets, bid strategy and the ladder to Smart Bidding, and scaling steps. Use when the user wants to launch or plan Google Ads, asks which campaign type or bid strategy to use, whether the numbers allow advertising, what budget or max CPC to set, which locations to target, when to switch to Maximize conversions or Target CPA, or how to scale, or says 'запусти Google Ads', 'план кампании Google', 'посчитай экономику', 'допустимая цена клика', 'какой тип кампании', 'брендовая кампания', 'золотое гео', 'когда переходить на умные стратегии', 'как масштабировать'."
+description: "Runs a gated Google Ads launch for high-ticket B2B lead generation: decision interview, unit-economics gate (profit per sale → allowed cost per sale → allowed cost per lead → allowed CPC, traffic-light verdict), tracking gate, landing-page check, keywords, campaign plan, ad copy, owner approval, a paused build checklist and post-launch control days. Chooses the campaign type (Search, brand, Performance Max, Demand Gen, Display, Video, AI Max), designs a precise launch (brand campaign first, tight non-brand Search, settings that must be off), geo and location options, budgets, bid strategy and the ladder to Smart Bidding, and scaling steps. Use when the user wants to launch or plan Google Ads, asks which campaign type or bid strategy to use, whether the numbers allow advertising, what budget or max CPC to set, which locations to target, when to switch to Maximize conversions or Target CPA, or how to scale, or says 'запусти Google Ads', 'план кампании Google', 'посчитай экономику', 'допустимая цена клика', 'какой тип кампании', 'брендовая кампания', 'приоритетные рынки', 'проверь посадочную', 'когда переходить на умные стратегии', 'как масштабировать'."
 argument-hint: "[launch|economics|type|plan|build|bidding|scale] <product, market or account data>"
 ---
 
@@ -28,20 +28,23 @@ Read the client profile first (`~/.claude/sattva-ads/profile.md`: `## Business`,
 1. Decision interview → D-list — §2.
 2. Unit-economics gate → verdict 🟢 / 🟡 / 🔴 — [google-unit-economics](references/google-unit-economics.md) §1–6.
 3. Tracking gate → hand off to [google-tracking-ga4](../google-tracking-ga4/SKILL.md) workflow C; 🔴 = no spend.
-4. Campaign type and architecture — [google-campaign-types](references/google-campaign-types.md) §1–5.
-5. Keywords and negatives → hand off to [google-keywords](../google-keywords/SKILL.md), with allowed CPC from step 2 as the bid ceiling.
-6. Geo, budget, bid strategy — [google-geo-bidding-scaling](references/google-geo-bidding-scaling.md) §1–4.
-7. Write the launch plan — [google-launch-plan-template](references/google-launch-plan-template.md); worked example [examples/launch-plan-example.md](examples/launch-plan-example.md).
-8. Ad copy and assets → hand off to [google-ads-copy](../google-ads-copy/SKILL.md); paste its compliant copy into the plan.
-9. Owner approval — pipeline §3.
-10. Paused build checklist — pipeline §4.
-11. Post-launch control days → [google-ads-audit](../google-ads-audit/SKILL.md); stop rule pipeline §5.
+4. Landing-page check before any spend — [google-landing-check](references/google-landing-check.md); 🔴 = no spend.
+5. Campaign type and architecture — [google-campaign-types](references/google-campaign-types.md) §1–6 (new Search campaigns come with AI Max on: switch it off at creation).
+6. Keywords and negatives → hand off to [google-keywords](../google-keywords/SKILL.md), with allowed CPC from step 2 as the bid ceiling.
+7. Geo, budget, bid strategy — [google-geo-bidding-scaling](references/google-geo-bidding-scaling.md) §1–4.
+8. Write the launch plan — [google-launch-plan-template](references/google-launch-plan-template.md); worked example [examples/launch-plan-example.md](examples/launch-plan-example.md).
+9. Ad copy and assets → hand off to [google-ads-copy](../google-ads-copy/SKILL.md); paste its compliant copy into the plan.
+10. Owner approval — pipeline §3.
+11. Paused build checklist — pipeline §4.
+12. Post-launch control days → [google-ads-audit](../google-ads-audit/SKILL.md); stop rule pipeline §5.
 
 **B. Unit economics only** — [google-unit-economics](references/google-unit-economics.md); show every formula with the numbers substituted.
 
 **C. Which campaign type** — [google-campaign-types](references/google-campaign-types.md) §1–2; PMax / AI Max details → [google-pmax](../google-pmax/SKILL.md).
 
-**D. Bidding: stay manual or move to Smart Bidding** — [google-geo-bidding-scaling](references/google-geo-bidding-scaling.md) §4–5.
+**D. Bidding: stay manual or move to Smart Bidding** — [google-geo-bidding-scaling](references/google-geo-bidding-scaling.md) §4–5 (incl. the switch to Maximize conversions and the Search experiment).
+
+**F. Landing page check only** — [google-landing-check](references/google-landing-check.md).
 
 **E. Scale a working campaign** — same file §6; each new market or language = new pass through workflow A.
 
@@ -59,11 +62,12 @@ Render as Markdown (no code blocks around tables).
 - Never invent prices, margins, rates, CPCs, search volumes or IDs; use the owner's numbers, tool exports, or a labelled scenario value with ⚠️.
 - Platform facts carry `[GOOGLE:…]` tags (tag → URL in `../google-ads-audit/references/google-source-map.md`, copied from the plugin's docs sheet); own heuristics carry `[RULE]`. Numeric thresholds are practitioner heuristics, not Google benchmarks. Not in the docs sheet → "(not verified in Google docs)".
 - One launch = one product × one market [RULE]; several pairs run one after another.
-- The account owner approves every activation and every spend change; build everything paused [RULE]. Plan approval is not activation approval.
-- No spend while the unit-economics gate or the tracking gate is 🔴 [RULE].
+- The account owner approves every activation and every spend change; build everything paused, or keep it an unpublished draft [RULE]. Plan approval is not activation approval.
+- No spend while the unit-economics gate, the tracking gate or the landing-page check is 🔴 [RULE].
 - Never delete campaigns, ads, keywords, audiences or conversions; pause instead [RULE].
 - Auto-apply recommendations stay off; Optimization Score and Ad Strength are not goals [RULE] — Google's own definitions: auto-apply is optional [GOOGLE:HC-10279006]; Optimization Score estimates setup, not performance [GOOGLE:HC-9061546]; Ad Strength is not used for Ad Rank [GOOGLE:HC-9921843].
 - One change at a time; budget or bid steps ≤ 20 %; let each change run a full conversion cycle before the next [RULE].
+- Defaults moved in 2026: new Search campaigns have AI Max on [GOOGLE:HC-15909989]; Search partners and Display Network are channels with a priority (High by default) set at account, shared-budget or campaign level, rolling out from 15 Oct 2026 [GOOGLE:HC-18385152]. Check both in the account, not from memory [RULE].
 - Never store raw CRM exports with campaign files [RULE].
 - No health or condition words in campaign, ad group or asset names or URLs [RULE].
 
@@ -78,6 +82,7 @@ The official Google Ads MCP server can read campaigns, settings and metrics via 
 - `references/google-launch-pipeline.md` — gates, decision interview, approval gate, paused build checklist, control days and stop rule
 - `references/google-unit-economics.md` — net-ROI definition, formula chain, market CPC and volume, forecast, traffic-light verdict, long cycle, levers
 - `references/google-campaign-types.md` — type chooser for B2B leads, launch order, brand campaign, precise Search architecture, launch settings, AI Max
-- `references/google-geo-bidding-scaling.md` — geo selection, location and language options, budgets, bid strategies, Smart Bidding ladder and thresholds, scaling
+- `references/google-geo-bidding-scaling.md` — priority-geo selection, location and language options, budgets, bid strategies, Smart Bidding ladder and thresholds, Search experiment, scaling
+- `references/google-landing-check.md` — pre-spend landing-page check: buyer walk-through, checklist, 5–7 fixes, verdict
 - `references/google-launch-plan-template.md` — launch plan skeleton
 - `examples/launch-plan-example.md` — illustrative filled plan for a fictional advertiser

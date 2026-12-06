@@ -23,20 +23,20 @@ Scope: account (2 campaigns) · Window: 2026-03-09 (activation) → 2026-04-07 �
 ## Findings
 
 **[HIGH] A1 Auto-apply recommendations switched on**
-Evidence: Recommendations → auto-apply: "Add responsive search ads", "Use optimized ad rotation", "Remove redundant keywords" on · change history shows them enabled 2026-03-21 by a user login of the former freelancer · account level · UI screenshot 2026-04-08, with access.
-Rule: all auto-apply types off; recommendations applied one by one with the owner's yes. Auto-apply is an optional feature [GOOGLE:HC-10279006] [GOOGLE:HC-10276359] [RULE].
+Evidence: Recommendations → auto-apply: "Expand your reach with Google search partners", "Add broad match keywords", "Use optimized ad rotation" on · History tab shows they ran, Change history shows them enabled 2026-03-21 by a user login of the former freelancer · account level · UI screenshot 2026-04-08, with access.
+Rule: all auto-apply types off; recommendations applied one by one with the owner's yes. Auto-apply is an optional feature [GOOGLE:HC-10279006] [GOOGLE:HC-10276359] [RULE]. The first two types override network and match-type settings (see C1).
 Fix: turn all three off; remove the former freelancer's access (A4 follow-up). Owner's yes: no (restores the approved setup).
 Re-check: 2026-04-15.
 
 **[HIGH] C1 Search partners on in the RollPro campaign**
 Evidence: network settings "Google search partners" ticked · partner segment 118 EUR (14% of campaign cost), 61 clicks, 0 leads in CRM · campaign level · segment report 2026-03-09 → 04-07, with access.
-Rule: search partners off until Search on Google alone is profitable, then a separate measured test [RULE]; the setting exists on campaign creation [GOOGLE:HC-9510373].
+Rule: search partners off until Search on Google alone is profitable, then a separate measured test [RULE]; they are on by default when a Search campaign is created, so the box must be unticked [GOOGLE:HC-1722047] [GOOGLE:HC-9510373]. Here the subscribed auto-apply type from A1 may have re-enabled them.
 Fix: untick search partners. Owner's yes: no (plan said off).
 Re-check: 2026-04-15 (segment cost 0).
 
 **[HIGH] B3 Google Ads sees 64% of CRM qualified leads**
 Evidence: `qualified_lead` conversions 7 vs CRM qualified leads from paid Google clicks 11 (64%, target 80–120%) · upload history: no upload 2026-03-23 → 03-27 (CRM job failed after a password change) · account level · upload history + CRM counts 2026-04-08.
-Rule: offline uploads run daily with match counts [GOOGLE:HC-15081888]; clicks up to 90 days old can still be uploaded [GOOGLE:HC-10029210].
+Rule: offline uploads run daily with match counts [RULE]; clicks up to 90 days old can be imported by GCLID (63 days for enhanced conversions for leads) [GOOGLE:HC-15081888] [GOOGLE:HC-10029210]. The campaigns are on Manual CPC, so re-uploading the gap is safe; on Smart Bidding a tracking gap gets a data exclusion first, and a backfill is for reporting only [GOOGLE:HC-10370710].
 Fix: CRM owner re-runs the export for 2026-03-23 → 03-27 (all within 90 days) and adds a failure alert to the job. Owner's yes: no.
 Re-check: 2026-04-10 (Ads count should reach 10–11).
 
@@ -48,7 +48,7 @@ Re-check: 2026-04-15.
 
 **[LOW] A3 Monthly report shows Optimization score as a result**
 Evidence: March report to the owner lists "Optimization score 71% → target 80%".
-Rule: Optimization score is a setup estimate, not a performance KPI [GOOGLE:HC-9061546]; not a goal here [RULE].
+Rule: Optimization score is a setup estimate, not a performance KPI, and dismissing recommendations raises it too [GOOGLE:HC-9061546]; not a goal here [RULE].
 Fix: replace with cost per qualified lead and lead → qualified rate per campaign.
 Re-check: next monthly report.
 

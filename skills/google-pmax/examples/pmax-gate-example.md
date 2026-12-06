@@ -36,12 +36,13 @@
 |---|---|
 | Campaign | `PMAX_RollPro_DE_de`, paused |
 | Goal | campaign-specific: `qualified_lead` only |
-| Bidding | Maximize conversions 3 weeks → Target CPA at observed CPQL + 20 % |
+| Bidding | Maximize conversions 3 weeks → Target CPA at the observed CPQL |
 | Budget | 60 EUR/day (≈ 30 × target CPQL per month); ≤ 30 % of Google spend |
 | Asset group | `AG_studios` → `/de/rollpro-studio/` |
 | Signals | custom segment: 20 German search terms with qualified leads; custom segment: German studio trade sites |
 | Search themes | 15 non-brand German themes not in the Search exact list |
-| Exclusions | brand list `Northwind, RollPro` + misspellings; shared `NEG_PMAX_DE` (copy of Search not-offered and B2C lists) |
-| Off | Final URL expansion, lead form asset, new customer acquisition, auto-apply |
+| Exclusions | Google brand list for Northwind and RollPro (check that both are in the brand library, otherwise request them and add every form as campaign negatives meanwhile); shared `NEG_PMAX_DE` (copy of Search not-offered and B2C lists); account placement exclusions; Display network and search partners Low priority, 0–10 % budget share where the setting exists |
+| Off | Final URL expansion (on by default, unticked at creation), text customization, image and video automation, lead form asset, new customer acquisition, auto-apply |
+| Test design | Uplift experiment (50/50, 4–6 weeks, first 7 days dropped), auto-apply off |
 | Duration and success | 6 weeks after learning + 5 days qualification delay; account qualified leads up, CPQL ≤ 60, Search qualified leads not down > 10 %, PMax lead → qualified ≥ ½ of non-brand Search |
 | Stop rules | junk > 30 % for 2 weeks; 180 EUR spend with no qualified lead after delay; Search leads −20 % |

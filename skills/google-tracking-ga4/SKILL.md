@@ -1,6 +1,6 @@
 ---
 name: google-tracking-ga4
-description: "Designs and checks Google Ads conversion tracking for high-ticket B2B lead generation with a CRM and a long sales cycle: picks the primary conversion (a CRM-qualified lead, not a raw form submit), specifies the Google tag + Google Tag Manager setup, enhanced conversions, offline conversion import (GCLID / GBRAID / WBRAID, 90 and 63 day limits), conversion goals, counting, windows and attribution, consent mode for EEA/UK/CH visitors, call tracking, and the GA4 link, key events, audiences and UTM tagging; runs a pre-launch tracking gate and diagnoses conversion counts that look wrong. Use when the user asks which conversion Google Ads should optimise for, how to send CRM-qualified leads or deals back to Google Ads, whether a site is ready for Google Ads, why Google Ads conversions differ from the CRM or GA4, how to set up GTM / enhanced conversions / consent mode, or says 'настрой конверсии', 'офлайн-конверсии', 'GCLID в CRM', 'какую конверсию выбрать', 'проверь трекинг Google', 'конверсии не сходятся', 'связать GA4 и Google Ads'."
+description: "Designs and checks Google Ads conversion tracking for high-ticket B2B lead generation with a CRM and a long sales cycle: picks the primary conversion (a CRM-qualified lead, not a raw form submit), specifies the Google tag + Google Tag Manager setup, enhanced conversions, offline conversion import (Data Manager API, GCLID / GBRAID / WBRAID, 90 and 63 day limits), conversion goals, counting, windows and attribution, consent mode for EEA/UK/CH visitors, call tracking, and the GA4 link, key events, audiences and UTM tagging; runs a pre-launch tracking gate and diagnoses conversion counts that look wrong. Use when the user asks which conversion Google Ads should optimise for, how to send CRM-qualified leads or deals back to Google Ads, whether a site is ready for Google Ads, why Google Ads conversions differ from the CRM or GA4, how to set up GTM / enhanced conversions / consent mode, or says 'настрой конверсии', 'офлайн-конверсии', 'GCLID в CRM', 'какую конверсию выбрать', 'проверь трекинг Google', 'конверсии не сходятся', 'связать GA4 и Google Ads'."
 argument-hint: "[choose|setup|offline|gate|diagnose|ga4] <site, CRM or account data>"
 ---
 
@@ -28,7 +28,7 @@ Read the client profile first (`~/.claude/sattva-ads/profile.md`: `## Business`,
 
 **B. Setup spec** (contractor + CRM owner)
 1. Google tag and GTM per site, triggers, multi-language sites — [google-tag-setup](references/google-tag-setup.md) §1–4.
-2. Enhanced conversions — same file §5. Consent mode if EEA/UK/CH — §6. Call tracking only if calls are a material channel — §7. Server-side tagging only above the budget line — §8.
+2. Enhanced conversions — same file §5. Consent mode if EEA/UK/CH — §6. Call tracking only if calls are a material channel (and check "Calls from ads" is not silently primary) — §7. Google tag gateway first, server-side tagging only above the budget line — §8.
 3. Offline import path and CRM field/export spec — [google-offline-import](references/google-offline-import.md) §1–6.
 4. GA4 link, property settings, key events, base audiences, UTM — [google-ga4](references/google-ga4.md) §1–6.
 5. Write the brief and acceptance checklist — [google-tracking-gate](references/google-tracking-gate.md) §4; worked example [examples/tracking-spec.md](examples/tracking-spec.md).
@@ -54,6 +54,7 @@ Render as Markdown (no code blocks around tables).
 - Platform facts carry `[GOOGLE:…]` tags (tag → URL in `../google-ads-audit/references/google-source-map.md`, copied from the plugin's docs sheet); own heuristics carry `[RULE]`. Numeric thresholds are practitioner heuristics, not Google benchmarks. Not in the docs sheet → "(not verified in Google docs)".
 - The account owner approves every activation and every spend change; build everything paused [RULE]. Changing which action is primary is a significant goal change that restarts learning [GOOGLE:HC-13020501] — owner's yes required.
 - Never delete conversion actions, audiences or tags; demote to secondary or pause instead [RULE].
+- New offline-conversion and enhanced-conversions-for-leads integrations: specify the **Data Manager API**, not the Google Ads API (closed to new integrations since 2026-06-15) [GOOGLE:DEV-ADS-OFFLINE] [GOOGLE:HC-16884284].
 - Never store raw CRM exports with campaign files; only hashed identifiers leave the CRM for upload [RULE] [GOOGLE:HC-16782203].
 - Never write into the CRM or its code: hand the field/export spec to the CRM owner [RULE].
 - Consent and lawful basis are the client's legal decision — record it, don't decide it [RULE].
@@ -62,7 +63,7 @@ Render as Markdown (no code blocks around tables).
 
 ## Live data (optional)
 
-The official Google Ads MCP server can read conversion actions and conversion columns via GAQL, read-only [GOOGLE:DEV-MCP]; setup and safety in `google-ads-audit`. It does not upload offline conversions or change goals. Record the date range of every number pulled.
+The official Google Ads MCP server can read conversion actions and conversion columns via GAQL, read-only [GOOGLE:DEV-MCP]; setup and safety in `google-ads-audit`. It does not upload offline conversions or change goals; uploads go through Data Manager. Record the date range of every number pulled.
 
 **Neighbour skills:** the plugin's start skill [meta-start](../meta-start/SKILL.md) (entry and routing) · [google-ads-audit](../google-ads-audit/SKILL.md) · [google-campaign-builder](../google-campaign-builder/SKILL.md) (uses the gate) · [google-pmax](../google-pmax/SKILL.md) · [google-remarketing](../google-remarketing/SKILL.md) · [google-keywords](../google-keywords/SKILL.md) · [google-ads-copy](../google-ads-copy/SKILL.md) · [meta-tracking](../meta-tracking/SKILL.md) (Meta side of the same sites)
 

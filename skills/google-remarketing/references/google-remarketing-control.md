@@ -37,18 +37,18 @@ Every step is built paused; the account owner approves each activation and each 
 | Growth | lists below threshold | wait; longer duration; Observation only |
 | Working | stable size, steady qualified leads | leave it; monthly review |
 | Aging | size falls; feeding campaigns were cut or paused | restore the feeding campaigns; lengthen the duration |
-| Dilution | size grows but conversion rate falls, cost per qualified lead rises, sales reports worse leads | split the list by `adnet` source; drop the cheap source from the list; rebuild with a stricter rule |
+| Dilution | size grows but conversion rate falls, cost per qualified lead rises, sales reports worse leads | split the list by source label (`adnet`; Demand Gen by its static campaign label); drop the cheap source from the list; rebuild with a stricter rule |
 
 ## 4. Troubleshooting
 
 **No impressions** (the Impressions column is 0 — not "I didn't see my ad"):
 1. Ad status: approved? Disapproved or limited → Policy manager; appeal only after fixing [RULE]. Messages about restricted or personalized targeting → re-run the health gate [GOOGLE:POL-16701855] [GOOGLE:POL-143465].
-2. List size per network in Audience manager: ≥100 active users in the last 30 days to serve [GOOGLE:HC-7476585]; below the plugin threshold → longer duration or merged list.
+2. List size per network in Audience manager: ≥100 active users in the last 30 days to serve [GOOGLE:HC-7476585]; below the plugin threshold → longer duration or merged list. Segment status Closed or deleted → the campaign stops serving [GOOGLE:HC-2472738].
 3. EEA/UK/CH: consent banner and signals; lists shrink when `ad_personalization` is denied [GOOGLE:HC-13802165] [GOOGLE:HC-16142339].
-4. Customer Match: upload errors, small list, low match, eligibility → [GOOGLE:HC-7474166] [GOOGLE:POL-6299717].
+4. Customer Match: upload errors, small list, low match, EEA/UK/CH consent fields (both signals GRANTED), eligibility → [GOOGLE:HC-7474166] [GOOGLE:HC-14546648] [GOOGLE:POL-6299717].
 5. Budget: Demand Gen ≥ USD 5/day [GOOGLE:HC-13695777]. Still nothing → with the owner's yes, raise temporarily (e.g. ×2 for 3–5 days), then step back once impressions start; never leave the raise in place [RULE].
-6. Demand Gen settings: location and language set in the ad group, the intended channel selected, video orientation matches the placement [RULE].
-7. Source label: list rules match the real parameter values; the site does not strip the parameter [RULE].
+6. Demand Gen settings: location and language default to "All" in every ad group (campaign-level setting only at creation) [GOOGLE:HC-13695389]; the intended channel selected; video orientation matches the placement [RULE].
+7. Source label: list rules match the real parameter values (Demand Gen clicks carry only the static label, not `{network}`); the site does not strip the parameter [RULE].
 
 **Impressions, few clicks** → normal for visual and video; look at view-through conversions [RULE].
 **Clicks, no leads** → landing page and form on mobile, message vs stage mismatch, then re-run the tracking gate [RULE].

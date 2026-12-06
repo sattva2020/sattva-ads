@@ -16,13 +16,14 @@ Profile read: 2026-03-02 · Account read: screenshots 2026-03-02 (new account, n
 | 1 Decisions | google-campaign-builder | D4–D8 | ✅ |
 | 2 Unit economics | google-campaign-builder | below | ✅ 🟢 (second pass) |
 | 3 Tracking gate | google-tracking-ga4 | gate report 2026-02-28 | ✅ 🟢 |
-| 4 Type + architecture | google-campaign-builder | 2 Search campaigns | ✅ |
-| 5 Keywords + negatives | google-keywords | 14 keywords, 3 groups; lists "main", "competitors", "geo" | ✅ |
-| 6 Geo, budget, bidding | google-campaign-builder | below | ✅ |
-| 7 Copy + assets | google-ads-copy | RSAs + sitelinks, callouts, snippets; policy ✅ | ✅ |
-| 8 Approval | owner | "approve plan" 2026-03-04 | ✅ |
-| 9 Paused build | owner | launch-log.md | ✅ |
-| 10 Control days | google-ads-audit | day 1 / 7 / 14 / 30 after activation | ⏳ |
+| 4 Landing check | google-campaign-builder | below | ✅ 🟡 (3 fixes done 2026-03-03) |
+| 5 Type + architecture | google-campaign-builder | 2 Search campaigns | ✅ |
+| 6 Keywords + negatives | google-keywords | 14 keywords, 3 groups; lists "main", "competitors", "geo" | ✅ |
+| 7 Geo, budget, bidding | google-campaign-builder | below | ✅ |
+| 8 Copy + assets | google-ads-copy | RSAs + sitelinks, callouts, snippets; policy ✅ | ✅ |
+| 9 Approval | owner | "approve plan" 2026-03-04 | ✅ |
+| 10 Paused build | owner | launch-log.md | ✅ |
+| 11 Control days | google-ads-audit | day 1 / 7 / 14 / 30 after activation | ⏳ |
 
 ## Decisions
 
@@ -67,11 +68,17 @@ First pass with the profile default (60 EUR): allowed CPL 22.80 → allowed CPC 
 
 Primary `qualified_lead` (offline import, One, 30 days) · gate 🟢 2026-02-28 · W1 enhanced conversions turned on 2026-02-27, diagnostics review 2026-03-20.
 
+## Landing check
+
+🟡 2026-03-02 on `/de/rollpro/`: first screen and offer clear, form asks business type and quantity (kept: filters private buyers), phone view had the cookie banner covering the button, no German reply-time promise on the thank-you page, no client logos. Fixes done 2026-03-03: banner shortened, promise "reply within one working day" added, two client logos added with permission. Re-check against real landing conversion on day 30.
+
 ## Account settings
 
 | Setting | Value | Source | Status |
 |---|---|---|---|
-| Auto-apply recommendations | all off; change history checked | [RULE] [GOOGLE:HC-10276359] | ✅ |
+| Auto-apply recommendations | all off; Auto-apply History tab checked (empty, new account) | [RULE] [GOOGLE:HC-10276359] | ✅ |
+| Channel prioritization (account default) | Search partners and Display Network: Low, 0 % | [GOOGLE:HC-18385152] | ✅ |
+| Account level automated assets | off | [RULE] [GOOGLE:HC-7175034] | ✅ |
 | Primary / secondary | `qualified_lead` primary; `web_lead`, `deal_won`, GA4 `generate_lead` secondary | D3 | ✅ |
 | Negative lists | main (212), competitors (9), geo (31) | google-keywords | ✅ |
 
@@ -81,12 +88,12 @@ Primary `qualified_lead` (offline import, One, 30 days) · gate 🟢 2026-02-28 
 |---|---|---|---|
 | Reason to exist | brand vs non-brand | types §4 | ✅ |
 | Goal | `qualified_lead` only (campaign-specific goal) | [GOOGLE:HC-9143218] | ✅ |
-| Networks | Search only; partners off; Display not added | types §5 | ✅ |
+| Networks | Search only; partners off; Display not added; channel priority checked | types §5 | ✅ |
 | Locations | Germany · option Presence | [GOOGLE:HC-1722038] | ✅ |
 | Keywords | "northwind", "northwind rollpro", [northwind massagerolle] + 2 misspellings | google-keywords | ✅ |
 | Bid strategy | Target impression share, top of page, 100 %, max CPC cap 1.50 EUR | types §3 | ✅ |
 | Daily budget | 8 EUR (≈ 5 clicks at cap; ~90 brand searches/month, so real spend lower) | D7 | ✅ |
-| AI Max | off | types §5 | ✅ |
+| AI Max | off (unticked at creation, confirmed after save) | types §5 | ✅ |
 
 ## Campaign 2: Search · RollPro · DE · de
 
@@ -94,11 +101,11 @@ Primary `qualified_lead` (offline import, One, 30 days) · gate 🟢 2026-02-28 
 |---|---|---|---|
 | Reason to exist | product × market × language | types §4 | ✅ |
 | Goal | `qualified_lead` only | [GOOGLE:HC-9143218] | ✅ |
-| Networks | Search only; partners off; Display not added | types §5 | ✅ |
+| Networks | Search only; partners off; Display not added; channel priority checked | types §5 | ✅ |
 | Locations (phase 1) | Berlin, Hamburg, Munich, Cologne, Düsseldorf, Frankfurt am Main, Stuttgart · option Presence | bidding §1 (CRM: 9 of 12 past German deals in these areas) | ✅ |
-| Geo ladder | phase 2: all Germany when CPQL ≤ 150 for 4 weeks and impression share lost to budget > 20 % · Austria = new launch | bidding §1, §6 | ✅ |
+| Geo ladder | phase 2: all Germany when CPQL ≤ 150 for 4 weeks and impression share lost to budget > 20 % (valid trigger: Manual CPC) · Austria = new launch | bidding §1, §6 | ✅ |
 | Ad / landing language | de / `/de/rollpro/` | [GOOGLE:HC-1722078] | ✅ |
-| AI Max · broad match | off · none | types §5 | ✅ |
+| AI Max · broad match | off (unticked at creation, confirmed after save) · none | types §5 | ✅ |
 | Bid strategy | Manual CPC, caps ≤ 3.42 | bidding §4 | ✅ |
 | Daily budget | 30 EUR (900 / 30.4; ≈ 16 clicks/day at market CPC) | D7 | ✅ |
 | Negatives | brand terms + lists main, competitors, geo | google-keywords | ✅ |

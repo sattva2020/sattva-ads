@@ -7,22 +7,23 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 ## 1. Link GA4 and Google Ads
 
 - Linking needs administrative access in Google Ads and Edit permission (Editor role) on the GA4 property; linking can enable auto-tagging (GCLID); linking a manager account enables it on directly linked accounts [GOOGLE:HC-7519537] [GOOGLE:GA4-9379420].
+- With personalised advertising on, the link can mark events such as `session_start` and `view_item` as key events by itself; open the key-event list after linking and un-mark what §3 forbids [GOOGLE:GA4-9379420] [RULE].
 - Check the link status from the Google Ads side and that the right Ads account is linked (not an old test account) [RULE].
 - One site ↔ one Google Ads account is the simplest model; one property may link to several accounts if the business really runs several [RULE].
 - Grant people the lowest role that does the job; agencies reviewing an account get read access only [RULE].
 
 ## 2. Property settings (once per property)
 
-- Data retention: standard properties offer 2 or 14 months (26/38/50 months only in GA4 360); set **14 months** so last year can be compared; it also applies to key-event data [GOOGLE:GA4-7667196].
+- Data retention: standard properties offer 2 or 14 months (26/38/50 months only in GA4 360); set **14 months** so year-on-year comparisons work in explorations and funnel reports (standard aggregated reports are not affected) [GOOGLE:GA4-7667196].
 - Reporting time zone = the main market's time zone, currency = the account currency [RULE].
 - Turn off automatic **form interaction** tracking in enhanced measurement if it fires on empty or failed submissions — track the lead from GTM instead ([google-tag-setup.md](google-tag-setup.md) §2) [RULE].
-- Define internal traffic (office IPs) and make sure the internal-traffic data filter is active, otherwise the rule only labels data: (not verified in Google docs) [RULE].
+- Define internal traffic (office IPs) and make sure the internal-traffic data filter is active: the rule only sets `traffic_type`; the filter runs as Testing / Active / Inactive, and Active cannot be undone, so test first [GOOGLE:GA4-10104470] [RULE].
 - Several domains for one site (language domains, booking tools): list them in the tag's domain configuration; add external tools that sit between the ad and the lead (schedulers, payment pages) to unwanted referrals so they don't become the "source" [RULE].
 - One property per site; language folders of one site stay in one property; separate properties only for separate domains or separate businesses [RULE].
 
 ## 3. Key events
 
-- GA4 "conversions" are now **key events**; "conversion" means the Google Ads context only. Renaming a key event removes its key-event status [GOOGLE:GA4-13965727].
+- GA4 "conversions" are now **key events**; "conversion" means the Google Ads context only. Renaming a key event removes its key-event status [GOOGLE:GA4-10085872].
 - Mark exactly one lead event as a key event (e.g. `generate_lead` or the site's `web_lead`), fired from GTM on a successful submit; event names in Latin, lower case, underscores [RULE].
 - Never mark `page_view`, `scroll`, `click`, `form_start`, `file_download`, `session_start` as key events [RULE].
 - Verify: GTM preview shows the tag fired → GA4 DebugView shows the event received [RULE].
@@ -37,8 +38,8 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 ## 5. Audiences
 
 - GA4 audiences reach Google Ads through the link when personalised advertising is on; usable as remarketing lists or in combined segments [GOOGLE:GA4-12800258].
-- Start collecting early, before remarketing is planned (lists only fill from the day they exist) [RULE]. Base set:
-  - all visitors (longest membership the UI allows; maximum value: not verified in Google docs);
+- Start collecting early, before remarketing is planned (a new audience collects from the day it exists; the Google Ads list linked to it is prepopulated with up to 30 days of data when available, and new users join within 24–48 h) [GOOGLE:GA4-9267572] [RULE]. Base set:
+  - all visitors (longest membership the UI allows — 540 days at most; a standard property holds up to 100 audiences) [GOOGLE:GA4-9267572];
   - leads (key event);
   - visitors without a lead (all visitors excluding the lead event);
   - visitors of high-intent pages (pricing request, product detail, quote page) without a lead;

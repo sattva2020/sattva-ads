@@ -98,7 +98,7 @@
 
 8.3 Windows: click-through default 30 days (1-90, 7+ recommended); engaged-view 3 days; view-through 1 day. CONFIRMED. `[GOOGLE:HC-3123169]` https://support.google.com/google-ads/answer/3123169
 
-8.4 Attribution: first click, linear, time decay, position-based "no longer supported"; those actions were upgraded to data-driven; last click remains; data-driven is default for most actions. Announcements feed: removal announced 6 Apr 2023, timing update 21 Jun 2023; Ads API blog entry dated 27 Apr 2023 (titles/dates only). CHANGED. `[GOOGLE:HC-6259715]` https://support.google.com/google-ads/answer/6259715 ; `[GOOGLE:HC-ANN-9048695]` https://support.google.com/google-ads/announcements/9048695?hl=en-GB ; `[GOOGLE:DEV-blog-archive]` https://developers.google.com/ads/blog/posts/archive . Exact cutoff date: NOT FOUND ("mid-July 2023" is snippet only).
+8.4 Attribution: first click, linear, time decay, position-based "no longer supported"; those actions were upgraded to data-driven; last click remains; data-driven is default for most actions. Announcements feed: removal announced 6 Apr 2023, timing update 21 Jun 2023; Ads API blog entry dated 27 Apr 2023 (titles/dates only). CHANGED. `[GOOGLE:HC-6259715]` https://support.google.com/google-ads/answer/6259715 ; `[GOOGLE:HC-ANN-9048695]` https://support.google.com/google-ads/announcements/9048695?hl=en-GB ; `[GOOGLE:DEV-BLOG-ARCHIVE]` https://developers.google.com/ads/blog/posts/archive . Exact cutoff date: NOT FOUND ("mid-July 2023" is snippet only).
 
 8.5 Enhanced conversions for leads: since April 2026 enhanced conversions for web and for leads are one combined setting (user data from tag, Data Manager, API). Checklist: PII hashed SHA-256 (normalized email, E.164 phone); keep sending GCLID; start the new action as secondary for 2-3 weeks. CHANGED. `[GOOGLE:HC-16782203]` https://support.google.com/google-ads/answer/16782203
 
@@ -120,7 +120,7 @@
 
 10.1 Customer Match: all policy-compliant advertisers can use it in Observation and exclusions; Targeting and manual bid adjustments need 90 days of Google Ads history and more than USD 50,000 lifetime spend. Memberships expire after 540 days; list needs at least 100 members added/updated in that window; uploads need at least 100 records; first-party data only. CONFIRMED. `[GOOGLE:POL-6299717]` https://support.google.com/adspolicy/answer/6299717 ; `[GOOGLE:HC-7474166]` https://support.google.com/google-ads/answer/7474166 ; `[GOOGLE:HC-6379332]` https://support.google.com/google-ads/answer/6379332
 10.2 Minimum to serve: Display, Search and YouTube each need 100 active users in the last 30 days (customer lists same). CHANGED: lists uploaded before 1 Feb 2024 still needed 1,000 matched users. `[GOOGLE:HC-7476585]` https://support.google.com/google-ads/answer/7476585
-10.3 Similar audiences: sunset announced 1 Nov 2022 (announcements feed) and 4 Nov 2022 (Ads API blog title); successor Lookalike segments, only in Demand Gen. End date "May 2023" only seen in a snippet of a Search Ads 360 page: NOT verified. CHANGED. `[GOOGLE:HC-ANN-9048695]` ; `[GOOGLE:DEV-blog-archive]` ; `[GOOGLE:HC-2497941]` https://support.google.com/google-ads/answer/2497941
+10.3 Similar audiences: sunset announced 1 Nov 2022 (announcements feed) and 4 Nov 2022 (Ads API blog title); successor Lookalike segments, only in Demand Gen. End date "May 2023" only seen in a snippet of a Search Ads 360 page: NOT verified. CHANGED. `[GOOGLE:HC-ANN-9048695]` ; `[GOOGLE:DEV-BLOG-ARCHIVE]` ; `[GOOGLE:HC-2497941]` https://support.google.com/google-ads/answer/2497941
 10.4 Lookalike segments are moving to "suggestion mode" in Demand Gen through 2026 (from March 2026; reach slider no longer a hard constraint; opt-out exists); the old 100-user seed minimum "is no longer true" in suggestion mode. CHANGED. `[GOOGLE:HC-13541369]` https://support.google.com/google-ads/answer/13541369 ; `[GOOGLE:HC-16902001]` https://support.google.com/google-ads/answer/16902001
 10.5 Observation = monitor and bid adjust without limiting reach; Targeting = show only to the segment. Defaults: Observation for Search/Shopping, Targeting for Display/Video. Search audiences (RLSA) still need keywords. CONFIRMED. `[GOOGLE:HC-7365594]` https://support.google.com/google-ads/answer/7365594
 10.6 Optimized targeting (Display): AI looks beyond your segments; to turn off add targeting signals first. Defaults for other types: NOT CHECKED. `[GOOGLE:HC-13541369]` mentions its interaction with Lookalike suggestion.
@@ -207,7 +207,7 @@
 | HC-3123169 | https://support.google.com/google-ads/answer/3123169 | About conversion windows | 2026-12-06 |
 | HC-6259715 | https://support.google.com/google-ads/answer/6259715 | About attribution models | 2026-12-06 |
 | HC-ANN-9048695 | https://support.google.com/google-ads/announcements/9048695?hl=en-GB | New features & announcements (Google Ads) | 2026-12-06 |
-| DEV-blog-archive | https://developers.google.com/ads/blog/posts/archive | Archive - Ads - Google for Developers | 2026-12-06 |
+| DEV-BLOG-ARCHIVE | https://developers.google.com/ads/blog/posts/archive | Archive - Ads - Google for Developers | 2026-12-06 |
 | DEV-MCP | https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server | Google Ads MCP server: Developer integration guide | 2026-12-06 |
 | HC-16782203 | https://support.google.com/google-ads/answer/16782203 | Enhanced conversions for leads implementation checklist | 2026-12-06 |
 | HC-15081888 | https://support.google.com/google-ads/answer/15081888 | Guidelines for importing offline conversions | 2026-12-06 |
@@ -250,6 +250,106 @@
 | HC-9423234 | https://support.google.com/google-ads/answer/9423234 | About lead form assets | 2026-12-06 |
 | HC-16729613 | https://support.google.com/google-ads/answer/16729613 | How to set up a webhook integration for a lead form | 2026-12-06 |
 | HC-17051188 | https://support.google.com/google-ads/answer/17051188 | Best practices to integrate lead form ads with your CRM | 2026-12-06 |
+| DEV-CHANGE-EVENT | https://developers.google.com/google-ads/api/docs/change-event | Change Event (Google Ads API) | 2026-12-06 |
+| DEV-FIELDS-CAMPAIGN | https://developers.google.com/google-ads/api/fields/v22/campaign | campaign (Google Ads API fields v22; current API version is newer, confirm in the current version) | 2026-12-06 |
+| DEV-RECOMMENDATIONS | https://developers.google.com/google-ads/api/docs/recommendations | Recommendations (Google Ads API) | 2026-12-06 |
+| DEV-ADS-OFFLINE | https://developers.google.com/google-ads/api/docs/conversions/upload-offline | Manage offline conversions (Google Ads API) | 2026-12-06 |
+| DEV-ADS-UPLOAD-ERRORS | https://developers.google.com/google-ads/api/reference/rpc/v22/ConversionUploadErrorEnum.ConversionUploadError | ConversionUploadError | 2026-12-06 |
+| DEV-BLOG-2026-06-BIDDING | https://developers.google.com/ads/blog/posts/2026/06/updates-to-smart-bidding-strategy | Updates to Smart Bidding Strategy Naming and Organization in Google Ads | 2026-12-06 |
+| DEV-CONSENT | https://developers.google.com/tag-platform/security/guides/consent | Set up consent mode on websites | 2026-12-06 |
+| DEV-DATA-MANAGER | https://developers.google.com/data-manager/api | Data Manager API | 2026-12-06 |
+| GA4-10085872 | https://support.google.com/analytics/answer/10085872 | Rename and generate new events | 2026-12-06 |
+| GA4-10104470 | https://support.google.com/analytics/answer/10104470 | Filter out internal traffic | 2026-12-06 |
+| GA4-9267572 | https://support.google.com/analytics/answer/9267572 | Create, edit, and archive audiences | 2026-12-06 |
+| GTM-7549390 | https://support.google.com/tagmanager/answer/7549390 | Conversion linker - Tag Manager Help | 2026-12-06 |
+| HC-10000067 | https://support.google.com/google-ads/answer/10000067 | About consent mode | 2026-12-06 |
+| HC-10486938 | https://support.google.com/google-ads/answer/10486938 | About campaign total budgets | 2026-12-06 |
+| HC-10537509 | https://support.google.com/google-ads/answer/10537509 | About optimized targeting | 2026-12-06 |
+| HC-10538014 | https://support.google.com/google-ads/answer/10538014 | Use optimized targeting | 2026-12-06 |
+| HC-10683687 | https://support.google.com/google-ads/answer/10683687 | About custom experiments | 2026-12-06 |
+| HC-10989978 | https://support.google.com/google-ads/answer/10989978 | Use Tag Assistant to troubleshoot your unverified or inactive conversion actions | 2026-12-06 |
+| HC-11127882 | https://support.google.com/google-ads/answer/11127882 | Improving the search terms report while maintaining user privacy | 2026-12-06 |
+| HC-11259373 | https://support.google.com/google-ads/answer/11259373 | About text customization in Search campaigns | 2026-12-06 |
+| HC-11459091 | https://support.google.com/google-ads/answer/11459091 | About qualified leads and converted leads | 2026-12-06 |
+| HC-12764663 | https://support.google.com/google-ads/answer/12764663 | About content suitability | 2026-12-06 |
+| HC-12997711 | https://support.google.com/google-ads/answer/12997711 | About Performance Max experiments | 2026-12-06 |
+| HC-13695389 | https://support.google.com/google-ads/answer/13695389 | Create a Demand Gen campaign | 2026-12-06 |
+| HC-13775965 | https://support.google.com/google-ads/answer/13775965 | Performance Max best practices for lead generation | 2026-12-06 |
+| HC-13812240 | https://support.google.com/google-ads/answer/13812240 | About offline data diagnostics | 2026-12-06 |
+| HC-13826584 | https://support.google.com/google-ads/answer/13826584 | Experiments frequently asked questions (FAQs) | 2026-12-06 |
+| HC-13827420 | https://support.google.com/google-ads/answer/13827420 | Set up Uplift experiments for Performance Max | 2026-12-06 |
+| HC-14009635 | https://support.google.com/google-ads/answer/14009635 | Set up consent mode | 2026-12-06 |
+| HC-14310715 | https://support.google.com/google-ads/answer/14310715 | FAQs About the EU user consent policy for Customer Match upload partners | 2026-12-06 |
+| HC-14337539 | https://support.google.com/google-ads/answer/14337539 | About Final URL expansion in Performance Max | 2026-12-06 |
+| HC-14546648 | https://support.google.com/google-ads/answer/14546648 | How to provide consent for Customer Match | 2026-12-06 |
+| HC-14767319 | https://support.google.com/google-ads/answer/14767319 | Use search themes with your Performance Max campaign | 2026-12-06 |
+| HC-148778 | https://support.google.com/google-ads/answer/148778 | About the Ad preview and diagnosis tool | 2026-12-06 |
+| HC-14881035 | https://support.google.com/google-ads/answer/14881035 | About auto-pause for low activity keywords | 2026-12-06 |
+| HC-15249267 | https://support.google.com/google-ads/answer/15249267 | About the enhanced conversions for leads diagnostics report | 2026-12-06 |
+| HC-15713840 | https://support.google.com/google-ads/answer/15713840 | About enhanced conversions for leads | 2026-12-06 |
+| HC-15973205 | https://support.google.com/google-ads/answer/15973205 | Channel controls in Demand Gen campaigns | 2026-12-06 |
+| HC-16041697 | https://support.google.com/google-ads/answer/16041697 | YouTube Shorts ads: Asset specs and best practices | 2026-12-06 |
+| HC-16176749 | https://support.google.com/google-ads/answer/16176749 | About asset group URL options in Performance Max | 2026-12-06 |
+| HC-16214371 | https://support.google.com/google-ads/answer/16214371 | Enhance your conversion measurement and ad performance with Google tag gateway for advertisers | 2026-12-06 |
+| HC-16286960 | https://support.google.com/google-ads/answer/16286960 | Search Partner Network (SPN) Announcements | 2026-12-06 |
+| HC-16450159 | https://support.google.com/google-ads/answer/16450159 | About AI Max experiments | 2026-12-06 |
+| HC-16489313 | https://support.google.com/google-ads/answer/16489313 | Use text guidelines with Performance Max and Search campaigns (beta) | 2026-12-06 |
+| HC-16738708 | https://support.google.com/google-ads/answer/16738708 | Turn text customization on or off in Search campaigns | 2026-12-06 |
+| HC-16884284 | https://support.google.com/google-ads/answer/16884284 | Updates to your enhanced conversions settings | 2026-12-06 |
+| HC-1704424 | https://support.google.com/google-ads/answer/1704424 | Manage your spend in Google Ads | 2026-12-06 |
+| HC-1704443 | https://support.google.com/google-ads/answer/1704443 | About overdelivery and your average daily budget | 2026-12-06 |
+| HC-17061251 | https://support.google.com/google-ads/answer/17061251 | Changes to target based bid strategies | 2026-12-06 |
+| HC-17091672 | https://support.google.com/google-ads/answer/17091672 | Demand Gen campaigns specs and format requirements | 2026-12-06 |
+| HC-17125145 | https://support.google.com/google-ads/answer/17125145 | Frequently asked questions about changes to Target-based bid strategies | 2026-12-06 |
+| HC-17140115 | https://support.google.com/google-ads/answer/17140115 | Use AI content label settings and disclosures | 2026-12-06 |
+| HC-17141078 | https://support.google.com/google-ads/answer/17141078 | About video assets specifications and ad format guidelines for Demand Gen campaigns | 2026-12-06 |
+| HC-1722047 | https://support.google.com/google-ads/answer/1722047 | About the Google Search Network | 2026-12-06 |
+| HC-18385152 | https://support.google.com/google-ads/answer/18385152 | About channel prioritization and budget allocation | 2026-12-06 |
+| HC-18826097 | https://support.google.com/google-ads/answer/18826097 | About ads in AI-powered experiences in Google Search | 2026-12-06 |
+| HC-19888 | https://support.google.com/google-ads/answer/19888 | About change history | 2026-12-06 |
+| HC-2375423 | https://support.google.com/google-ads/answer/2375423 | About overdelivery and your average daily budget | 2026-12-06 |
+| HC-2375454 | https://support.google.com/google-ads/answer/2375454 | Choose your bid and budget | 2026-12-06 |
+| HC-2375464 | https://support.google.com/google-ads/answer/2375464 | About video ad formats | 2026-12-06 |
+| HC-2453978 | https://support.google.com/google-ads/answer/2453978 | About keyword status | 2026-12-06 |
+| HC-2454012 | https://support.google.com/google-ads/answer/2454012 | Exclude specific webpages and videos | 2026-12-06 |
+| HC-2472708 | https://support.google.com/google-ads/answer/2472708 | About the search terms report | 2026-12-06 |
+| HC-2472738 | https://support.google.com/google-ads/answer/2472738 | How your data segments work | 2026-12-06 |
+| HC-2545661 | https://support.google.com/google-ads/answer/2545661 | Expand your reach to YouTube users | 2026-12-06 |
+| HC-2616014 | https://support.google.com/google-ads/answer/2616014 | Low search volume: Definition | 2026-12-06 |
+| HC-2701222 | https://support.google.com/google-ads/answer/2701222 | About your data segments for Search ads | 2026-12-06 |
+| HC-2732132 | https://support.google.com/google-ads/answer/2732132 | About bid adjustments | 2026-12-06 |
+| HC-3022575 | https://support.google.com/google-ads/answer/3022575 | About Keyword Planner forecasts | 2026-12-06 |
+| HC-3030657 | https://support.google.com/google-ads/answer/3030657 | About cross-account conversion tracking | 2026-12-06 |
+| HC-3095550 | https://support.google.com/google-ads/answer/3095550 | About auto-tagging | 2026-12-06 |
+| HC-6034106 | https://support.google.com/google-ads/answer/6034106 | Use frequency capping | 2026-12-06 |
+| HC-6055025 | https://support.google.com/google-ads/answer/6055025 | Skippable in-stream ads | 2026-12-06 |
+| HC-6058574 | https://support.google.com/google-ads/answer/6058574 | About dynamic sitelink assets | 2026-12-06 |
+| HC-6076199 | https://support.google.com/google-ads/answer/6076199 | About tracking in Google Ads | 2026-12-06 |
+| HC-6095882 | https://support.google.com/google-ads/answer/6095882 | Measure calls from ads | 2026-12-06 |
+| HC-6098371 | https://support.google.com/google-ads/answer/6098371 | About dynamic structured snippet assets | 2026-12-06 |
+| HC-6100664 | https://support.google.com/google-ads/answer/6100664 | About phone call conversion tracking | 2026-12-06 |
+| HC-6305348 | https://support.google.com/google-ads/answer/6305348 | Set up tracking with ValueTrack parameters | 2026-12-06 |
+| HC-7102995 | https://support.google.com/google-ads/answer/7102995 | Add negative keywords to campaigns | 2026-12-06 |
+| HC-7175034 | https://support.google.com/google-ads/answer/7175034 | About account level automated assets | 2026-12-06 |
+| HC-7331110 | https://support.google.com/google-ads/answer/7331110 | Exclude placements at the account level | 2026-12-06 |
+| HC-7337243 | https://support.google.com/google-ads/answer/7337243 | Use Keyword Planner | 2026-12-06 |
+| HC-7381968 | https://support.google.com/google-ads/answer/7381968 | About Maximize conversions bidding | 2026-12-06 |
+| HC-7686447 | https://support.google.com/google-ads/answer/7686447 | About conversion adjustments | 2026-12-06 |
+| HC-9054021 | https://support.google.com/google-ads/answer/9054021 | Add a Final URL suffix | 2026-12-06 |
+| HC-9121108 | https://support.google.com/google-ads/answer/9121108 | About Target impression share bidding | 2026-12-06 |
+| HC-9566341 | https://support.google.com/google-ads/answer/9566341 | About image assets for Search campaigns | 2026-12-06 |
+| HC-9841640 | https://support.google.com/google-ads/answer/9841640 | Google Ads account suspensions overview | 2026-12-06 |
+| HC-9978556 | https://support.google.com/google-ads/answer/9978556 | About access levels in your Google Ads account | 2026-12-06 |
+| POL-10249050 | https://support.google.com/adspolicy/answer/10249050 | YouTube and Discover Feed ad requirements | 2026-12-06 |
+| POL-10347108 | https://support.google.com/adspolicy/answer/10347108 | Image assets format requirements | 2026-12-06 |
+| POL-1054210 | https://support.google.com/adspolicy/answer/1054210 | Sitelink asset requirements | 2026-12-06 |
+| POL-15938075 | https://support.google.com/adspolicy/answer/15938075 | Circumventing systems | 2026-12-06 |
+| POL-17257106 | https://support.google.com/adspolicy/answer/17257106 | Updates to AI labeling requirements (July 2026) | 2026-12-06 |
+| POL-6020955 | https://support.google.com/adspolicy/answer/6020955 | Misrepresentation | 2026-12-06 |
+| POL-6021546 | https://support.google.com/adspolicy/answer/6021546 | Editorial | 2026-12-06 |
+| POL-6118 | https://support.google.com/adspolicy/answer/6118 | Trademarks | 2026-12-06 |
+| POL-6368661 | https://support.google.com/adspolicy/answer/6368661 | Destination requirements | 2026-12-06 |
+| POL-9338593 | https://support.google.com/adspolicy/answer/9338593 | Fix a disapproved ad or appeal a policy decision | 2026-12-06 |
 
 ## 17. Google Ads MCP server (live data, optional) — checked 2026-12-06
 

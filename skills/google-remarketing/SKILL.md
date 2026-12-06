@@ -1,6 +1,6 @@
 ---
 name: google-remarketing
-description: "Plans and checks Google Ads remarketing for high-ticket B2B lead generation with a long sales cycle: first a gate for Google's Health sensitive interest category (remarketing, Customer Match and Lookalike are not allowed for ads about treating or managing chronic conditions), EEA/UK/CH consent and Customer Match eligibility; then the audience architecture (Google tag, GA4, YouTube and CRM Customer Match lists, durations, list-size minimums, a network URL parameter that keeps cheap Display/PMax clicks out of Search lists), a warm → hot strategy map by stage and product, Search remarketing (RLSA observation vs targeting, separate campaigns for costly and competitor terms), visual remarketing (Display, Demand Gen on Discover and Gmail with optimized targeting off and own lists only, creative and frequency rules), YouTube remarketing (one Demand Gen campaign each for In-Stream, In-Feed, Shorts; warm-viewer script; Unlisted upload), evaluation with view-through conversions and cost per customer, launch order and troubleshooting. Use when the user asks to set up or review remarketing or retargeting in Google Ads, build audience lists, upload a CRM list, run RLSA, banner, Gmail or YouTube remarketing, asks whether remarketing is allowed for a wellness or health-adjacent product, or says 'ремаркетинг Google', 'настрой аудитории', 'список клиентов в Google Ads', 'Customer Match', 'поисковый ремаркетинг', 'баннерный ремаркетинг', 'ремаркетинг в YouTube', 'Demand Gen на тёплую аудиторию', 'почему нет показов ремаркетинга', 'можно ли ремаркетинг для здоровья'."
+description: "Plans and checks Google Ads remarketing for high-ticket B2B lead generation with a long sales cycle: first a gate for Google's Health sensitive interest category (remarketing, Customer Match, Lookalike and audience expansion are not allowed for ads about health conditions, procedures or devices), EEA/UK/CH consent (incl. Customer Match uploads) and Customer Match eligibility; then the audience architecture (Google tag, GA4, YouTube and CRM Customer Match lists, durations, list-size minimums, a source label on clicks that keeps cheap Display/PMax clicks out of Search lists), a warm → hot strategy map by stage and product, Search remarketing (RLSA observation vs targeting, separate campaigns for costly and competitor terms), visual remarketing (Display, Demand Gen on Discover and Gmail with optimized targeting off and own lists only, creative rules, frequency levers because Demand Gen has no frequency cap), YouTube remarketing (one Demand Gen campaign each for In-Stream, In-Feed, Shorts; warm-viewer script; Unlisted upload), evaluation with view-through conversions and cost per customer, launch order and troubleshooting. Use when the user asks to set up or review remarketing or retargeting in Google Ads, build audience lists, upload a CRM list, run RLSA, banner, Gmail or YouTube remarketing, asks whether remarketing is allowed for a wellness or health-adjacent product, or says 'ремаркетинг Google', 'настрой аудитории', 'список клиентов в Google Ads', 'Customer Match', 'поисковый ремаркетинг', 'баннерный ремаркетинг', 'ремаркетинг в YouTube', 'Demand Gen на тёплую аудиторию', 'почему нет показов ремаркетинга', 'можно ли ремаркетинг для здоровья'."
 argument-hint: "[gate|audiences|map|search|visual|youtube|review|troubleshoot] <product, market, site, account or list data>"
 ---
 
@@ -24,15 +24,15 @@ Read the client profile first (`~/.claude/sattva-ads/profile.md`: `## Business`,
 
 ## Workflows
 
-**A. Gate — always first.** Health check H1–H6, consent, Customer Match eligibility: [google-remarketing-gate](references/google-remarketing-gate.md) §1–5. 🔴 = no curated audiences for those ads; 🟡 = owner decides and records D<n>; stop there until resolved.
+**A. Gate — always first.** Health check H1–H6, consent, Customer Match eligibility, narrow-targeting limits: [google-remarketing-gate](references/google-remarketing-gate.md) §1–6. 🔴 = no curated audiences for those ads; 🟡 = owner decides and records D<n>; stop there until resolved.
 
-**B. Audience architecture.** Sources [google-audiences](references/google-audiences.md) §1 → network label on clicks §2 → sizes and durations §3 → base set and per-source lists §4. Result: audience table with rule, duration, expected size, role.
+**B. Audience architecture.** Sources [google-audiences](references/google-audiences.md) §1 → source label on clicks §2 → sizes and durations §3 → base set and per-source lists §4. Result: audience table with rule, duration, expected size, role.
 
 **C. Strategy map.** Stages warm → hot by product, one message per stage, exclusions between stages: [google-audiences](references/google-audiences.md) §5.
 
 **D. Search remarketing.** Strategy menu S1–S7, settings, landing options, waves: [google-search-remarketing](references/google-search-remarketing.md) §1–4. Keywords → `google-keywords`; bids and budgets → `google-campaign-builder`.
 
-**E. Visual remarketing.** Type and order, settings checklist, creative rules, frequency, placements, Gmail test: [google-visual-remarketing](references/google-visual-remarketing.md) §1–6.
+**E. Visual remarketing.** Type and order, settings checklist, creative rules, frequency levers, placements, Gmail test: [google-visual-remarketing](references/google-visual-remarketing.md) §1–6.
 
 **F. YouTube remarketing.** One campaign per placement, order, warm script, production and Unlisted upload: [google-youtube-remarketing](references/google-youtube-remarketing.md) §1–4.
 
@@ -51,12 +51,14 @@ Render as Markdown (no code blocks around tables). Plans in the owner's language
 
 ## Rules
 
-- No audience plan before the gate. Health-category ads get no remarketing, Customer Match, Lookalike or audience expansion; predefined Google audiences only [GOOGLE:POL-16701855] [GOOGLE:POL-143465]. Unclear = restricted until the owner decides [RULE].
+- No audience plan before the gate. Health-category ads get no remarketing, Customer Match, Lookalike or audience expansion; predefined Google audiences only [GOOGLE:POL-16701855] [GOOGLE:POL-143465]. The category is broad (any physical or mental condition, intimate health, invasive or cosmetic procedures, disability) and a flag may sit on the whole domain [GOOGLE:POL-16701855] [GOOGLE:HC-7476585]. Unclear = restricted until the owner decides [RULE].
 - Never invent list sizes, match rates or conversions; sizes come from Audience manager or GA4 with source and date [RULE].
-- Platform facts carry `[GOOGLE:…]` tags (tag → URL in `../google-ads-audit/references/google-source-map.md`); own heuristics carry `[RULE]`. Numeric thresholds are practitioner heuristics, not Google benchmarks; amounts in USD. Not in the docs sheet → "(not verified in Google docs)".
-- Precedence: Google docs for mechanics; `[RULE]` for method. Where this skill departs from a Google default, Google's definition is stated next to it: lists serve from 100 active users [GOOGLE:HC-7476585] but a targeted list should hold ≥1,000 [RULE]; Observation is Google's Search default and Targeting the Display/Video default [GOOGLE:HC-7365594]; optimized targeting looks beyond your segments [GOOGLE:HC-13541369] and stays off here [RULE].
+- Platform facts carry `[GOOGLE:…]` tags (tag → URL in `../google-ads-audit/references/google-source-map.md`); own heuristics carry `[RULE]`. Numeric thresholds are practitioner heuristics, not Google benchmarks; amounts in USD. Not in the docs sheet → "(not verified in Google docs)" or "check in the account".
+- Precedence: Google docs for mechanics; `[RULE]` for method. Where this skill departs from a Google default, Google's definition is stated next to it: lists serve from 100 active users [GOOGLE:HC-7476585] but a targeted list should hold ≥1,000 [RULE]; Google recommends Observation on Search and Targeting on Display [GOOGLE:HC-7365594]; optimized targeting is on by default and looks beyond your segments [GOOGLE:HC-10537509] [GOOGLE:HC-10538014], so it is switched off in every ad group here [RULE].
 - Never use Performance Max for remarketing: audience signals are suggestions [GOOGLE:HC-14587068].
 - Keep cheap-source visitors (Display, PMax, Demand Gen, social) out of Search-visitor lists [RULE].
+- Demand Gen: no frequency cap, no Observation mode (except demographics), no `{network}` label [GOOGLE:HC-6034106] [GOOGLE:HC-17051545] [GOOGLE:HC-6305348]; plan other levers and a static source label per campaign [RULE].
+- Google may attach your unapplied Customer Match lists to Smart Bidding and optimized targeting by itself [GOOGLE:HC-6379332]: upload no CRM list until the gate is green [RULE].
 - Judge on CRM cost per qualified lead and per customer plus view-through conversions, after about a month; never on CTR [RULE].
 - The account owner approves every activation and every spend change; build everything paused; never delete campaigns, ads, audiences or conversions — pause them [RULE].
 - Never store raw CRM exports with campaign files; only match fields leave the CRM; consent and lawful basis are the client's legal decision [RULE].
@@ -71,10 +73,10 @@ The official Google Ads MCP server can read campaigns, audiences and conversion 
 
 ## Files
 
-- `references/google-remarketing-gate.md` — Health sensitive category check H1–H6 and verdict, EEA/UK/CH consent, Customer Match eligibility and limits, gate output
-- `references/google-audiences.md` — data sources, network label on clicks, sizes and durations, base audience set, strategy map by stage and product, maintenance
+- `references/google-remarketing-gate.md` — Health sensitive category check H1–H6 and verdict, EEA/UK/CH consent and Customer Match upload consent, Customer Match eligibility and limits, narrow-targeting and finance restrictions, gate output
+- `references/google-audiences.md` — data sources, source label on clicks, sizes and durations, base audience set, strategy map by stage and product, maintenance
 - `references/google-search-remarketing.md` — RLSA mechanics, strategies S1–S7, campaign settings, landing options, waves
-- `references/google-visual-remarketing.md` — Display → Demand Gen, channel order, settings checklist, creative rules, frequency, placements, Gmail test
+- `references/google-visual-remarketing.md` — Display → Demand Gen, channel order, settings checklist, creative rules, frequency levers, placements, Gmail test
 - `references/google-youtube-remarketing.md` — Demand Gen video, one campaign per placement, warm-viewer script, production, Unlisted upload
 - `references/google-remarketing-control.md` — launch order, evaluation, audience life cycle, troubleshooting
 - `examples/remarketing-plan.md` — illustrative gate, audience set, strategy map, launch plan and one-month review for a fictional advertiser

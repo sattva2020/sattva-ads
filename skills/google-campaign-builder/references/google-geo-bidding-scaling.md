@@ -2,14 +2,14 @@
 
 Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ads-audit/references/google-source-map.md`). `[RULE]` = practitioner heuristic; numeric thresholds are practitioner heuristics, not Google benchmarks.
 
-## 1. Geo selection ("golden geo")
+## 1. Geo selection (priority markets)
 
 - Never target "all countries and territories"; pick countries by hand [RULE].
 - In a large, expensive market do not start with the whole country: start where buyers concentrate and the budget can be visible every day [RULE].
-- Golden geo = overlap of three things: where the buyer types are dense (business districts, industry clusters, regions of past won deals in the CRM), where your price level fits, and where your ad and landing language is spoken [RULE].
+- Priority area = overlap of three things: where the buyer types are dense (business districts, industry clusters, regions of past won deals in the CRM), where your price level fits, and where your ad and landing language is spoken [RULE].
 - CRM geography of won deals beats any research; use research only when the CRM has too few deals [RULE].
 - Starting size from the budget: expected qualified leads per month = budget / allowed cost per qualified lead. Under ~10 → smallest sensible area (a few metro areas or one region); more → a larger region or the country [RULE].
-- Write a **geo ladder** of 2–4 phases, each with a measurable trigger to move on, e.g. "cost per qualified lead ≤ allowed for 4 weeks and impression share lost to budget > 20 %" [RULE].
+- Write a **geo ladder** of 2–4 phases, each with a measurable trigger to move on, e.g. "cost per qualified lead ≤ allowed for 4 weeks and impression share lost to budget > 20 %" [RULE]. The budget-loss trigger fits Manual CPC and Target CPA only: Maximize conversions is built to spend the whole budget and Google does not recommend the Lost IS (budget) column for it, so there use the budget simulator and recommendations [GOOGLE:HC-7381968].
 - Prefer one campaign per market over location bid adjustments; split by geo only for a different language, landing page, budget or cost per lead [RULE].
 - Use exclusions for regions you cannot serve or that send junk [RULE].
 
@@ -27,20 +27,22 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 - Brand campaign: ~5–10 clicks a day at its max CPC cap (types §3) [RULE].
 - A product or market that needs its own spending limit gets its own campaign [RULE].
 - Demand Gen: platform minimum USD 5/day; with Target CPA, daily budget ≥ 10 × target [GOOGLE:HC-13695777].
-- AI Max is not effective when budget-limited [GOOGLE:HC-15909989]; a Search campaign limited by budget can also lose identical queries to PMax [GOOGLE:HC-7478529].
+- Overdelivery: on a given day Google can spend up to 2 × the daily budget, but a month never bills more than 30.4 × the daily budget [GOOGLE:HC-1704443] [GOOGLE:HC-2375454]. Show this at approval: the owner approves a daily amount, the day-to-day spend swings around it; in the first days judge spend over the week [RULE].
+- Campaign total budget (a sum for a date range) suits launches with an end date; channel-priority settings do not apply to it, except in Demand Gen [GOOGLE:HC-10486938] [GOOGLE:HC-18385152].
+- AI Max is not effective when budget-limited [GOOGLE:HC-15910187]; a Search campaign limited by budget can also lose identical queries to PMax [GOOGLE:HC-7478529].
 
 ## 4. Bid strategies
 
 | Strategy | Smart Bidding? | Use |
 |---|---|---|
 | Manual CPC | no | launch of non-brand Search on an account with no reliable primary conversions; per-keyword caps ≤ allowed CPC [RULE] |
-| Target impression share | no [GOOGLE:HC-6167148] | brand campaign, with a max CPC cap [RULE] |
-| Maximize clicks | no [GOOGLE:HC-6167148] | avoid for lead gen: it buys the cheapest clicks, not buyers [RULE] |
-| Maximize conversions | yes [GOOGLE:HC-7065882] | step 2 of the ladder |
-| Target CPA (formerly "Maximize conversions with a Target CPA", renamed June 2026) | yes [GOOGLE:HC-7065882] | step 3 |
+| Target impression share | no [GOOGLE:HC-7065882] | brand campaign, with a max CPC cap [RULE] |
+| Maximize clicks | no [GOOGLE:HC-7065882] | avoid for lead gen: it buys the cheapest clicks, not buyers [RULE] |
+| Maximize conversions | yes [GOOGLE:HC-7065882] | step 2 of the ladder; it aims to spend the whole budget, and moving from Manual CPC with an under-spent budget can raise spend significantly [GOOGLE:HC-7381968], so set the daily budget to the approved amount before switching [RULE] |
+| Target CPA (formerly "Maximize conversions with a Target CPA", renamed June 2026) | yes [GOOGLE:HC-7065882] [GOOGLE:DEV-BLOG-2026-06-BIDDING] | step 3 |
 | Target ROAS / Maximize conversion value | yes [GOOGLE:HC-7065882] | only with real, differing values per conversion imported from the CRM and enough volume (§5) [RULE] |
 
-Manual CPC bids per keyword: start between the low and high top-of-page estimate (Keyword Planner; not verified in Google docs), hotter intent higher, research-type lower, never above allowed CPC [RULE]. No impressions → raise the cap ≤ 20 % per day toward the first-page level, wait 1–2 days; expensive or junk clicks → fix keywords and negatives, not the bid [RULE].
+Manual CPC bids per keyword: start between the low and high top-of-page bid columns of Keyword Planner (about the 20th and 80th percentile of the past 30 days' bids for the chosen location and network; they are bids, not what clicks cost, and real CPC is usually lower) [GOOGLE:HC-3022575], hotter intent higher, research-type lower, never above allowed CPC [RULE]. No impressions → raise the cap ≤ 20 % per day toward the first-page level, wait 1–2 days; expensive or junk clicks → fix keywords and negatives, not the bid [RULE].
 
 ## 5. Ladder to Smart Bidding
 
@@ -50,9 +52,11 @@ Google sets no hard minimum to switch; it recommends baselines per strategy and 
 |---|---|---|
 | 1 Manual CPC | launch | phrase + exact, caps ≤ allowed CPC [RULE] |
 | 2 Maximize conversions | ≥ 30 primary conversions in the last 30 days (50+ is comfortable), campaign stable for 2+ weeks, tracking gate 🟢 [RULE] | switch, then hold 2–4 weeks with no other change [RULE] |
-| 3 Target CPA | step 2 stable 2–4 weeks | start at the observed average CPA of step 2 + ~20 %; lower ≤ 10 % per step every 1–2 weeks; volume drops → return to the last working value [RULE] |
+| 3 Target CPA | step 2 stable 2–4 weeks | start at the actual CPA of step 2, or Google's suggestion (30-day average CPA adjusted for conversion delay) [GOOGLE:HC-6268632]; no +20 % cushion: since 17 Aug 2026 a Target CPA / ROAS campaign limited by budget is steered to the set target instead of over-performing it [GOOGLE:HC-17061251] [GOOGLE:HC-17125145] (check in the account), so a looser target just raises cost per lead; lower ≤ 10 % per step every 1–2 weeks; volume drops → return to the last working value [RULE] |
 | 4 Target ROAS | only with imported deal values that differ a lot and ≥ 50 conversions in 30 days [RULE] [GOOGLE:HC-7065882] | most B2B lead accounts stay on Target CPA [RULE] |
 
+- **Hard CPC ceiling on Smart Bidding:** a max CPC limit on Target CPA exists only in a portfolio strategy (Google does not recommend it) [GOOGLE:HC-6268632]; Target impression share has one in a standard strategy [GOOGLE:HC-9121108]. If the owner needs a strict ceiling, that is the route; otherwise stay on Manual CPC [RULE].
+- **Test the switch with a Search custom experiment, not a copy campaign:** it splits traffic or budget at random (50/50 recommended, the split cannot change after start), runs 4–6 weeks or more, drops the first 7 days from results, and Google allows one experiment at a time [GOOGLE:HC-10683687] [GOOGLE:HC-13826584] (check limits in the account). At B2B volumes significance is rarely reached: read it as a direction, and a separate test campaign has no random split at all [RULE].
 - **Long-cycle B2B rarely reaches 30 qualified leads a month per campaign.** Options in order: stay on Manual CPC (a valid end state); merge campaigns that serve the same product and language; train on an earlier CRM-validated signal per the low-volume ladder in `google-tracking-ga4` (`google-conversion-choice.md`) [RULE].
 - Smart Bidding a month later clearly worse than Manual CPC on cost per qualified lead → go back to Manual CPC; this happens and is not a failure [RULE].
 - Do not jump between strategies; each switch is a new learning period [RULE] [GOOGLE:HC-13020501].
