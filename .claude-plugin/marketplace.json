@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "sattva-ads",
+  "description": "Claude Code skills for running paid ads on Meta (Facebook / Instagram) and Google Ads: audits, gated campaign launches, tracking, CRM audiences, lead generation and creative production.",
+  "owner": {
+    "name": "Ruslan Griban",
+    "url": "https://github.com/sattva2020"
+  },
+  "plugins": [
+    {
+      "name": "sattva-ads",
+      "description": "Paid-ads skills for Meta and Google Ads: account audits, campaign type choice, gated launches built paused, tracking and offline conversions, CRM audiences and remarketing, B2B lead gen, ad copy and creative production.",
+      "source": "./",
+      "category": "marketing"
+    }
+  ]
+}

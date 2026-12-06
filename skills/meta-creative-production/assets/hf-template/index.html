@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+  Meta ad template: product footage full-bleed (object-fit: cover), then a CTA end card
+  (headline, brand line, button, animated pointer). Default canvas 9:16 1440x2560, 6 s video + 3 s card.
+  scripts/build_rows.py copies this project once per format (9x16, 4x5, 1x1) and stamps the canvas size
+  and the timings (video length, card start, root length) into each copy: HyperFrames variables cannot
+  change the canvas size or the root's data-duration. Text-bearing variables come from rows.json.
+  Text lives only in #safe: top 14%, bottom 35%, sides 6% of the canvas (Meta Reels/Stories safe zone).
+-->
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"name","type":"string","label":"Output file name (batch rows; not shown)","default":"preview"},
+    {"id":"video","type":"string","label":"Product video (assets/...)","default":"assets/product.mp4"},
+    {"id":"headline","type":"string","label":"Headline (<= 27 chars)","default":"Massage roller for your spa","maxLength":60},
+    {"id":"brand","type":"string","label":"Brand / product line","default":"RollPro · Northwind","maxLength":60},
+    {"id":"cta","type":"string","label":"CTA button text","default":"Get a quote","maxLength":30},
+    {"id":"pointer","type":"enum","label":"Pointer","default":"finger","options":[{"value":"finger","label":"Finger"},{"value":"arrow","label":"Arrow"}]},
+    {"id":"brand_color","type":"color","label":"Brand colour (button)","default":"#B8430F"},
+    {"id":"logo","type":"string","label":"Logo (assets/..., empty = none)","default":""},
+    {"id":"lang","type":"string","label":"Language code","default":"en"},
+    {"id":"dir","type":"enum","label":"Text direction","default":"ltr","options":[{"value":"ltr","label":"LTR"},{"value":"rtl","label":"RTL"}]}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0e1014; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Inter", sans-serif; }
+      #product {
+        position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+        object-fit: cover; z-index: 1;
+      }
+      #endcard { position: absolute; inset: 0; z-index: 2; background: #0e1014; }
+      /* Meta safe zone: top 14%, bottom 35%, 6% each side. All text and the pointer stay in here. */
+      #safe {
+        position: absolute; left: 6%; right: 6%; top: 14%; bottom: 35%;
+        container-type: size;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center;
+      }
+      #safe-inner { width: 100%; display: flex; flex-direction: column; align-items: center; }
+      #logo { height: min(9cqw, 9cqh); width: auto; margin-bottom: min(3cqw, 3cqh); }
+      #brand-line {
+        color: #ffb38a; font-weight: 700; letter-spacing: 0.02em;
+        font-size: min(4.6cqw, 6.2cqh); margin-bottom: min(2.5cqw, 3cqh);
+      }
+      #headline {
+        color: #ffffff; font-weight: 900; line-height: 1.08;
+        font-size: min(8.2cqw, 11cqh); max-width: 100%; overflow-wrap: anywhere;
+      }
+      #cta-wrap { position: relative; margin-top: min(6cqw, 7cqh); }
+      #cta-btn {
+        display: inline-block; background: var(--brand_color, #B8430F); color: #ffffff;
+        font-weight: 700; font-size: min(5.8cqw, 7.8cqh); line-height: 1;
+        padding: min(3.4cqw, 4.4cqh) min(7cqw, 9cqh); border-radius: 999px; white-space: nowrap;
+      }
+      /* Pointer tip rests on the button's lower right edge; GSAP flies it in from below right. */
+      #pointer { position: absolute; left: 88%; top: 60%; width: min(13cqw, 17cqh); height: auto; }
+      #pointer svg { display: block; width: 100%; height: auto; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="9"
+      data-width="1440"
+      data-height="2560"
+      data-fps="30"
+    >
+      <video
+        id="product"
+        class="clip"
+        data-start="0"
+        data-duration="6"
+        data-track-index="0"
+        src="assets/product.mp4"
+        data-var-src="video"
+        muted
+        playsinline
+      ></video>
+      <div id="endcard" class="clip" data-start="6" data-duration="3" data-track-index="1">
+        <div id="safe">
+          <div id="safe-inner">
+            <img id="logo" alt="" src="" data-var-src="logo" />
+            <div id="brand-line" data-layout-allow-safe-zone data-var-text="brand">RollPro · Northwind</div>
+            <h1 id="headline" data-layout-allow-safe-zone data-var-text="headline">Massage roller for your spa</h1>
+            <div id="cta-wrap" data-layout-allow-overflow>
+              <span id="cta-btn"><span id="cta-text" data-var-text="cta">Get a quote</span></span>
+              <div id="pointer">
+                <svg id="ptr-finger" viewBox="0 0 100 120" aria-hidden="true">
+                  <path d="M30 8 a9 9 0 0 1 18 0 v42 l4 -1 a8 8 0 0 1 15 4 l3 -1 a8 8 0 0 1 14 5 l2 0 a8 8 0 0 1 12 7 v26 c0 18 -12 30 -30 30 h-14 c-12 0 -20 -6 -27 -16 l-20 -28 a8 8 0 0 1 12 -11 l11 11 z"
+                        fill="#ffffff" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+                </svg>
+                <svg id="ptr-arrow" viewBox="0 0 100 120" aria-hidden="true">
+                  <path d="M6 4 L6 96 L30 74 L46 112 L64 104 L48 68 L82 68 Z"
+                        fill="#ffffff" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      document.documentElement.lang = v.lang || "en";
+      document.documentElement.dir = v.dir === "rtl" ? "rtl" : "ltr";
+      if (!v.logo) document.getElementById("logo").style.display = "none";
+      document.getElementById(v.pointer === "arrow" ? "ptr-finger" : "ptr-arrow").style.display = "none";
+
+      const T = parseFloat(document.getElementById("endcard").dataset.start); // card start = video length
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#safe-inner", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T + 0.05);
+      tl.fromTo("#pointer", { opacity: 0, xPercent: 140, yPercent: 160 }, { opacity: 1, xPercent: 0, yPercent: 0, duration: 0.7, ease: "power2.inOut" }, T + 0.45);
+      // two taps, so the card keeps moving to the end; final state lands before the card ends
+      [T + 1.25, T + 2.15].forEach((t) => {
+        tl.to("#pointer", { scale: 0.86, duration: 0.12, ease: "power1.in", transformOrigin: "10% 5%" }, t);
+        tl.to("#pointer", { scale: 1, duration: 0.18, ease: "power1.out" }, t + 0.12);
+        tl.fromTo("#cta-btn", { scale: 1 }, { scale: 1.07, duration: 0.12, ease: "power1.out" }, t + 0.06);
+        tl.to("#cta-btn", { scale: 1, duration: 0.25, ease: "power1.inOut" }, t + 0.18);
+      });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

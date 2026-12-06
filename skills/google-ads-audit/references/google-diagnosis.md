@@ -1,0 +1,54 @@
+# Bad-day diagnosis and troubleshooting
+
+Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in [google-source-map.md](google-source-map.md)). `[RULE]` = this plugin's practitioner heuristic. Numeric thresholds are practitioner heuristics, not Google benchmarks; amounts in USD.
+
+Three principles for every case [RULE]:
+1. **Numbers over impressions.** "No impressions" means zero in the Impressions column for the right date range, not "a colleague searched and didn't see the ad". Never search for your own ads to check them; use the ad preview tool or the columns (tool behaviour not verified in Google docs).
+2. **One layer at a time, cheapest check first:** date range → delivery → policy → tracking → CRM → only then bids, budgets, keywords or copy.
+3. **One fix at a time**, with a re-check date; never stack fixes on a bad day.
+
+## 1. Bad-day protocol (results dropped)
+
+1. **How long live / since the last change?** Under 7 days since launch or a structural change → this is the control-day protocol (`google-post-launch.md`), not a bad day. Learning status after a structural change lasts at most 7 days and does not stop serving [GOOGLE:HC-13020501].
+2. **Compare windows, not days.** The last 7 days vs the previous 7, and the same 7 days four weeks earlier; widen to 60–90 days to find the break point on the chart [RULE]. One bad day inside a normal week is noise [RULE].
+3. **Delivery:** impressions, clicks, cost per campaign; status of campaign → ad group → keyword → ad; budget-limited; payment or account notices.
+4. **Policy:** disapproved or limited ads, assets, landing pages; account notices [GOOGLE:POL-176031] [GOOGLE:POL-15936857].
+5. **Tracking:** conversions column vs CRM leads for the same window; conversion action status; tag fired on a fresh test lead; offline upload history (`google-tracking-ga4` gate §3). Offline imports show in about 3 hours, and recent clicks can still convert later (conversion delay) [GOOGLE:HC-15081888] [GOOGLE:HC-6268632].
+6. **CRM:** did leads really drop, or did qualification, routing or the sales team change? Same window, by source.
+7. **Change history** filtered to the 1–3 days before the break: who changed what (people, scripts, auto-apply). Recent negatives, keyword or goal changes are the first suspects; roll back the specific change before anything else [RULE].
+8. **Outside causes:** site or form update, price change, stock, seasonality, holidays, competitor moves, consent banner change [RULE].
+9. **Only now** bids, budgets, keywords or copy — one change, ≤ 20% step (`google-post-launch.md` §3).
+
+**Verdict:** noise (hold) · tracking break (fix tracking; consider a data exclusion) · delivery or policy block (fix cause) · real demand or quality drop (one change, re-check date) [RULE].
+
+**Tracking outage for some days:** data exclusions are meant for tracking problems; exclude at least 90% of affected clicks accounting for conversion delay; avoid frequent or long use [GOOGLE:HC-10370710]. Owner's yes required [RULE]. Seasonality adjustments are only for expected major conversion-rate changes, ideally 1–7 days [GOOGLE:HC-10369906].
+
+## 2. Search troubleshooting by symptom
+
+| Symptom | Check in this order | Notes |
+|---|---|---|
+| **Zero impressions** | 1 date range · 2 statuses campaign → ad group → keyword → ad, all approved · 3 billing and account notices · 4 max CPC / target CPA not far below market · 5 locations, ad language, schedule, audience set to Targeting by mistake · 6 keywords with low search volume status · 7 policy issues · 8 ad preview tool last | Observation does not limit reach, Targeting does [GOOGLE:HC-7365594]. Manual CPC without impressions: raise the cap ≤ 20% per day toward the first-page level, wait 1–2 days (`google-campaign-builder`) [RULE]. A new account with approved ads and no delivery for days: ask support whether it is under review (not verified in Google docs) |
+| **Impressions, almost no clicks** | 1 search partners and Display off [GOOGLE:HC-9510373] [GOOGLE:HC-7193800] · 2 AI Max or broad match switched on [GOOGLE:HC-15910187] · 3 search terms vs intent · 4 top / absolute-top impression share near zero → ads shown low on the page · 5 the asset combinations actually served | A qualifying B2B ad (price signal, "for clinics") is expected to have a lower CTR; judge by qualified leads, not CTR [RULE] |
+| **Clicks, no leads** (most common) | 1 do competitors advertise on these terms at all (no ads may mean no buyers) · 2 search terms → who is clicking · 3 message match ad ↔ landing page · 4 walk the path and submit a test lead in every language version · 5 Ads conversions vs CRM (tag broken?) | Forms break silently after CMS, plugin or theme updates [RULE] |
+| **Leads, no sales** | lead → qualified → won by campaign and search term; sales feedback on 10 recent leads; bots or spam; the primary conversion is a raw form submit | Optimising for leads that never buy teaches bidding to find more of them: move the primary closer to money (`google-tracking-ga4`) [RULE] |
+| **Worked, then stopped** | bad-day protocol §1; bulk-applied recommendations in change history; site changes | Revert the identified change, one at a time [RULE] |
+| **Spend above daily budget** | daily spend vs daily budget over the month | Google may spend more than the daily budget on some days while keeping the monthly total near daily × 30.4 (not verified in Google docs); act only if the monthly total is exceeded |
+| **Search loses to PMax** | identical query: exact-match keyword wins; phrase/broad and PMax search themes share priority; Search can lose if limited by budget, low search volume or disapproved | [GOOGLE:HC-7478529] |
+
+## 3. Account suspension or policy block [RULE]
+
+Read the notice and the cited policy → fix the cause on the site, payment profile or ads → the owner appeals with documents → if refused, the owner contacts Google support or the account's Google contact. Never create a new account to bypass a suspension (not verified in Google docs).
+
+## 4. Visual campaigns: Display, Demand Gen, Gmail remarketing
+
+Facts: Demand Gen serves on YouTube, Discover, Gmail and the Google Display Network [GOOGLE:HC-13695777]; Display is moving into Demand Gen (migration from June 2026) [GOOGLE:HC-17051545]; Demand Gen minimum budget USD 5/day, with Target CPA daily budget ≥ 10 × target [GOOGLE:HC-13695777]; move to tCPA/tROAS after ≥ 50 conversions [GOOGLE:HC-14509385]; view-through window default 1 day, engaged-view 3 days [GOOGLE:HC-3123169]; data segments need 100 active users in the last 30 days to serve on Display, Search and YouTube [GOOGLE:HC-7476585].
+
+| Symptom | Check in this order |
+|---|---|
+| **Zero impressions** | 1 ads and assets approved · 2 policy issues, including Health sensitive-category limits: advertiser-curated audiences are not allowed for Health ads [GOOGLE:POL-16701855]; Demand Gen may be restricted in sensitive categories [GOOGLE:POL-143465] · 3 list size per network ≥ 100 active users (lists near the minimum deliver little; ≥ 1,000 before judging) [GOOGLE:HC-7476585] [RULE] · 4 budget at least the platform minimum; a temporary raise to test delivery is returned to plan within days (owner's yes) [RULE] |
+| **Impressions, few clicks** | normal for image ads: do not judge visual campaigns by CTR or search CTR benchmarks [RULE] |
+| **No conversions** | 1 add the view-through conversions column and read it with click conversions [GOOGLE:HC-3123169] · 2 CRM leads from these users · 3 visual campaigns warm up over several days and remarketing works through repeated exposure: no verdict in the first week [RULE] · 4 both click and view-through conversions at 0 and spend ≥ 5 × allowed cost per lead → review creatives and landing page with the owner [RULE] |
+| **Junk placements** | placement report (where ads showed) → exclude irrelevant sites and apps at account or campaign level (report and exclusion paths not verified in Google docs) |
+| **Reach wider than the lists** | optimized targeting looks beyond your segments; to turn it off add targeting signals first [GOOGLE:HC-13541369]; Lookalike in Demand Gen moves to suggestion mode in 2026 [GOOGLE:HC-16902001] |
+
+Indirect effect: compare brand searches and direct site visits before and after a remarketing launch; a rise there is evidence the campaign works even with few click conversions [RULE].

@@ -1,0 +1,127 @@
+# Source map for the google-* skills
+
+Shared by every `google-*` skill of this plugin. Google facts were checked against official pages on 2026-12-06 (the plugin's docs sheet `docs/research/google-docs-check.md`). Google changes its UI and policies often: re-open the URL before quoting a fact to a client.
+
+## 1. Tag kinds
+
+| Tag | Meaning | How to use |
+|---|---|---|
+| `[GOOGLE:HC-<id>]` | Google Ads Help Center article | platform mechanics, limits, defaults |
+| `[GOOGLE:HC-ANN-<id>]` | Google Ads announcements feed | dates of announced changes |
+| `[GOOGLE:POL-<id>]` | Google Ads policy article | what is allowed in ads, targeting and audiences |
+| `[GOOGLE:GA4-<id>]` | Google Analytics Help article | GA4 linking, key events, audiences, retention |
+| `[GOOGLE:GTM-<id>]` | Tag Manager Help article | GTM conversion tags |
+| `[GOOGLE:DEV-<name>]` | Google for Developers page | Ads API blog, Google Ads MCP server |
+| `[RULE]` | this plugin's own practitioner heuristic or operating rule | method, thresholds, order of work; not a Google statement |
+
+Rules for every skill:
+- Only tags from the table in §2 are valid. Never invent a tag or URL. A platform claim not covered by §2 is written with "(not verified in Google docs)".
+- Precedence: Google docs decide how the platform works; `[RULE]` decides what we do with it. Where a `[RULE]` departs from a Google default or recommendation (for example auto-apply off, Optimization score and Ad Strength not used as targets, broad match held back), the file states Google's own definition next to the rule.
+- Numeric thresholds tagged `[RULE]` are practitioner heuristics, not Google benchmarks. Amounts in USD unless the client profile says otherwise.
+- Client-specific IDs, sites, markets, CRM fields, owner decisions (D<n>) and owner rules (R<n>) come only from the client profile `~/.claude/sattva-ads/profile.md`; owner decisions and rules override skill defaults.
+
+## 2. Google tag → URL
+
+| Tag | Title | URL |
+|---|---|---|
+| `[GOOGLE:HC-2567043]` | Choose the right campaign type | https://support.google.com/google-ads/answer/2567043 |
+| `[GOOGLE:HC-6340491]` | About Video campaigns | https://support.google.com/google-ads/answer/6340491 |
+| `[GOOGLE:HC-15110871]` | Video Action Campaigns are being upgraded to Demand Gen | https://support.google.com/google-ads/answer/15110871 |
+| `[GOOGLE:HC-17051545]` | Google Display Ads campaigns have a new home in Demand Gen | https://support.google.com/google-ads/answer/17051545 |
+| `[GOOGLE:HC-15910187]` | How AI Max for Search campaigns works | https://support.google.com/google-ads/answer/15910187 |
+| `[GOOGLE:HC-15909989]` | Set up AI Max for Search campaigns | https://support.google.com/google-ads/answer/15909989 |
+| `[GOOGLE:HC-10724817]` | About Performance Max campaigns | https://support.google.com/google-ads/answer/10724817 |
+| `[GOOGLE:HC-14587068]` | Answering Your Top Questions About Performance Max | https://support.google.com/google-ads/answer/14587068 |
+| `[GOOGLE:HC-15726455]` | Negative keywords in Performance Max campaigns | https://support.google.com/google-ads/answer/15726455 |
+| `[GOOGLE:HC-16127398]` | More goals and image controls coming to Performance Max | https://support.google.com/google-ads/answer/16127398 |
+| `[GOOGLE:HC-16451273]` | Unlock more visibility and control in Performance Max | https://support.google.com/google-ads/answer/16451273 |
+| `[GOOGLE:HC-16279166]` | Evaluate Performance Max Results | https://support.google.com/google-ads/answer/16279166 |
+| `[GOOGLE:HC-16327396]` | About the search terms report in Performance Max | https://support.google.com/google-ads/answer/16327396 |
+| `[GOOGLE:HC-14005157]` | Troubleshooting the new customer acquisition goal | https://support.google.com/google-ads/answer/14005157 |
+| `[GOOGLE:HC-17091269]` | Performance Max campaigns specs and format requirements | https://support.google.com/google-ads/answer/17091269 |
+| `[GOOGLE:HC-7478529]` | About keyword matching options | https://support.google.com/google-ads/answer/7478529 |
+| `[GOOGLE:HC-2453972]` | About negative keywords | https://support.google.com/google-ads/answer/2453972 |
+| `[GOOGLE:HC-11396330]` | About account-level negative keywords | https://support.google.com/google-ads/answer/11396330 |
+| `[GOOGLE:HC-2453983]` | About negative keyword lists | https://support.google.com/google-ads/answer/2453983 |
+| `[GOOGLE:HC-6372658]` | About your Google Ads account limits | https://support.google.com/google-ads/answer/6372658 |
+| `[GOOGLE:HC-7684791]` | About responsive search ads | https://support.google.com/google-ads/answer/7684791 |
+| `[GOOGLE:HC-9921843]` | About Ad Strength for responsive search ads | https://support.google.com/google-ads/answer/9921843 |
+| `[GOOGLE:HC-12073962]` | Use as many asset types as possible | https://support.google.com/google-ads/answer/12073962 |
+| `[GOOGLE:HC-2375416]` | About sitelink assets | https://support.google.com/google-ads/answer/2375416 |
+| `[GOOGLE:HC-6079510]` | About callout assets | https://support.google.com/google-ads/answer/6079510 |
+| `[GOOGLE:HC-6280012]` | About structured snippet assets | https://support.google.com/google-ads/answer/6280012 |
+| `[GOOGLE:HC-7065882]` | About Smart Bidding | https://support.google.com/google-ads/answer/7065882 |
+| `[GOOGLE:HC-6167148]` | Pick the right bid strategy | https://support.google.com/google-ads/answer/6167148 |
+| `[GOOGLE:HC-13020501]` | About Smart Bidding learning | https://support.google.com/google-ads/answer/13020501 |
+| `[GOOGLE:HC-6268632]` | About target CPA bidding | https://support.google.com/google-ads/answer/6268632 |
+| `[GOOGLE:HC-10369906]` | About seasonality adjustments | https://support.google.com/google-ads/answer/10369906 |
+| `[GOOGLE:HC-10370710]` | About data exclusions | https://support.google.com/google-ads/answer/10370710 |
+| `[GOOGLE:HC-6167118]` | About Quality Score for Search campaigns | https://support.google.com/google-ads/answer/6167118 |
+| `[GOOGLE:HC-1722038]` | About advanced location options | https://support.google.com/google-ads/answer/1722038 |
+| `[GOOGLE:HC-1722078]` | About language targeting | https://support.google.com/google-ads/answer/1722078 |
+| `[GOOGLE:HC-11461796]` | About primary and secondary conversion actions | https://support.google.com/google-ads/answer/11461796 |
+| `[GOOGLE:HC-4677036]` | About account-default conversion goals | https://support.google.com/google-ads/answer/4677036 |
+| `[GOOGLE:HC-9143218]` | About campaign-specific conversion goals | https://support.google.com/google-ads/answer/9143218 |
+| `[GOOGLE:HC-3438531]` | About conversion counting options | https://support.google.com/google-ads/answer/3438531 |
+| `[GOOGLE:HC-3123169]` | About conversion windows | https://support.google.com/google-ads/answer/3123169 |
+| `[GOOGLE:HC-6259715]` | About attribution models | https://support.google.com/google-ads/answer/6259715 |
+| `[GOOGLE:HC-ANN-9048695]` | New features & announcements (Google Ads) | https://support.google.com/google-ads/announcements/9048695?hl=en-GB |
+| `[GOOGLE:DEV-blog-archive]` | Archive - Ads - Google for Developers | https://developers.google.com/ads/blog/posts/archive |
+| `[GOOGLE:DEV-MCP]` | Google Ads MCP server: Developer integration guide | https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server |
+| `[GOOGLE:HC-16782203]` | Enhanced conversions for leads implementation checklist | https://support.google.com/google-ads/answer/16782203 |
+| `[GOOGLE:HC-15081888]` | Guidelines for importing offline conversions | https://support.google.com/google-ads/answer/15081888 |
+| `[GOOGLE:HC-10029210]` | Offline conversion imports FAQs | https://support.google.com/google-ads/answer/10029210 |
+| `[GOOGLE:HC-7548399]` | Use the Google tag for Google Ads conversion tracking | https://support.google.com/google-ads/answer/7548399 |
+| `[GOOGLE:GTM-6105160]` | Google Ads conversions - Tag Manager Help | https://support.google.com/tagmanager/answer/6105160 |
+| `[GOOGLE:HC-13802165]` | Consent mode reference | https://support.google.com/google-ads/answer/13802165 |
+| `[GOOGLE:HC-16142339]` | Verify your consent signals for EEA users | https://support.google.com/google-ads/answer/16142339 |
+| `[GOOGLE:HC-14009343]` | Obtain user consent | https://support.google.com/google-ads/answer/14009343 |
+| `[GOOGLE:HC-7519537]` | [GA4] Product linking: Link GA4 properties and Google Ads | https://support.google.com/google-ads/answer/7519537 |
+| `[GOOGLE:GA4-9379420]` | Connect Google Ads to Google Analytics | https://support.google.com/analytics/answer/9379420 |
+| `[GOOGLE:HC-2375435]` | Create conversions from Google Analytics events in Google Ads | https://support.google.com/google-ads/answer/2375435 |
+| `[GOOGLE:GA4-13965727]` | Conversions vs. key events in Google Analytics | https://support.google.com/analytics/answer/13965727 |
+| `[GOOGLE:GA4-12800258]` | [GA4] Share audiences with your linked advertising products | https://support.google.com/analytics/answer/12800258 |
+| `[GOOGLE:GA4-7667196]` | Data retention - Analytics Help | https://support.google.com/analytics/answer/7667196 |
+| `[GOOGLE:POL-6299717]` | Customer Match policy | https://support.google.com/adspolicy/answer/6299717 |
+| `[GOOGLE:HC-7474166]` | Fix Customer Match issues with list upload, small list size, or low volume | https://support.google.com/google-ads/answer/7474166 |
+| `[GOOGLE:HC-6379332]` | About Customer Match | https://support.google.com/google-ads/answer/6379332 |
+| `[GOOGLE:HC-7476585]` | About your data segment compatibility | https://support.google.com/google-ads/answer/7476585 |
+| `[GOOGLE:HC-2497941]` | About audience segments | https://support.google.com/google-ads/answer/2497941 |
+| `[GOOGLE:HC-13541369]` | Use Lookalike segments to grow your audience | https://support.google.com/google-ads/answer/13541369 |
+| `[GOOGLE:HC-16902001]` | Use Lookalike segments in Demand Gen as a Targeting Constraint | https://support.google.com/google-ads/answer/16902001 |
+| `[GOOGLE:HC-7365594]` | About "Targeting" and "Observation" settings | https://support.google.com/google-ads/answer/7365594 |
+| `[GOOGLE:HC-13695777]` | About Demand Gen campaigns | https://support.google.com/google-ads/answer/13695777 |
+| `[GOOGLE:HC-14509385]` | Demand Gen Frequently Asked Questions (FAQ) | https://support.google.com/google-ads/answer/14509385 |
+| `[GOOGLE:POL-176031]` | Healthcare and medicines | https://support.google.com/adspolicy/answer/176031 |
+| `[GOOGLE:POL-15595718]` | Unapproved substances | https://support.google.com/adspolicy/answer/15595718 |
+| `[GOOGLE:POL-16257516]` | Update to Healthcare and Medicines Policy (June 2025) | https://support.google.com/adspolicy/answer/16257516 |
+| `[GOOGLE:POL-15936857]` | Unreliable claims | https://support.google.com/adspolicy/answer/15936857 |
+| `[GOOGLE:POL-16701855]` | Health in personalized advertising | https://support.google.com/adspolicy/answer/16701855 |
+| `[GOOGLE:POL-143465]` | Restricted targeting in Personalized advertising | https://support.google.com/adspolicy/answer/143465 |
+| `[GOOGLE:HC-9061546]` | About optimization score | https://support.google.com/google-ads/answer/9061546 |
+| `[GOOGLE:HC-10279006]` | About applying recommendations automatically | https://support.google.com/google-ads/answer/10279006 |
+| `[GOOGLE:HC-10276359]` | Manage auto-apply recommendations | https://support.google.com/google-ads/answer/10276359 |
+| `[GOOGLE:HC-9510373]` | Create a Search campaign | https://support.google.com/google-ads/answer/9510373 |
+| `[GOOGLE:HC-7193800]` | About Display Expansion on Search campaigns | https://support.google.com/google-ads/answer/7193800 |
+| `[GOOGLE:HC-13721847]` | About brand settings for Search and Performance Max | https://support.google.com/google-ads/answer/13721847 |
+| `[GOOGLE:HC-14453047]` | Apply brand inclusions to Search campaigns | https://support.google.com/google-ads/answer/14453047 |
+| `[GOOGLE:HC-14505308]` | Apply brand exclusions to Performance Max or Search campaigns | https://support.google.com/google-ads/answer/14505308 |
+| `[GOOGLE:HC-9423234]` | About lead form assets | https://support.google.com/google-ads/answer/9423234 |
+| `[GOOGLE:HC-16729613]` | How to set up a webhook integration for a lead form | https://support.google.com/google-ads/answer/16729613 |
+| `[GOOGLE:HC-17051188]` | Best practices to integrate lead form ads with your CRM | https://support.google.com/google-ads/answer/17051188 |
+
+## 3. Which skill covers which topic
+
+| Topic | Skill | Main tags |
+|---|---|---|
+| Account and campaign audit, score, account hygiene (auto-apply, recommendations, Optimization score, Ad Strength as non-goals, content suitability, networks, location option, auto-created assets) | `google-ads-audit` | HC-9061546, HC-10279006, HC-10276359, HC-9921843, HC-6167118, HC-9510373, HC-7193800, HC-1722038 |
+| Bad-day diagnosis, troubleshooting Search and visual campaigns, post-launch control days, pre-launch checklist | `google-ads-audit` | HC-13020501, HC-10370710, HC-3123169, HC-7476585, POL-143465 |
+| Live data via the official Google Ads MCP server (read-only) | `google-ads-audit` | DEV-MCP |
+| Gated launch pipeline, campaign type choice, brand campaign, geo, budgets, bid strategies and the Smart Bidding ladder, scaling, ROI math, launch plan | `google-campaign-builder` | HC-2567043, HC-17051545, HC-7065882, HC-6167148, HC-6268632, HC-13020501, HC-1722038, HC-1722078, HC-13695777 |
+| Keyword research, golden keywords, match types, negatives, search-terms review, brand vs non-brand, AI Overviews | `google-keywords` | HC-7478529, HC-2453972, HC-11396330, HC-2453983, HC-6372658, HC-6167118, HC-13721847 |
+| Performance Max and AI Max for B2B leads: prerequisites, asset groups, signals, negatives, brand exclusions, reports | `google-pmax` | HC-10724817, HC-14587068, HC-15726455, HC-16127398, HC-16451273, HC-16279166, HC-16327396, HC-14005157, HC-17091269, HC-15910187, HC-15909989, HC-14505308 |
+| Primary conversion, Google tag and GTM, enhanced conversions, offline import, consent mode, calls, GA4 link, key events, UTM, tracking gate | `google-tracking-ga4` | HC-11461796, HC-4677036, HC-9143218, HC-3438531, HC-3123169, HC-6259715, HC-16782203, HC-15081888, HC-10029210, HC-7548399, GTM-6105160, HC-13802165, HC-7519537, HC-2375435, GA4-13965727, GA4-7667196 |
+| Audience strategy, RLSA, visual and YouTube remarketing, Demand Gen audiences, Customer Match, Health sensitive-category limits | `google-remarketing` | HC-7365594, HC-6379332, POL-6299717, HC-7476585, HC-13541369, HC-16902001, GA4-12800258, POL-16701855, POL-143465, HC-14509385 |
+| RSA and assets, display / Demand Gen creatives, video scripts, policy check (healthcare, unreliable claims), multi-language copy | `google-ads-copy` | HC-7684791, HC-9921843, HC-12073962, HC-2375416, HC-6079510, HC-6280012, HC-6340491, POL-176031, POL-15595718, POL-16257516, POL-15936857 |
+| Lead form assets and webhooks | `google-tracking-ga4` (data path) · `google-campaign-builder` (whether to use them) | HC-9423234, HC-16729613, HC-17051188 |
+| Entry and routing for a new request | the plugin's start skill `meta-start` | — |

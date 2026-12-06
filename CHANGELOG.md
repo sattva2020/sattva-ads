@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this plugin. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
+
+## [0.6.0] — 2026-12-06
+
+### Added
+- Google Ads skills: google-campaign-builder, google-keywords, google-pmax, google-tracking-ga4, google-remarketing, google-ads-copy, google-ads-audit.
+- `docs/research/google-docs-check.md` — Google Ads / GA4 / GTM platform facts checked against official help on 2026-12-06 (85 source tags).
+- Google tag map: `skills/google-ads-audit/references/google-source-map.md`.
+- Optional read-only Google Ads MCP setup notes.
+- Client profile template `profiles/example.md`; repository files `LICENSE` (MIT), `CHANGELOG.md`, `.gitignore`.
+
+### Changed
+- Start skill asks for the platform (Meta / Google / both) and routes to google-* skills.
+- All Meta skills rewritten in our own words; sources are Meta's official documentation (`[META:…]`) and the plugin's own heuristics (`[RULE]`).
+- Client data moved to a local profile (`~/.claude/sattva-ads/profile.md`, template `profiles/example.md`); launch rules became plugin defaults DF-1…DF-16 (DECISION-RULES §0), and decisions in the profile override them.
+
+### Removed
+- Third-party training course material and client data.
+
+## [0.5.1] — 2026-12-06
+
+- `meta-creative-production`: second render engine, Remotion — one project for every format and any video length, `build_rows.py --engine remotion`, stills for static ads. HyperFrames stays the default. Remotion is free for companies of up to 3 people, otherwise a Company License is needed — confirm it before the first production render.
+
+## [0.5.0] — 2026-12-05
+
+- New skill `meta-creative-production`: HyperFrames template (product video + end card with an arrow or pointing hand and a CTA button, text inside Meta safe zones), `build_rows.py` (language × format table, text-fit check), static ads from the last frame. No AI people, no before/after, no testimonials; generation only for backgrounds. Patterns adopted from open-source ad-video skills are tagged `[ANALOG:…]`.
+
+## [0.4.0] — 2026-12-05
+
+- Step-by-step campaign launch: `meta-start` (entry point, steps 0–10 with gates), `meta-grill` (decision interview before launch), `meta-campaign-builder` (objective, format and audience rules, brief and plan templates, `creative_inventory.py`).
+- Plugin defaults: one launch = 1 product × 1 market, single approver, nothing is deleted, EU leads only with consent, day-7 stop rule (3 × target CPQL), every video ends with a CTA end card.
+
+## [0.3.0] — 2026-12-05
+
+- New skills: `meta-lead-gen` (B2B leads, instant forms, click-to-WhatsApp, Conversion leads, CRM stage feedback via Conversions API for CRM), `meta-audiences-crm` (customer lists and lookalikes from CRM leads, exclusions, GDPR), `meta-tracking` (pixel and CAPI audit per site, health-data restrictions), `meta-creative` (formats, multi-language ads, health-policy copy review).
+
+## [0.2.0] — 2026-12-05
+
+- Platform facts checked against Meta's official documentation and tagged `[META:…]`: learning phase, attribution defaults, interest restrictions, health & wellness policy of 2026-07-22, AEM and domain verification, Advantage+ campaigns, data source categories, 48 h dedup window.
+- Added from open-source analogs: cost per qualified lead by CRM status, Meta vs backend reconciliation (>110 % / <60 %), audit score with data coverage, creative fatigue rules, full tracking checklist.
+
+## [0.1.0] — 2026-12-05
+
+- First skill `meta-ads-audit`: account and campaign audit, campaign type choice, "bad day" diagnosis on 7-day windows, launch checklists.

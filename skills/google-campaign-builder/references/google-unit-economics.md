@@ -1,0 +1,69 @@
+# Unit economics gate (allowed cost per lead and per click, verdict)
+
+All rules here are `[RULE]` (own method); the only platform inputs are search volume and bid ranges from Google's Keyword Planner, whose columns are not covered by the plugin's docs sheet (not verified in Google docs). Numeric thresholds are practitioner heuristics, not Google benchmarks. Show every formula with the owner's numbers substituted; label every assumed value ⚠️.
+
+## 1. Inputs and definitions
+
+| Input | Meaning | If missing |
+|---|---|---|
+| Price | average deal value per sale (net of tax) | ⏸️ ask; high-ticket ranges → compute per product line |
+| Margin | % of price left after **all** costs except advertising (cost of goods, delivery, install, commissions, salaries share) | ⏸️ ask; > 80 % or < 5 % → ask again |
+| Target ROI | **net** return on ad spend: (profit from ads − ad spend) / ad spend. 0 % = breakeven, 100 % = every unit spent comes back plus one more | default 0 % (breakeven) is never assumed — ask |
+| Lead → qualified, qualified → won | CRM rates for this product and market, last 6–12 months | use the profile `## Business` funnel; none → scenarios ⚠️ |
+| Landing conversion | share of ad clicks that submit the lead form | site data (GA4) for paid traffic; none → scenarios 3 / 6 / 10 % ⚠️ |
+| Budget | monthly ad spend the owner will hold for ≥ 3 months | ⏸️ ask |
+| Sales cycle | first contact → payment, days | ask; drives §6 |
+
+One definition only: **ROI is net**. "Breakeven" means target ROI = 0 %, not 100 % [RULE].
+
+## 2. Formula chain (from money to the click)
+
+1. **Profit per sale** = price × margin.
+2. **Allowed cost per sale** = profit per sale / (1 + target ROI).
+3. **Allowed cost per qualified lead** = allowed cost per sale × (qualified → won rate).
+4. **Allowed cost per lead** = allowed cost per sale × (lead → sale rate), where lead → sale = (lead → qualified) × (qualified → won). Same as step 3 × (lead → qualified).
+5. **Allowed CPC** = allowed cost per lead × landing conversion rate.
+
+If the owner already set a target cost per qualified lead (profile or D#), compare it with step 3 and use the **stricter** of the two; show both [RULE].
+
+## 3. Market check
+
+- **Market CPC** = for the planned keywords, average of (low + high top-of-page bid) / 2, weighted by monthly searches (Keyword Planner export for the exact market and language; not verified in Google docs). At least 5 keywords with bid data; fewer → ⏸️ ask for a new export.
+- **CPC ratio** = allowed CPC / market CPC.
+- **Clicks needed** = monthly budget / market CPC.
+- **Clicks available** = monthly searches of the planned keywords × assumed click share (default 5 %, scenarios 2 / 5 / 10 %; qualifying ad text lowers it) ⚠️.
+- **Volume ratio** = clicks available / clicks needed.
+- **Demand trend:** last 12 months (5 years for slow-buying, high-ticket products) — flat, rising or falling.
+
+## 4. Forecast (base scenario, per month)
+
+clicks = budget / market CPC · leads = clicks × landing conversion · qualified = leads × (lead → qualified) · sales = qualified × (qualified → won) · gross profit = sales × profit per sale · net profit = gross profit − budget · ROI = net profit / budget · cost per qualified lead = budget / qualified.
+
+Scenario table: landing conversion low / base / high × market CPC base and +30 %. Mark the row the verdict uses.
+
+## 5. Verdict (traffic light)
+
+| Verdict | When (base scenario) | Meaning |
+|---|---|---|
+| 🟢 go | CPC ratio ≥ 1.2 **and** volume ratio ≥ 2 **and** forecast ROI over the horizon (§6) ≥ target | launch as planned |
+| 🟡 go narrower / fix first | CPC ratio 0.8–1.2, **or** volume ratio 1–2, **or** forecast ROI between 0 and target, **or** demand falling with ratio ≥ 1.2 | launch only with the fix or the narrower setup the verdict names, and the owner's yes |
+| 🔴 no-go | CPC ratio < 0.8, **or** volume ratio < 1 with no way to widen, **or** net profit < 0 over the horizon, **or** demand falling and ratio < 1.2 | no spend in this configuration |
+
+Any input ⏸️ → verdict ⏸️ not assessable, never 🟢 [RULE].
+
+## 6. Long cycle and small numbers
+
+- Sales cycle > 60 days → judge ROI over cycle + 60 days of spend, not the first month; month 1 will look like a loss [RULE].
+- Fewer than ~1 forecast sale per month → the verdict is about the quarter: forecast sales per quarter ≥ 1 is the minimum for 🟢 [RULE].
+- Search captures people ready to buy now; later returns from remarketing are upside, not part of the gate [RULE].
+
+## 7. Levers
+
+**CPC ratio low (🟡 / 🔴)**, cheapest first: lead response speed (sales answers within the hour) → landing page fixes (offer, form length, proof, language) → stronger qualifier in ads to lift lead → won → bigger deal (packages, service contracts) → margin. Recompute after each [RULE].
+**Volume ratio low:** widen keywords (`google-keywords`), add geo phases (bidding §1), or lower the budget to what the market can absorb [RULE].
+**Too much volume for the budget:** narrow geo first, then keywords — be visible every day in a small area rather than rarely everywhere [RULE].
+**🔴 alternatives:** a narrower buyer segment or product line, distributors, another channel (search engine optimisation, trade shows, partners). "Try and see" is not an option [RULE].
+
+## 8. Output block
+
+`Profit per sale … → Allowed cost per sale … → Allowed CPQL … → Allowed CPL … → Allowed CPC …` · `Market CPC … · CPC ratio … · Volume ratio … · Trend …` · scenario table · `Unit economics: 🟢 / 🟡 / 🔴` · what must change for the next colour.

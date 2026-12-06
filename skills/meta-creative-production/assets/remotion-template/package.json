@@ -1,0 +1,23 @@
+{
+  "name": "meta-ad-remotion",
+  "private": true,
+  "description": "Meta ad video: product footage + CTA end card. One composition, every format and length from props. Run: npm install, then node render.mjs rows.json",
+  "scripts": {
+    "render": "node render.mjs rows.json",
+    "stills": "node render.mjs rows.json --still"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "6.0.3"
+  }
+}

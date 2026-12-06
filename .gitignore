@@ -1,0 +1,30 @@
+# Client data: the live client profile lives outside the plugin (~/.claude/sattva-ads/profile.md);
+# these are a safety net in case client files land here by mistake
+client/
+profiles/*
+!profiles/example.md
+
+# Launch work folders and generated media
+ads/
+*.lastframe.png
+creatives.json
+
+# Node / Remotion
+node_modules/
+out/
+.remotion/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
