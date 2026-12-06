@@ -1,9 +1,11 @@
+<img src=".claude-plugin/icon.png" alt="" width="96" align="right">
+
 # sattva-ads
 
 **Claude Code plugin for running paid ads on Meta and Google Ads for B2B equipment sellers** — from the first question to a paused campaign in the ad account, with evidence for every number.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.1-informational.svg)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](https://code.claude.com/docs/en/plugins)
 
 ## Quick start

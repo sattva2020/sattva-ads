@@ -2,6 +2,10 @@
 
 All notable changes to this plugin. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.6.1] — 2026-12-06
+
+- Plugin icon `.claude-plugin/icon.png` (1024 × 1024).
+
 ## [0.6.0] — 2026-12-06
 
 ### Added
