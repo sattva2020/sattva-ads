@@ -48,6 +48,6 @@ Weekly during the test, against the baseline (gate §5):
 
 ## 6. Verdict and change log
 
-- Verdict per review: `keep` (no change) · `fix` (one change, named) · `pause` (owner's yes). One change per review; budget or target steps ≤ 20 % [RULE].
-- Change-log line: `date | campaign | change | reason (review §) | owner OK | re-check date` [RULE].
+- Verdict per review: `keep` (no change) · `fix` (one change, named) · `pause` (owner's yes). One major change per review; budget or target steps ≤ 20 % [RULE]. Major vs minor changes (minor: 1–2 assets, 2–3 search themes, junk placements; major: bid strategy or target, budget > 20 %, many assets or asset groups, Final URL expansion, locations, goals) → `google-ads-audit` (`google-post-launch.md` §3) [RULE].
+- Change-log line: `date | campaign | change | reason (review §) | owner OK | expected effect | re-check date | result` — the result is filled on the re-check date [RULE].
 - Do not apply Google recommendations in bulk; Optimization Score is a setup estimate, not a KPI [GOOGLE:HC-9061546] [RULE].

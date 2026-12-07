@@ -48,6 +48,8 @@ Ask the AI for seeds per axis and per product, then cut. Examples are illustrati
 - Top-of-page bid low / high are bids (20th and 80th percentile of what advertisers paid for top-of-page over the last 30 days), not click prices; do not average them into a CPC [GOOGLE:HC-3022575].
 - Limits: a keyword is up to 80 characters and 10 words; keyword ideas are not available in an account without payment details; forecasts refresh daily on the previous 7–10 days of data [GOOGLE:HC-7337243] [GOOGLE:HC-3022575]. A new account's forecast is built on averages of other advertisers, so treat it as a rough guide [GOOGLE:HC-3022575].
 - Gaps: very rare keywords "aren't discoverable or forecastable", and sensitive categories such as health often return no ideas or forecast [GOOGLE:HC-7337243]. If the CSV is empty for those terms, record "no data (tool limit)", do not fill numbers, and carry on with sales vocabulary; check real demand in the search terms report after launch [RULE].
+- How to run it [RULE]: set location and language on every run (the tool starts from the account's country, and the forecast tab can reset them); enter 10–20 short seed phrases per run, without nesting one inside another; no site URL and no competitor brands in the seeds (they skew ideas toward that site or brand); for a narrow product line use "only this page" on its own landing page instead of the whole site.
+- Check the export before use [RULE]: identical volumes on several variants (the volume covers the keyword and its close variants [GOOGLE:HC-3022575], so the same number repeats — count it once); number format (thousand separators and decimals parsed as numbers, not text); monthly columns for seasonality; drop seeds under ~20 searches a month for the forecast (keep them as keywords if the intent is strong).
 - Stop and wait for the CSV. Never fill volumes from AI or memory [RULE].
 
 ## 3a. Keyword data from an SEO tool [RULE]
@@ -63,7 +65,7 @@ If the site already has an SEO tool or a keyword-data API, reuse it before askin
 
 ## 4. Filter, cluster, choose [RULE]
 
-1. Drop: zero volume in the target market (but not "no data" for rare or health-adjacent terms, §3); wrong language; off-topic; consumer-only, jobs, training, DIY, free, used or rental terms when those are on the not-offered list. Put each dropped theme into the negatives input (`google-negatives.md` §3).
+1. Drop: zero volume in the target market (but not "no data" for rare or health-adjacent terms, §3); wrong language; off-topic; consumer-only, jobs, training, DIY, free, used or rental terms when those are on the not-offered list. Put each dropped theme into the negatives input (`google-negatives.md` §3). Before launch, split the whole Planner export into 1- and 2-word fragments and sum volume per fragment: fragments with wrong intent are negative candidates long before the search terms report exists; for an export in a language the owner does not read, add a translation column (a spreadsheet translate function is enough) and let the owner mark the fragments. Every candidate still passes the three tests (`google-negatives.md` §5).
 2. Keep high-competition and high-bid terms; flag them, do not drop them.
 3. Cluster the rest by intent: transactional (buy, price, quote, supplier) · commercial investigation (best, compare, types) · informational (what is, how does) · navigational (brand names) · wrong buyer · wrong offer.
 4. Ask the owner up to five closed questions of the form "people search for <theme>. Can you serve it? yes / no". No → negative; yes → keep.

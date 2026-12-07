@@ -19,6 +19,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 - Turn off automatic **form interaction** tracking in enhanced measurement if it fires on empty or failed submissions — track the lead from GTM instead ([google-tag-setup.md](google-tag-setup.md) §2) [RULE].
 - Define internal traffic (office IPs) and make sure the internal-traffic data filter is active: the rule only sets `traffic_type`; the filter runs as Testing / Active / Inactive, and Active cannot be undone, so test first [GOOGLE:GA4-10104470] [RULE].
 - Several domains for one site (language domains, booking tools): list them in the tag's domain configuration; add external tools that sit between the ad and the lead (schedulers, payment pages) to unwanted referrals so they don't become the "source" [RULE].
+- Engaged sessions: a session counts as engaged when it lasts longer than 10 seconds, has a key event or 2+ page views; the 10-second timer can be changed in the Google tag settings of the web stream ("Adjust timer for engaged sessions") [GOOGLE:GA4-12195621] [GOOGLE:GTM-12131703]. For a lead-gen site with long pages consider raising it (e.g. to 30 s) so "engaged" means someone read the page; change it once, note the date (engagement rate before and after is not comparable), and remember that GA4 audiences built on engagement change with it [RULE].
 - One property per site; language folders of one site stay in one property; separate properties only for separate domains or separate businesses [RULE].
 
 ## 3. Key events

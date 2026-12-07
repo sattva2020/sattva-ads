@@ -45,7 +45,7 @@ Health-claim law differs by country and Google may defer to local regulators [GO
 
 ## 5. Procedure
 
-1. Collect every text in every language: ad fields, assets, image descriptions, voiceover transcript, captions, final URLs.
+1. Collect every text in every language: ad fields, assets, image descriptions, voiceover transcript, captions, final URLs. Check the rights to every image and clip as well: no footage cut from other people's YouTube videos or sites, stock only under a paid licence that covers advertising, client sites shown only with permission [RULE].
 2. Scan against the profile's restricted wording and §3 tiers; quote each hit.
 3. Check the landing page of every final URL (all languages) for Block and Flag wording; page issues go to the owner, the skill does not edit sites.
 4. Decide the Health-category impact (§2) and tell `google-remarketing` if remarketing becomes impossible.

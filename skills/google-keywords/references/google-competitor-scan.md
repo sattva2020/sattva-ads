@@ -25,3 +25,12 @@ Own method, no Google statements except where tagged (`[GOOGLE:…]`, tag → UR
 - A claim all competitors repeat is table stakes; a gap none covers is a candidate angle, to test with a qualifying ad (`google-ads-copy`), not to assume.
 - Rival brand names found here go to the owner as a decision; until then they sit in `NEG_competitors` (`google-negatives.md` §3). Putting a competitor's trademark in ad text can be restricted on the owner's complaint [GOOGLE:POL-6118].
 - Output: the filled table, 3–5 bullets "what to copy in structure, what to avoid, what to test", and the new seeds. Dates of the scan go in the file.
+
+## 4. After launch: auction insights [RULE]
+
+The scan above is a one-off; once the campaign runs, the auction insights report shows who actually competes in your auctions (report and column names: check in the account).
+- Read it weekly for the first month, then monthly, segmented by week, on the core non-brand campaign and on the brand campaign.
+- New domain appearing → open its ads and landing page (steps 2–3 above) and note what changed.
+- High overlap rate together with a high "position above" rate → that competitor bids or budgets more on your core queries; check whether it coincides with your rising CPC or falling impression share before touching bids.
+- A competitor's impression share dropping to zero for days often means its budget ran out or it paused; do not raise bids to "take the gap" without the owner's yes.
+- Competitors on your brand campaign → brand policy in `google-campaign-builder` (types §3).

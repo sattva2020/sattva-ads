@@ -32,7 +32,8 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 | Optimized targeting | **off in every ad group**. Google turns it on by default (with demographic expansion) and finds people beyond your segments; it is switched off in the ad group settings. Re-check after copying or migrating a campaign | [GOOGLE:HC-10537509] [GOOGLE:HC-10538014] [RULE] |
 | Lookalike | not added; Google is moving Lookalike in Demand Gen to suggestion mode, where the reach setting is no longer a hard limit | [GOOGLE:HC-16902001] [RULE] |
 | Location and language | per market. Default is ad group level with "All locations" / "All languages": set both in every ad group; the campaign-level option exists only at creation and cannot be reverted after publishing, so decide before publishing | [GOOGLE:HC-13695389] [RULE] |
-| Devices | exclude TV screens | [RULE] |
+| Devices | exclude TV screens. Most Demand Gen impressions usually go to mobile: when desktop buyers matter, run a separate desktop campaign (and leave vertical 9:16 assets out of it); a separate device split also isolates app traffic | [RULE] |
+| View-through optimisation | on by default in new Demand Gen campaigns (open beta); video assets only; offline conversions not supported; Google suggests a 1-day view-through window first. With an offline qualified-lead goal decide it on purpose | [GOOGLE:HC-16399666] [RULE] |
 | Automatic assets | image enhancements, image-to-video and generated assets off; Google lists them for Demand Gen but the pages checked do not say how to switch them off — check in the account | [GOOGLE:HC-17051545] [RULE] |
 | Frequency | no cap exists in Demand Gen; use the levers in §5 | [GOOGLE:HC-6034106] [GOOGLE:HC-14509385] |
 | Source label | static campaign-level suffix such as `adnet=dg_display` (`{network}` does not work here) | [GOOGLE:HC-6305348] [RULE] |

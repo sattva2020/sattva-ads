@@ -18,7 +18,8 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
   3. **Shorts** only when both bring qualified leads and budget allows; business buyers rarely decide while scrolling Shorts.
 - Settings = visual checklist (`google-visual-remarketing.md` §3): qualified-lead goal, Maximize conversions without a target, own lists only, optimized targeting off in every ad group, TV screens off, automatic assets off, no extra assets, static source label. No frequency cap exists in Demand Gen (§5 there). Demand Gen minimum USD 5/day [GOOGLE:HC-13695777].
 - After publishing: check after 24 h that impressions started, then no edits for 7–14 days — budget, lists, video and bidding stay as they are [RULE].
-- This warm setup is never reused for cold video prospecting, which needs other audiences, scripts and budgets (`google-campaign-builder`) [RULE].
+- In-Stream on desktop and on mobile behave differently (watch time, lead quality, app inventory): once In-Stream delivers, split it into a desktop and a mobile campaign by device targeting and judge each on qualified leads [RULE].
+- This warm setup is never reused for cold video prospecting, which needs other audiences, scripts and budgets (`google-campaign-builder`, `google-cold-audiences.md`) [RULE].
 
 ## 3. Script for warm viewers
 

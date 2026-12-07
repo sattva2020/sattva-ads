@@ -61,7 +61,7 @@ New offline-conversion and enhanced-conversions-for-leads integrations built sin
 
 | Route | When | Notes |
 |---|---|---|
-| CRM native integration or Google's Data Manager | CRM supports it | preferred [GOOGLE:HC-16782203] [GOOGLE:DEV-DATA-MANAGER] |
+| CRM native integration or Google's Data Manager | CRM supports it | preferred: Google's recommended route is Data Manager (CRM connectors, Google Sheets, HTTPS, SFTP); the API only when no connector fits [GOOGLE:HC-15479791] [GOOGLE:HC-16782203] [GOOGLE:DEV-DATA-MANAGER]. An automatic route beats any manual file: conversions arrive every day and bidding does not wait for a person [RULE] |
 | Data Manager API (scheduled job) | custom CRM with a developer | runs daily; the route for any new integration |
 | Data Manager SFTP / file upload | small volume, no integration | owner or ops runs it |
 | Classic manual CSV in the UI | stop-gap, OCI without user data only | a person runs it at least weekly |

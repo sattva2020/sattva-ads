@@ -19,6 +19,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 - Pick the action closest to money that still has workable delay and volume [RULE].
 - Never make clicks, page views, scroll, chat opens or file downloads primary [RULE].
 - Several primaries only if each is worth roughly the same to the business (within about 2×); otherwise keep only the most valuable as primary and the rest secondary — with unequal primaries the bidder drifts to the cheapest one [RULE].
+- Several primary actions in one goal act as one success signal with one target CPA; the reported CPA is their mix. Counting the same lead twice (a second primary action "to give the algorithm more data") adds no learning, the system learns from people, not from repeated events, and only inflates conversions and lowers the reported CPA [RULE].
 - Google: no hard minimum volume to switch Smart Bidding on, but it "recommends meeting certain baselines"; for evaluating a strategy, measure over 30 days with at least 30 conversions (50 for Target ROAS) [GOOGLE:HC-7065882] [GOOGLE:HC-6268632]; Demand Gen: move to tCPA/tROAS after at least 50 conversions [GOOGLE:HC-14509385].
 
 ## 3. Long-cycle rule (deals close weeks to months later)
@@ -68,13 +69,19 @@ Names are examples; keep them neutral (no health words) and identical across sit
 
 - Click-through window: default 30 days, range 1–90, 7+ recommended; engaged-view 3 days; view-through 1 day [GOOGLE:HC-3123169].
 - `qualified_lead` (≤ 24 h after the lead) fits the 30-day default. `deal_won` should use 90 days, the import limit for GCLID [GOOGLE:HC-10029210]; an import whose click is older than the action's own window is rejected (EXPIRED_EVENT), so set the window to cover the delay [GOOGLE:DEV-ADS-UPLOAD-ERRORS].
-- Attribution: data-driven is the default for most actions; last click remains; first click, linear, time decay and position-based are no longer supported (upgraded to data-driven) [GOOGLE:HC-6259715]. Leave data-driven unless the owner decides otherwise [RULE].
+- **Window from the time-lag data:** Google advises choosing the window length from the conversion delay ("days to conversion") report [GOOGLE:HC-3123169]. Set it so the window covers at least ~80 % of that action's conversions; for long cycles start from the qualification and sales delays in the profile [RULE]. Do not shorten the window of a live primary action that Smart Bidding uses: if a shorter window is needed, create it on a new action, run it as secondary, then promote it per §8 [RULE].
+- Attribution: data-driven is the default for most actions; last click remains; first click, linear, time decay and position-based are no longer supported (upgraded to data-driven) [GOOGLE:HC-6259715]. Leave data-driven unless the owner decides otherwise [RULE]. Data-driven attribution splits credit across ad interactions, so fractional conversion counts (e.g. 2.4) in campaign reports are expected, not a tracking error (not verified in Google docs).
+- Attribution reports (conversion paths, path metrics, assisted conversions) for deciding whether a channel helps: `google-ads-audit` (`google-diagnosis.md` §5).
 
 ## 7. Values
 
 - Lead actions: either no value, or one fixed value = deal value × qualified → won rate, the same for all qualified leads, so later value-based bidding has a consistent scale [RULE].
 - `deal_won`: actual deal value in the account currency [RULE].
 - Product lines with very different deal sizes in one account → consider per-product fixed values; document them in the profile `## Google` [RULE].
+- **Never sum stage values.** If `web_lead`, `qualified_lead` and `deal_won` all carry a value and sit in the bidding goal, one deal is counted three times and value / ROAS is inflated. Keep a value on one stage only (the primary), or scale the stage values so that their sum per won deal equals the real revenue [RULE].
+- **No real values yet:** set values in proportion between stages or lead types from the CRM rates (e.g. a call lead that qualifies three times as often as a form lead gets 3 × its value); never invent absolute amounts [RULE]. A lead value below the actual cost per lead makes every lead look unprofitable to a value strategy, so keep the value ≥ actual cost per lead (not verified in Google docs as a platform rule) [RULE]. Value strategies need ≥ 15 conversions with value in 30 days (PMax lead-gen guide) [GOOGLE:HC-13775965].
+- **Value rules** adjust the reported value in real time by audience (own lists and Google audiences), location or device, with a primary and an optional secondary condition; they work with Target ROAS and Maximize conversion value in Search, Shopping, Display and PMax [GOOGLE:HC-10518330]. Use one only when CRM data shows that segment's deals are worth more (e.g. +25 % for a region with bigger orders), never on a guess [RULE].
+- **New customers vs existing:** the customer lifecycle goal (new customer acquisition) is set per campaign; modes, detection and the default "off in the first PMax test" → `google-pmax` (`google-pmax-gate.md` §4).
 
 ## 8. Changing the primary later
 

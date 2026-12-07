@@ -1,6 +1,6 @@
 # Source map for the google-* skills
 
-Shared by every `google-*` skill of this plugin. Google facts were checked against official pages on 2026-12-06 (the plugin's docs sheet `docs/research/google-docs-check.md`). Google changes its UI and policies often: re-open the URL before quoting a fact to a client.
+Shared by every `google-*` skill of this plugin. Google facts were checked against official pages on 2026-12-06, additions on 2026-12-07 (the plugin's docs sheet `docs/research/google-docs-check.md`). Google changes its UI and policies often: re-open the URL before quoting a fact to a client.
 
 ## 1. Tag kinds
 
@@ -209,18 +209,36 @@ Rules for every skill:
 | `[GOOGLE:POL-6118]` | Trademarks | https://support.google.com/adspolicy/answer/6118 |
 | `[GOOGLE:POL-6368661]` | Destination requirements | https://support.google.com/adspolicy/answer/6368661 |
 | `[GOOGLE:POL-9338593]` | Fix a disapproved ad or appeal a policy decision | https://support.google.com/adspolicy/answer/9338593 |
+| `[GOOGLE:HC-9162992]` | Use placement exclusion lists across your accounts | https://support.google.com/google-ads/answer/9162992 |
+| `[GOOGLE:HC-15479791]` | How to upgrade offline imports | https://support.google.com/google-ads/answer/15479791 |
+| `[GOOGLE:HC-7474263]` | About the customer matching process | https://support.google.com/google-ads/answer/7474263 |
+| `[GOOGLE:HC-9066030]` | How to use combined segments | https://support.google.com/google-ads/answer/9066030 |
+| `[GOOGLE:HC-9066029]` | About combined segments | https://support.google.com/google-ads/answer/9066029 |
+| `[GOOGLE:HC-2471185]` | About Dynamic Search Ads | https://support.google.com/google-ads/answer/2471185 |
+| `[GOOGLE:DEV-BLOG-2026-06-DSA]` | DSA Automigration Delayed to February 2027 and Campaign Creation Restored | https://developers.google.com/ads/blog/posts/2026/06/dynamic-search-ads-dsa-automigration |
+| `[GOOGLE:HC-6318747]` | Monitor your experiments | https://support.google.com/google-ads/answer/6318747 |
+| `[GOOGLE:HC-6261395]` | Set up a custom experiment | https://support.google.com/google-ads/answer/6261395 |
+| `[GOOGLE:HC-10518330]` | About conversion value rules | https://support.google.com/google-ads/answer/10518330 |
+| `[GOOGLE:HC-14005876]` | How customer lifecycle goals detect customer segments | https://support.google.com/google-ads/answer/14005876 |
+| `[GOOGLE:HC-12080169]` | About customer lifecycle goals | https://support.google.com/google-ads/answer/12080169 |
+| `[GOOGLE:HC-1722023]` | About attribution reports | https://support.google.com/google-ads/answer/1722023 |
+| `[GOOGLE:HC-16049135]` | Performance Max account-level automated assets | https://support.google.com/google-ads/answer/16049135 |
+| `[GOOGLE:HC-12497613]` | About business information | https://support.google.com/google-ads/answer/12497613 |
+| `[GOOGLE:HC-16399666]` | About view-through conversion optimized bidding for Demand Gen campaigns | https://support.google.com/google-ads/answer/16399666 |
+| `[GOOGLE:GTM-12131703]` | Configure your Google tag settings | https://support.google.com/tagmanager/answer/12131703 |
+| `[GOOGLE:GA4-12195621]` | [GA4] Engagement rate and bounce rate | https://support.google.com/analytics/answer/12195621 |
 
 ## 3. Which skill covers which topic
 
 | Topic | Skill | Main tags |
 |---|---|---|
 | Account and campaign audit, score, account hygiene (auto-apply, recommendations, Optimization score, Ad Strength as non-goals, content suitability, networks, location option, auto-created assets) | `google-ads-audit` | HC-9061546, HC-10279006, HC-10276359, HC-9921843, HC-6167118, HC-9510373, HC-7193800, HC-1722038 |
-| Bad-day diagnosis, troubleshooting Search and visual campaigns, post-launch control days, pre-launch checklist | `google-ads-audit` | HC-13020501, HC-10370710, HC-3123169, HC-7476585, POL-143465 |
+| Bad-day diagnosis, troubleshooting Search and visual campaigns, attribution reports, post-launch control days and change rules, pre-launch checklist | `google-ads-audit` | HC-13020501, HC-10370710, HC-3123169, HC-7476585, POL-143465, HC-1722023, HC-9162992 |
 | Live data via the official Google Ads MCP server (read-only) | `google-ads-audit` | DEV-MCP |
-| Gated launch pipeline, campaign type choice, brand campaign, geo, budgets, bid strategies and the Smart Bidding ladder, scaling, ROI math, launch plan | `google-campaign-builder` | HC-2567043, HC-17051545, HC-7065882, HC-6167148, HC-6268632, HC-13020501, HC-1722038, HC-1722078, HC-13695777 |
+| Gated launch pipeline, campaign type choice (incl. DSA migration), brand campaign, geo, budgets, bid strategies and the Smart Bidding ladder, experiments, scaling and plateau, ROI math and media plan, launch plan, cold audiences | `google-campaign-builder` | HC-2567043, HC-17051545, HC-7065882, HC-6167148, HC-6268632, HC-13020501, HC-1722038, HC-1722078, HC-13695777, HC-6318747, HC-6261395, HC-2471185, HC-9066029, HC-16399666 |
 | Keyword research, core high-intent keywords, match types, negatives, search-terms review, brand vs non-brand, AI Overviews | `google-keywords` | HC-7478529, HC-2453972, HC-11396330, HC-2453983, HC-6372658, HC-6167118, HC-13721847 |
 | Performance Max and AI Max for B2B leads: prerequisites, asset groups, signals, negatives, brand exclusions, reports | `google-pmax` | HC-10724817, HC-14587068, HC-15726455, HC-16127398, HC-16451273, HC-16279166, HC-16327396, HC-14005157, HC-17091269, HC-15910187, HC-15909989, HC-14505308 |
-| Primary conversion, Google tag and GTM, enhanced conversions, offline import, consent mode, calls, GA4 link, key events, UTM, tracking gate | `google-tracking-ga4` | HC-11461796, HC-4677036, HC-9143218, HC-3438531, HC-3123169, HC-6259715, HC-16782203, HC-15081888, HC-10029210, HC-7548399, GTM-6105160, HC-13802165, HC-7519537, HC-2375435, GA4-13965727, GA4-7667196 |
+| Primary conversion, Google tag and GTM, enhanced conversions, offline import, consent mode, calls, GA4 link, key events, UTM, tracking gate | `google-tracking-ga4` | HC-11461796, HC-4677036, HC-9143218, HC-3438531, HC-3123169, HC-6259715, HC-16782203, HC-15081888, HC-10029210, HC-7548399, GTM-6105160, HC-13802165, HC-7519537, HC-2375435, GA4-13965727, GA4-7667196, HC-10518330, HC-15479791, GA4-12195621 |
 | Audience strategy, RLSA, visual and YouTube remarketing, Demand Gen audiences, Customer Match, Health sensitive-category limits | `google-remarketing` | HC-7365594, HC-6379332, POL-6299717, HC-7476585, HC-13541369, HC-16902001, GA4-12800258, POL-16701855, POL-143465, HC-14509385 |
 | RSA and assets, display / Demand Gen creatives, video scripts, policy check (healthcare, unreliable claims), multi-language copy | `google-ads-copy` | HC-7684791, HC-9921843, HC-12073962, HC-2375416, HC-6079510, HC-6280012, HC-6340491, POL-176031, POL-15595718, POL-16257516, POL-15936857 |
 | Lead form assets and webhooks | `google-tracking-ga4` (data path) · `google-campaign-builder` (whether to use them) | HC-9423234, HC-16729613, HC-17051188 |

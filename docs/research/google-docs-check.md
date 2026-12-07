@@ -350,6 +350,24 @@
 | POL-6118 | https://support.google.com/adspolicy/answer/6118 | Trademarks | 2026-12-06 |
 | POL-6368661 | https://support.google.com/adspolicy/answer/6368661 | Destination requirements | 2026-12-06 |
 | POL-9338593 | https://support.google.com/adspolicy/answer/9338593 | Fix a disapproved ad or appeal a policy decision | 2026-12-06 |
+| HC-9162992 | https://support.google.com/google-ads/answer/9162992 | Use placement exclusion lists across your accounts | 2026-12-07 |
+| HC-15479791 | https://support.google.com/google-ads/answer/15479791 | How to upgrade offline imports | 2026-12-07 |
+| HC-7474263 | https://support.google.com/google-ads/answer/7474263 | About the customer matching process | 2026-12-07 |
+| HC-9066030 | https://support.google.com/google-ads/answer/9066030 | How to use combined segments | 2026-12-07 |
+| HC-9066029 | https://support.google.com/google-ads/answer/9066029 | About combined segments | 2026-12-07 |
+| HC-2471185 | https://support.google.com/google-ads/answer/2471185 | About Dynamic Search Ads | 2026-12-07 |
+| DEV-BLOG-2026-06-DSA | https://developers.google.com/ads/blog/posts/2026/06/dynamic-search-ads-dsa-automigration | DSA Automigration Delayed to February 2027 and Campaign Creation Restored | 2026-12-07 |
+| HC-6318747 | https://support.google.com/google-ads/answer/6318747 | Monitor your experiments | 2026-12-07 |
+| HC-6261395 | https://support.google.com/google-ads/answer/6261395 | Set up a custom experiment | 2026-12-07 |
+| HC-10518330 | https://support.google.com/google-ads/answer/10518330 | About conversion value rules | 2026-12-07 |
+| HC-14005876 | https://support.google.com/google-ads/answer/14005876 | How customer lifecycle goals detect customer segments | 2026-12-07 |
+| HC-12080169 | https://support.google.com/google-ads/answer/12080169 | About customer lifecycle goals | 2026-12-07 |
+| HC-1722023 | https://support.google.com/google-ads/answer/1722023 | About attribution reports | 2026-12-07 |
+| HC-16049135 | https://support.google.com/google-ads/answer/16049135 | Performance Max account-level automated assets | 2026-12-07 |
+| HC-12497613 | https://support.google.com/google-ads/answer/12497613 | About business information | 2026-12-07 |
+| HC-16399666 | https://support.google.com/google-ads/answer/16399666 | About view-through conversion optimized bidding for Demand Gen campaigns | 2026-12-07 |
+| GTM-12131703 | https://support.google.com/tagmanager/answer/12131703 | Configure your Google tag settings | 2026-12-07 |
+| GA4-12195621 | https://support.google.com/analytics/answer/12195621 | [GA4] Engagement rate and bounce rate | 2026-12-07 |
 
 ## 17. Google Ads MCP server (live data, optional) — checked 2026-12-06
 
@@ -360,3 +378,22 @@ Source: https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-
 - Read tools (v0.0.6 names with namespace prefix): `customers_list_accessible_customers`, `search_search` (structured GAQL: customer_id, resource, fields, conditions, orderings, limit), `metadata_get_resource_metadata`. Resources: discovery-document, metrics, segments, release-notes.
 - Mutate tools (partial): `assets_create_asset`, `assets_upload_video_asset`, `labels_manage_labels`, `labels_manage_label_associations`; two-step propose (`validate_only=True`) → confirm with checksum. No campaign/budget/bid mutations.
 - Strict read-only: `tools_config.yaml` with `labels: false`, `assets: false`; path via `GOOGLE_ADS_MCP_TOOLS_CONFIG`.
+
+## 18. Additions checked 2026-12-07
+
+Same method as above (official pages opened and read; search used only to find URLs). Status key as in "How checked".
+
+18.1 Placement exclusion lists: a client account can hold up to 20 lists and apply them to chosen campaigns; a manager account up to 3 lists (up to 250,000 exclusions each) applied to chosen accounts. Single account-level exclusions apply to the whole account, PMax included, and since March 2024 to search partners; up to 65,000 per account. CHANGED vs "shared lists only in a manager account". `[GOOGLE:HC-9162992]` https://support.google.com/google-ads/answer/9162992 ; `[GOOGLE:HC-7331110]`
+18.2 Offline imports: every upload needs a timestamp plus GCLID, user data or GBRAID/WBRAID; GCLID is required only when the tag does not collect user data; send both when available. Recommended route: Data Manager (connectors, Google Sheets, HTTPS, SFTP), the API when no connector fits; new API integrations must use the Data Manager API. CONFIRMED. `[GOOGLE:HC-15479791]` https://support.google.com/google-ads/answer/15479791
+18.3 Customer Match: each hashed email is compared with the hashed emails and phones of Google Accounts; any email linked to a Google Account can match, not only Gmail; for gmail.com / googlemail.com dots are removed before hashing. CONFIRMED (the "Gmail only" claim is wrong). `[GOOGLE:HC-7474263]` https://support.google.com/google-ads/answer/7474263
+18.4 Combined segments: AND / OR / NOT logic; usable in ad groups and campaigns, Display and Search included (no list for Demand Gen or Video on these pages); a segment with 1,000 members or fewer does not serve and Google pauses such campaigns or ad groups automatically. PARTIAL. `[GOOGLE:HC-9066030]` https://support.google.com/google-ads/answer/9066030 ; `[GOOGLE:HC-9066029]` https://support.google.com/google-ads/answer/9066029
+18.5 Dynamic Search Ads: auto-migration moved from September 2026 to February 2027; new DSA creation restored on 15 Jun 2026 and switched off in January 2027; from February 2027 remaining DSA move to AI Max; Google advises migrating by hand and comparing AI Max with DSA in an experiment first. CHANGED. `[GOOGLE:HC-2471185]` https://support.google.com/google-ads/answer/2471185 ; `[GOOGLE:DEV-BLOG-2026-06-DSA]` https://developers.google.com/ads/blog/posts/2026/06/dynamic-search-ads-dsa-automigration
+18.6 Experiments: the report uses a 95 % confidence interval by default, adjustable; applying the trial when it wins can be chosen at setup and is on by default for some experiment types, switched off on the Report page; edits to the original campaign are not copied to the experiment (PMax has "Experiment sync", which can roll back edits in the trial arm). PARTIAL. `[GOOGLE:HC-6318747]` https://support.google.com/google-ads/answer/6318747 ; `[GOOGLE:HC-6261395]` https://support.google.com/google-ads/answer/6261395
+18.7 Conversion value rules: real-time adjustment for Target ROAS and Maximize conversion value; Search, Shopping, Display, PMax; conditions by audience, location, device, with a primary and an optional secondary condition; the rule multiplies or adds to the value already sent. Interaction with dynamic tag values: NOT FOUND. `[GOOGLE:HC-10518330]` https://support.google.com/google-ads/answer/10518330
+18.8 Customer lifecycle goals (new customer acquisition): Search, PMax, Shopping, Demand Gen (Demand Gen: New Customer Value and New Customer Only only); New Customer Value needs value strategies, New Customer Only also allows Target CPA / Maximize conversions, High Value New Customer is a beta on value strategies; detection by Google's auto-detection (540 days of activity and tracked purchases), Customer Match / GA4 / tag lists (under 1,000 may hamper the goal) or the `new_customer` tag parameter. CONFIRMED. `[GOOGLE:HC-12080169]` https://support.google.com/google-ads/answer/12080169 ; `[GOOGLE:HC-14005876]` https://support.google.com/google-ads/answer/14005876
+18.9 Attribution reports: Goals → Attribution with Conversion paths, Path metrics, Assisted conversions, Model comparison; lookback 30, 60 or 90 days; 2 years of history; assists and last-click columns but no ready ratio; offline conversions uploaded more than 7 days later are not included. PARTIAL. `[GOOGLE:HC-1722023]` https://support.google.com/google-ads/answer/1722023
+18.10 Business name and logo: Search at account level (one each) and campaign level; PMax campaign level only (1 name, up to 5 logos), at account level only automated assets; advertiser assets beat automated ones, campaign level beats account level; a disapproved campaign logo can fall back to an approved account logo. PARTIAL. `[GOOGLE:HC-12497613]` https://support.google.com/google-ads/answer/12497613 ; `[GOOGLE:HC-16049135]` https://support.google.com/google-ads/answer/16049135
+18.11 Demand Gen view-through optimisation: on by default in new Demand Gen campaigns (open beta); video assets on YouTube, Display and Discover only; offline conversions not supported; Google suggests a 1-day view-through window before turning it on. CONFIRMED. `[GOOGLE:HC-16399666]` https://support.google.com/google-ads/answer/16399666
+18.12 PMax video: up to 15 videos per asset group (one per orientation minimum); orientations 16:9, 1:1, 9:16; "Excellent" strength needs own videos in all three, ≥ 10 s. CHANGED vs "5 videos". `[GOOGLE:HC-17091269]`
+18.13 GA4 engaged sessions: longer than 10 s, or a key event, or 2+ page views; the 10-second timer is adjustable in the Google tag settings of the web stream. The allowed range is NOT FOUND. `[GOOGLE:GA4-12195621]` https://support.google.com/analytics/answer/12195621 ; `[GOOGLE:GTM-12131703]` https://support.google.com/tagmanager/answer/12131703
+18.14 Excluding all mobile apps at once: NOT FOUND; official routes are single app placements, app categories, device targeting and content suitability settings. `[GOOGLE:HC-2454012]`

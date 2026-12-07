@@ -28,10 +28,12 @@ If the owner already set a target cost per qualified lead (profile or D#), compa
 
 ## 3. Market check
 
-- **Market CPC** = for the planned keywords, average of (low + high top-of-page bid) / 2, weighted by monthly searches (Keyword Planner export for the exact market and language). The two columns are bids, roughly the 20th and 80th percentile of the past 30 days' bids for that location and network, not what clicks cost; real CPC is often below the maximum bid, so this market CPC is a conservative (high) estimate [GOOGLE:HC-3022575]. At least 5 keywords with bid data; fewer → ⏸️ ask for a new export.
-- **CPC ratio** = allowed CPC / market CPC.
+- **Market CPC** — two weighted values, not one average of the two bid columns: **CPC low** = SUMPRODUCT(monthly searches, low top-of-page bid) / SUM(monthly searches) and **CPC high** = the same with the high bid, over the planned keywords (Keyword Planner export for the exact market and language). The two columns are bids, roughly the 20th and 80th percentile of the past 30 days' bids for that location and network, not what clicks cost; real CPC is often below the maximum bid [GOOGLE:HC-3022575]. Use CPC high as the base (conservative) and CPC low as the optimistic scenario [RULE]. At least 5 keywords with bid data; fewer → ⏸️ ask for a new export.
+- **CPC ratio** = allowed CPC / market CPC (base).
 - **Clicks needed** = monthly budget / market CPC.
-- **Clicks available** = monthly searches of the planned keywords × assumed click share (default 5 %, scenarios 2 / 5 / 10 %; qualifying ad text lowers it) ⚠️. Keyword Planner's average monthly searches is a rounded exact-match figure [GOOGLE:HC-3022575] (check in the account), so for phrase-match keywords it understates reach; say so next to the number [RULE].
+- **Clicks available** = monthly searches of the planned keywords × click share, where click share = impression share you can realistically win × CTR. Scenario values ⚠️: impression share 20 / 30 / 50 % (rarely above ~90 %), Search CTR 7 % (top of page) to 12 % (first position) — e.g. 30 % × 7 % ≈ 2 %, 50 % × 10 % = 5 %; qualifying ad text lowers CTR. Budget that buys those clicks = clicks × CPC [RULE]. Keyword Planner's average monthly searches is a rounded exact-match figure [GOOGLE:HC-3022575] (check in the account), so for phrase-match keywords it understates reach; say so next to the number [RULE].
+- **Bid → clicks curve:** the Keyword Planner forecast shows how clicks and cost change with the bid [GOOGLE:HC-3022575] (check the forecast view in the account). Read three points (low, middle, high bid) and pick the one just before the plateau, where clicks stop growing while CPC keeps rising; a cap above that point buys the same clicks dearer [RULE].
+- **PMax and Demand Gen** have no Planner bid data: their CPC comes from a small fixed test spend (the platform minimum for 1–2 weeks), then the forecast is recomputed with the real CPC [RULE].
 - **Volume ratio** = clicks available / clicks needed.
 - **Demand trend:** last 12 months (5 years for slow-buying, high-ticket products) — flat, rising or falling.
 

@@ -32,6 +32,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 | `NEG_competitors` | competitor brand and product names | all except a competitor campaign; detach to start one |
 | `NEG_geo_<market>` | other countries, regions, cities, nationalities and languages that belong to other markets | each market's campaigns; edit when expanding |
 | `NEG_brand` | own company, brand and product-line names | non-brand Search campaigns |
+| `NEG_ngram_<market>` | single words and short fragments from the periodic n-gram pass (`google-search-terms.md` §3), broad match | that market's non-brand campaigns; reviewed as a set |
 
 - Names in Latin script, no health words [RULE].
 - Build lists for each language separately; never translate a list without a native check [RULE].

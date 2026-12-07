@@ -64,3 +64,10 @@ Then the clean voiceover text alone (no timecodes, no stage directions) for the 
 ## 6. Languages
 
 One script per market language, written for that market from the owner-language brief; native voiceover or a native-checked synthetic voice; local proof (service in that country, local certification) [RULE]. Same rules as [google-rsa](google-rsa.md) §8.
+
+## 7. After launch: retention and the ABCD check [RULE]
+
+- Read how far viewers watch: the video quartile columns in Google Ads (25 / 50 / 75 / 100 %) and the audience-retention graph for the ad video in YouTube Studio (column and report names: check in the account). Where most viewers leave is where the next cut changes: a drop in the first 5 s → the opening; a drop before the offer → the offer comes too late.
+- Judge video only with about 3 × the click thresholds used for text ads (`google-ads-audit`, `google-post-launch.md` §2); a few hundred views are not a verdict.
+- ABCD check for every new cut (a widely used YouTube creative checklist; as a Google framework: not verified in Google docs): **A**ttract — something happens in the first seconds; **B**rand — product and name shown and said early (§2 beat 1); **C**onnect — one objection a real buyer has (§2 beat 2); **D**irect — one offer and one call to action (§2 beats 3–4).
+- Google's own suggestions for a video (in the asset report or Ideas, when present) are read like recommendations: one at a time, never auto-applied.

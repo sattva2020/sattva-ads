@@ -40,7 +40,7 @@ Minimums to publish without a Merchant Center feed [GOOGLE:HC-17091269]:
 | Descriptions | min 2, max 5, 90 chars | 5; one states "for businesses" / price on request |
 | Images | landscape 1.91:1 and square 1:1 (min 600×314, 300×300); up to 20 | ≥ 4 landscape + ≥ 4 square, real product in a business setting |
 | Logos | square (min 128×128); up to 5 | square + landscape |
-| Video | optional | a real 10–30 s product video in the market language |
+| Video | optional; up to 15 per asset group; orientations horizontal 16:9, square 1:1, vertical 9:16; for "Excellent" ad strength your own videos in all three orientations, each ≥ 10 s | a real 10–30 s product video in the market language, cut in all three orientations |
 
 - Without a video PMax creates one automatically when possible [GOOGLE:HC-17091269]; auto-made video on YouTube is a typical cheap-traffic source — supply a real one or accept that risk explicitly [RULE].
 - Copy that filters: say who it is for and that it is professional equipment; a B2C reader should self-select out. Filtering words cost a little CTR and save a lot of junk leads [RULE].
@@ -57,6 +57,7 @@ Signals are suggestions; ads may serve outside them [GOOGLE:HC-14587068]. Use th
 4. **Predefined interests / in-market**: business-related ones only; skip broad consumer interests.
 
 - Health category: custom segments are formally allowed, but with sensitive creative or landing pages they serve only in Display and other campaigns carrying them "won't be eligible to serve" [GOOGLE:POL-16701855]. If the product may fall under Health, skip custom segments and use predefined in-market and affinity audiences only, after the policy check [RULE].
+- A CRM customer list in PMax is a signal (the system looks for people like them), not remarketing. In a trained campaign do not swap the list for a new one; append new won deals to the same list [GOOGLE:HC-14587068] [RULE].
 - Never add "all website visitors" as a signal on a site that also gets cheap traffic: it teaches the system the cheap visitor [RULE].
 - Keep PMax visitors in their own remarketing segment, separate from Search visitors, so cheap clicks do not dilute Search remarketing lists [RULE] → `google-remarketing`.
 
@@ -75,7 +76,7 @@ Signals are suggestions; ads may serve outside them [GOOGLE:HC-14587068]. Use th
 | Shared negative lists for PMax | negative keyword lists for PMax announced 2025-08-07 [GOOGLE:HC-16451273]; list limit raised to 10,000 [GOOGLE:HC-16127398] | one shared list `NEG_PMAX_<market>`; reuse, do not copy |
 | Account-level negatives | apply to Search and Shopping inventory in Search, PMax and other types; cap 1,000; no close variants [GOOGLE:HC-11396330] | universal junk only; never a word that appears in a brand, product or positive keyword |
 | Brand exclusions | Search and PMax (PMax: Search, Shopping and YouTube search inventory) [GOOGLE:HC-14505308]; lists are built from Google's brand library, so misspellings and other scripts are caught automatically; Google calls them often the better option than negatives for brand traffic [GOOGLE:HC-14587068] [GOOGLE:HC-13721847] | always exclude own brand from PMax; brand stays in the Search brand campaign. A small brand may be missing from the library: request it, and until it is accepted exclude every brand form as campaign negatives [RULE] |
-| Placement exclusions | PMax respects account-level and MCC placement exclusions; lists are created in the MCC, in a single account use Excluded placements [GOOGLE:HC-14587068] | apply the account list; review the placements report weekly and add junk sites and apps [RULE] |
+| Placement exclusions | PMax respects account-level and MCC placement exclusions [GOOGLE:HC-14587068]; account-level exclusions (Content suitability → Excluded placements) cover the whole account including PMax; a client account can also hold up to 20 placement exclusion lists applied to chosen campaigns, an MCC up to 3 lists applied to chosen accounts [GOOGLE:HC-7331110] [GOOGLE:HC-9162992] | apply the account list; review the placements report weekly and add junk sites and apps [RULE] |
 | Content suitability | for Display and video inventory: excluded content keywords and content categories [GOOGLE:HC-14587068] | exclude B2C / DIY / free-tool topics the buyer would never read [RULE] |
 | Channel priority | from 2026-10-15, gradual rollout: Google Display Network and search partners are each High or Low; budget share 0 % = no spend. YouTube, Discover, Gmail, Maps and Search are one "Google channels" group, not set separately [GOOGLE:HC-18385152] | when the setting is in the account: GDN and search partners Low, budget share 0–10 % in the first test; check in the account [RULE] |
 

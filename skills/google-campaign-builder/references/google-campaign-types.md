@@ -12,6 +12,7 @@ Google facts checked 2026-12-06 (`[GOOGLE:…]`, tag → URL in `../../google-ad
 | Demand Gen | YouTube, Discover, Gmail, Maps and Display Network [GOOGLE:HC-13695777]; min USD 5/day, for Target CPA daily budget ≥ 10 × target [GOOGLE:HC-13695777] | remarketing / awareness after Search works; sensitive categories may be restricted [GOOGLE:POL-143465] | `google-remarketing` |
 | Display | being folded into Demand Gen; new Display campaigns later only inside Demand Gen [GOOGLE:HC-17051545] | not a standalone launch type | `google-remarketing` |
 | Video | YouTube formats (skippable, non-skippable, bumper, in-feed, Shorts) [GOOGLE:HC-6340491]; Video action campaigns upgraded to Demand Gen [GOOGLE:HC-15110871] | remarketing or awareness, never the first campaign | `google-remarketing`, `google-ads-copy` |
+| Dynamic Search Ads (DSA) | ads generated from the site's pages; creation of new DSA was restored on 15 Jun 2026 and is switched off in January 2027; from February 2027 remaining DSA are migrated automatically to AI Max; Google advises migrating by hand earlier and comparing AI Max with DSA in an experiment first [GOOGLE:HC-2471185] [GOOGLE:DEV-BLOG-2026-06-DSA] | never a new launch type; an inherited DSA campaign → plan its migration with `google-pmax` (AI Max gate) before February 2027 | `google-pmax` |
 | Shopping, App | product feed / app installs [GOOGLE:HC-2567043] | not for B2B lead gen | — |
 
 Health-related products: advertiser-curated audiences (remarketing, Customer Match, lookalikes) are not allowed for ads in the "Health" sensitive category [GOOGLE:POL-16701855] — decide this before planning any audience-based type [RULE].
@@ -22,6 +23,7 @@ Health-related products: advertiser-curated audiences (remarketing, Customer Mat
 2. **Non-brand Search, precise** — one product × one market, phrase + exact keywords, Manual CPC [RULE].
 3. **Search remarketing / audiences in Observation** once lists fill [GOOGLE:HC-7365594] → `google-remarketing`.
 4. **Demand Gen / Video remarketing** when Search brings qualified leads at or below the allowed cost [RULE].
+   - **Cold audiences** (custom segments, in-market, Demand Gen prospecting) only after remarketing works and the Search plateau is near: [google-cold-audiences.md](google-cold-audiences.md) [RULE].
 5. **Performance Max or AI Max** only when: offline qualified-lead conversions flow for ≥ 4 weeks, the Search campaign is on Smart Bidding (bidding §5), and the owner accepts less control → `google-pmax` [RULE].
 
 Never start with PMax, Display or "Maximize clicks" on a new account: they spend before there is a signal to learn from [RULE].

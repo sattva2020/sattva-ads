@@ -17,7 +17,7 @@ Sitelinks + callouts + structured snippets in every Search campaign; image asset
 | Callouts | up to 10 can show, 25 characters each [GOOGLE:HC-6079510] | 6–10 concrete, checkable facts: warranty term, installation included, staff training, service country, delivery time, certification held. No calls to action, no "high quality", "individual approach" |
 | Structured snippets | at least 3 values; aim for 4+ per header; up to 2 headers on desktop, 1 on mobile [GOOGLE:HC-6280012] | 1–2 headers (e.g. Models, Types) with 4+ real values each; header names come from Google's fixed list (Models, Types, Service catalog …) [GOOGLE:HC-6280012] |
 | Images | at least 4 unique images, square and landscape [GOOGLE:HC-12073962] | real product photos only; rules in [google-image-creatives](google-image-creatives.md) §3 |
-| Business name, logo | — | optional; brand exactly as on the site |
+| Business name, logo | Search: set at account level (one name, one logo) and at campaign level; PMax: campaign level only (1 business name, up to 5 logos), at account level PMax uses only automated (dynamic) assets. Advertiser assets win over automated ones and campaign level over account level; if a campaign logo is disapproved, an approved account logo may show [GOOGLE:HC-12497613] [GOOGLE:HC-16049135] | optional; brand exactly as on the site; one product line → set once at account level; several lines with different names → campaign level, copied between campaigns |
 
 - Asset level: account level when every campaign shares the same pages; ad group level when a sitelink belongs to one product. Sitelinks: account, campaign, ad group (asset group in PMax) levels; assets within one branch can show together. Callouts and structured snippets: an asset at a lower level blocks the higher-level ones, so a callout set on an ad group switches off the account callouts for that group [GOOGLE:HC-6079510] [GOOGLE:HC-6280012].
 - Every asset is copy: same language as the ad, same policy check, no health words in sitelink text, descriptions or URLs [RULE].
@@ -52,3 +52,10 @@ Sitelinks + callouts + structured snippets in every Search campaign; image asset
 - [ ] Lead form, call, message, location, price, promotion, app: off, or the owner decision (D<n>) recorded
 - [ ] Account-level automated assets (incl. promotions and location) and generated text off; what was found in the UI recorded with date
 - [ ] Policy check passed; owner approval recorded
+
+## 6. Reading asset results [RULE]
+
+- Judge an asset (headline, image, sitelink, video) only after it has about 200–300 clicks of its own, or the ad group has about 50 clicks per asset compared (`google-ads-audit`, `google-post-launch.md` §2). Before that, replace only assets that are disapproved or plainly wrong.
+- An asset with near-zero CTR next to siblings that get clicks → replace it; keep the qualifying ones whose low CTR is the point (they filter consumers) if qualified leads hold.
+- Visual (Demand Gen, Display) CTR around 0.5 % is normal; never compare it with Search CTR.
+- Replace one or two assets per review (minor change), never the whole set at once; log each replacement with its date.

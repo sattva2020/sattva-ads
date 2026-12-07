@@ -73,6 +73,12 @@ The official MCP server cannot create campaigns, budgets or bids [GOOGLE:DEV-MCP
 - [ ] Final URLs open, in the right language, keep `gclid` (tracking gate B5).
 - [ ] Re-read every setting against `plan.md`; optional read-only MCP check [GOOGLE:DEV-MCP].
 
+**Bulk build through Google Ads Editor (optional, for many ad groups or ads)** [RULE] (Editor menus and import options: check in the current Editor; not verified in Google docs):
+- Prepare one spreadsheet from `plan.md` with Editor's column names: `Campaign`, `Ad group`, `Keyword`, `Criterion type` (match type), and for RSAs `Headline 1`…`Headline 15`, `Headline 1 position` (pins, only where the plan pins), `Description 1`…`Description 4`, `Path 1`, `Path 2`, `Final URL`.
+- A length column next to every text cell (`=LEN(cell)`) with conditional formatting over the limit: headline 30, description 90, path 15 characters (double-width scripts count double).
+- Campaign and ad group names must match character for character across all rows and the campaign already created in the account (settings are set in the UI per the list above; the sheet carries only structure, keywords and ads).
+- In Editor: download recent changes for the account first, paste through the multiple-changes import with "use match types from the column", review the preview, fix red rows, then post. New items stay paused or the campaign stays paused; re-check one ad group in the web UI against `plan.md`.
+
 Ends with: "Everything stays paused. Enable only after the owner's separate yes with the daily amount."
 
 ## 5. Control days and stop rule

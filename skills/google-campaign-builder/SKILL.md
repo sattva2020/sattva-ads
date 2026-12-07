@@ -8,7 +8,7 @@ argument-hint: "[launch|economics|type|plan|build|bidding|scale] <product, marke
 
 **Purpose.** Launch Google Ads only when the money works and the signal is clean: decide, prove the unit economics, prove tracking, then build exactly the approved plan, paused. Output: a launch plan the owner approves line by line, a unit-economics verdict, a type / bidding / geo / scaling recommendation, or a manual build checklist.
 
-**Use for:** whole launch pipeline · unit-economics (ROI) gate · campaign type choice · brand campaign · precise non-brand Search architecture and launch settings · geo and location options · budgets · bid strategy and the move to Smart Bidding · scaling a working campaign · launch plan and paused build checklist.
+**Use for:** whole launch pipeline · unit-economics (ROI) gate · campaign type choice · brand campaign · precise non-brand Search architecture and launch settings · geo and location options · budgets · bid strategy and the move to Smart Bidding · experiments · scaling a working campaign and its plateau · cold audiences after Search works · launch plan and paused build checklist (optionally through Google Ads Editor).
 **Not for:** conversion and CRM tracking design (`google-tracking-ga4`) · keyword lists, match types, negatives, search terms (`google-keywords`) · ad and asset copy, policy check (`google-ads-copy`) · Performance Max / AI Max build-out (`google-pmax`) · remarketing and Customer Match (`google-remarketing`) · audits, bad days, control-day checks (`google-ads-audit`) · Meta (`meta-campaign-builder`). Entry for a new user: `google-start` (routing and the step-by-step launch).
 
 ## Inputs to ask for
@@ -48,6 +48,8 @@ Read the client profile first (`~/.claude/sattva-ads/profile.md`: `## Business`,
 
 **E. Scale a working campaign** — same file §6; each new market or language = new pass through workflow A.
 
+**G. Cold audiences** (custom segments, Observation tests on Search, Demand Gen prospecting, combined segments) — [google-cold-audiences](references/google-cold-audiences.md); only after Search and remarketing work.
+
 ## Output format
 
 Render as Markdown (no code blocks around tables).
@@ -85,4 +87,5 @@ The official Google Ads MCP server can read campaigns, settings and metrics via 
 - `references/google-geo-bidding-scaling.md` — priority-geo selection, location and language options, budgets, bid strategies, Smart Bidding ladder and thresholds, Search experiment, scaling
 - `references/google-landing-check.md` — pre-spend landing-page check: buyer walk-through, checklist, 5–7 fixes, verdict
 - `references/google-launch-plan-template.md` — launch plan skeleton
+- `references/google-cold-audiences.md` — cold audiences after Search works: custom segments, Observation tests, one segment per ad group, exclusion template, combined segments, Demand Gen prospecting structure and devices
 - `examples/launch-plan-example.md` — illustrative filled plan for a fictional advertiser

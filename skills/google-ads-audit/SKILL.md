@@ -35,7 +35,7 @@ Read the client profile first (`~/.claude/sattva-ads/profile.md`: `## Business`,
 **C. Bad day (results dropped)** — [google-diagnosis](references/google-diagnosis.md) §1
 Windows, not days → delivery → policy → tracking → CRM → change history → outside causes → only then one bid, budget, keyword or copy change. Verdict: noise / tracking / delivery-policy / real drop.
 
-**D. Troubleshoot by symptom** — Search §2 (no impressions, no clicks, no leads, no sales, worked then stopped, overspend, losing to PMax) · suspension §3 · Display / Demand Gen / Gmail §4.
+**D. Troubleshoot by symptom** — Search §2 (no impressions, no clicks, no leads, no sales, worked then stopped, overspend, low impression share, target too tight, bot traffic, losing to PMax) · suspension §3 · Display / Demand Gen / Gmail §4 · does a channel help (attribution reports) §5.
 
 **E. Control days after launch** — [google-post-launch](references/google-post-launch.md)
 Days 1–3, 5, 7, 14, 30: what to look at, what may be fixed, what not to change — §2; stop rule — §2; change rules (one variable, ≤ 20% steps) — §3; rhythm after day 30 — §4.
@@ -74,7 +74,7 @@ The official Google Ads MCP server reads accounts, campaigns, search terms, conv
 - `references/google-source-map.md` — tag kinds, every Google tag → URL, which google-* skill covers which topic (shared by all google-* skills)
 - `references/google-audit-checks.md` — scope and data, checks A–H with severity, score and evidence coverage, finding format
 - `references/google-account-hygiene.md` — recommendations and scores with Google's definitions, leaky settings, content suitability, access and billing, pre-launch checklist
-- `references/google-diagnosis.md` — bad-day protocol, Search troubleshooting by symptom, suspension, Display / Demand Gen / Gmail troubleshooting
-- `references/google-post-launch.md` — control days 1–3 / 5 / 7 / 14 / 30, stop rule, change rules, maintenance rhythm
+- `references/google-diagnosis.md` — bad-day protocol, Search troubleshooting by symptom (incl. impression share, tight targets, bot traffic), suspension, Display / Demand Gen / Gmail troubleshooting, attribution reports and assisted conversions
+- `references/google-post-launch.md` — control days 1–3 / 5 / 7 / 14 / 30, data thresholds, stop and economic stop rules, major vs minor changes, change log with results, maintenance rhythm, automated rules
 - `references/google-live-data.md` — official MCP server facts, read-only safety, audit queries, manual export checklist
 - `examples/audit-report.md` — illustrative audit for a fictional advertiser

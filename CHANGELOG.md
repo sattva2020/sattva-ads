@@ -2,7 +2,28 @@
 
 All notable changes to this plugin. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [0.6.3] — 2026-12-07
+## [0.7.0] — 2026-12-07
+
+### Added
+- google-campaign-builder: new `google-cold-audiences.md` — when cold audiences come in, Health gate, custom segments, Observation tests on Search, one segment per ad group, exclusion template, optimized targeting off, Lookalike as a signal, combined segments, Demand Gen prospecting structure by placement and device, view-through optimisation, reading the test.
+- google-ads-audit (post-launch): data before verdicts, economic stops, major vs minor changes with a change log (expected effect, re-check date, result), review rhythm by volume, automated rules (spend guard, minimum data, lookback).
+- google-ads-audit (diagnosis): low impression share, bid-strategy status, bot or junk traffic; attribution reports (conversion paths, assists, model comparison).
+- google-campaign-builder: experiments (95 % confidence, auto-apply off, no sync to the trial arm), portfolio strategies and shared budgets, plateau signal; market CPC low/high weighted by search volume, click-share estimate, bid→clicks curve; bulk build through Google Ads Editor (not verified in Google docs).
+- google-keywords: auction insights in the competitor scan; Keyword Planner run and export checks; n-gram analysis of the Planner export and search terms with a `NEG_ngram_<market>` list.
+- google-tracking-ga4: time-lag window, fractional conversions, stage values not summed, conversion value rules, new customer acquisition goal; engaged-session timer in GA4.
+- google-ads-copy: business name and logo levels, reading asset results, video retention and ABCD, rights to footage.
+- google-remarketing: Customer Match matches any Google Account email; desktop / mobile split for In-Stream; device and view-through rows for visual remarketing.
+- 18 new source tags; `docs/research/google-docs-check.md` §18 and the tag table now hold 209 tags (was 191).
+
+### Changed
+- Placement exclusion lists: a client account can hold up to 20 lists, a manager account up to 3 (account-level single exclusions up to 65,000), in account hygiene, PMax build and diagnosis.
+- PMax: up to 15 videos per asset group in three orientations; CRM lists treated as audience signals.
+- Dynamic Search Ads: auto-migration to AI Max moved to February 2027; new DSA creation available until January 2027.
+- Offline imports: Data Manager as the first route.
+
+### Fixed
+- Market CPC in unit economics no longer averages the Planner bid columns (now consistent with keyword research).
+ — 2026-12-07
 
 ### Fixed
 - google-start: plan approval only on the exact words "approve plan"; activation only on a yes that names the daily amount, followed by the activation row and the control-day dates in `launch-log.md`.

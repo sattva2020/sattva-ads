@@ -5,7 +5,7 @@
 **Claude Code plugin for running paid ads on Meta and Google Ads for B2B equipment sellers** — from the first question to a paused campaign in the ad account, with evidence for every number.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.1-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.7.0-informational.svg)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](https://code.claude.com/docs/en/plugins)
 
 ## Quick start
@@ -46,7 +46,7 @@ or just ask: *"launch ads for <product> in Poland"*, *"audit our Meta ad account
 | meta-tracking | `/sattva-ads:meta-tracking` | Pixel, Conversions API, dedup, EMQ, data source categories and health-data restrictions — per site |
 | meta-creative | `/sattva-ads:meta-creative` | Briefs and ad copy, formats and safe zones, multi-language ads, health-policy copy review |
 | google-start | `/sattva-ads:google-start` | Google entry point: classifies the request and runs a Google Ads launch step by step (steps 0–13) with gates and approval |
-| google-campaign-builder | `/sattva-ads:google-campaign-builder` | Google Ads launch pipeline with gates: unit-economics verdict, campaign type choice (Search, brand, PMax, Demand Gen, Video, AI Max), precise-launch structure, geo, budgets, bid-strategy ladder, scaling, launch plan — built **paused** |
+| google-campaign-builder | `/sattva-ads:google-campaign-builder` | Google Ads launch pipeline with gates: unit-economics verdict, campaign type choice (Search, brand, PMax, Demand Gen, Video, AI Max), precise-launch structure, geo, budgets, bid-strategy ladder, experiments, scaling, cold audiences (custom segments, Observation tests, Demand Gen prospecting), launch plan — built **paused** |
 | google-keywords | `/sattva-ads:google-keywords` | Keyword research, match types, ad group structure, negative-keyword protocol, search-terms review, multi-language keywords, AI Overviews impact |
 | google-pmax | `/sattva-ads:google-pmax` | Performance Max and AI Max for B2B leads: go / not-yet gate, asset groups, signals, negatives and brand exclusions, reports, lead-quality traps |
 | google-tracking-ga4 | `/sattva-ads:google-tracking-ga4` | Primary conversion from CRM-qualified leads, Google tag + GTM, enhanced conversions, offline import (GCLID / GBRAID / WBRAID), consent mode, GA4 link, key events, UTM; tracking gate |
@@ -58,7 +58,7 @@ Launch flow: `meta-start` → `meta-grill` → brief → `meta-tracking` → cre
 
 Google launch flow: `google-start` → `google-campaign-builder` (decisions, economics gate) → `google-tracking-ga4` (tracking gate) → `google-keywords` → plan → `google-ads-copy` → approval → paused build → control days (`google-ads-audit`); `google-pmax` and `google-remarketing` only after their gates pass.
 
-Rules are based on Meta's and Google's official documentation and our own practice. Platform facts carry a source tag that links to the official page: `[META:…]` — Meta documentation; `[GOOGLE:…]` — Google Ads, GA4 and GTM help (checked 2026-12-06, [`docs/research/google-docs-check.md`](docs/research/google-docs-check.md)); `[RULE]` — the plugin's own heuristics. Google tags and URLs: [`google-source-map.md`](skills/google-ads-audit/references/google-source-map.md).
+Rules are based on Meta's and Google's official documentation and our own practice. Platform facts carry a source tag that links to the official page: `[META:…]` — Meta documentation; `[GOOGLE:…]` — Google Ads, GA4 and GTM help (checked 2026-12-06/07, [`docs/research/google-docs-check.md`](docs/research/google-docs-check.md)); `[RULE]` — the plugin's own heuristics. Google tags and URLs: [`google-source-map.md`](skills/google-ads-audit/references/google-source-map.md).
 
 ## Connecting the Meta Ads MCP (optional)
 
