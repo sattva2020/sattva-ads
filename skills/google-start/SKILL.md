@@ -40,7 +40,7 @@ Ask once via AskUserQuestion: `Route: <route> — <one-line reason>` (recommende
 
 | # | Step | Uses | Artifact · gate |
 |---|---|---|---|
-| 0 | **Work folder** `<work folder>/<YYYY-MM-DD>-<product>-<market>-google/` (default `./ads/`). Exists → resume from its files and `launch-log.md` | — | folder |
+| 0 | **Work folder** `<work folder>/<YYYY-MM-DD>-<product>-<market>-google/` (default `./ads/`), names by §2a. Look for an existing launch first (§2a); create the folder right after the route is confirmed | — | folder |
 | 1 | **Decision interview** in rounds — §3 | pipeline §2 (question list) | confirmed D# list → head of `plan.md` |
 | 2 | **Unit economics**: profit per sale → allowed cost per sale → per lead → allowed CPC; traffic-light verdict | google-campaign-builder workflow B | verdict in `plan.md` · 🔴 = stop |
 | 3 | **Tracking gate**: primary conversion = qualified lead, import path | google-tracking-ga4 workflow C | gate report · 🔴 = no spend |
@@ -50,14 +50,21 @@ Ask once via AskUserQuestion: `Route: <route> — <one-line reason>` (recommende
 | 7 | **Geo, budget, bidding** — budget written by the approver, never proposed by the skill [RULE] | [google-geo-bidding-scaling](../google-campaign-builder/references/google-geo-bidding-scaling.md) | rows in `plan.md` |
 | 8 | **Launch plan**, every row with its source | [google-launch-plan-template](../google-campaign-builder/references/google-launch-plan-template.md) | `plan.md` |
 | 9 | **Copy and assets** in the market language + policy check | google-ads-copy | copy rows in `plan.md` |
-| 10 | **Approval gate**: the approver writes **"approve plan"** | pipeline §3 | date in `plan.md` |
+| 10 | **Approval gate**: the approver writes the exact words **"approve plan"**. "OK", "looks good", "build it" or any other wording is not approval: ask again for the exact words; nothing after step 10 runs | pipeline §3 | date in `plan.md` |
 | 11 | **Paused build**: manual checklist (the official MCP cannot create campaigns [GOOGLE:DEV-MCP]); every campaign name into `launch-log.md` at once | pipeline §4 | ticked checklist in `launch-log.md` |
-| 12 | **Activation**: a separate yes that **names the daily amount** | — | `launch-log.md` |
+| 12 | **Activation**: a separate yes that **names the daily amount**. A yes without the amount → ask for the amount; nothing is enabled. After the yes, in the same answer: the activation row in `launch-log.md`, then the control-day dates (day 1, day 7, day 14–30, monthly) as calendar dates both in the chat and in `launch-log.md` | — | `launch-log.md` |
 | 13 | **Control days** 1 / 7 / 14–30 / monthly; stop rule is a proposal, never automatic | google-ads-audit, pipeline §5 | dates + results in `launch-log.md` |
 
 `google-pmax` and `google-remarketing` join only after their own gates pass, as a later pass through this pipeline [RULE].
 
-**Gates.** A 🔴 or ⏸️ step halts the pipeline there: say what is missing and who supplies it. Later steps that do not depend on it may be prepared, but nothing is built. Running `/sattva-ads:google-start launch …` again on an existing folder resumes at the first step that is not ✅.
+### 2a. Work folder: names, finding, resuming
+
+- **Names:** `<product>` and `<market>` are slugs — lowercase Latin letters, digits and hyphens. `<market>` is the country name in English (`poland`, `germany`), never an ISO code or a local name; countries sharing a language are joined with hyphens (`germany-austria`). The same product and market always give the same slug.
+- **Find before creating:** search for files, not folders (a file pattern does not match a folder): `<work folder>/*-<product>-<market>-google/launch-log.md` and `…/plan.md`, then `<work folder>/*-<product>-*-google/plan.md` for an older market spelling. A hit on the exact product and market → resume it without asking (below). A hit only through the older-spelling pattern, or several hits → show them and ask which one to resume or whether to start a new folder. Never create a second folder next to a hit without the owner's answer.
+- **Resume:** read `plan.md` and `launch-log.md`, show the status table, continue at the first step that is not ✅; the interview is not restarted.
+- **Never overwrite:** an existing `plan.md` is read and edited in place; `launch-log.md` is append-only. A new file never replaces an existing one of the same name.
+
+**Gates.** A 🔴 or ⏸️ step halts the pipeline there: say what is missing and who supplies it. Later steps that do not depend on it may be prepared, but nothing is built. Running `/sattva-ads:google-start launch …` again for the same product and market resumes that folder at the first step that is not ✅; other hits follow §2a.
 
 ## 3. Decision interview (step 1) — in rounds, until nothing is open
 
@@ -65,14 +72,23 @@ Ask once via AskUserQuestion: `Route: <route> — <one-line reason>` (recommende
 
 **Areas** — the eleven blocks of pipeline §2: goal, product × market, buyer, offer, economics, budget, account, brand, geography, compliance, done. Each closes with a `D<n>` or `n/a (owner)`.
 
-**Rounds of up to ~8 questions**, only on decisions whose prerequisites are closed. Plain Markdown, one blank line between questions:
+**Rounds of at most 8 questions** — a hard limit; more open decisions wait for the next round. Ask only on decisions whose prerequisites are closed. Plain Markdown, one blank line between questions:
 
 > **Q1 · <decision>** — <question; options a) / b)>
 > ➡️ Recommended: **<answer>** — <why, with tag or fact>
 
-Use AskUserQuestion only for a round of ≤ 4 questions with discrete options. Never ask an answered decision again; an answer that contradicts a closed decision → re-ask that one first. **Never widen the scope:** no product, market, campaign type, network or budget the owner did not name; bigger ideas go under `Out of scope — later?`. Edge-case pass before closing: leads outside working hours or in a language nobody speaks; a form that breaks; overspend (one day may reach 2 × the daily budget [GOOGLE:HC-1704443]); a disapproved ad; leads not reaching the CRM.
+**Every question carries its own `➡️ Recommended:` line — no exceptions**, in every round; no clear pick → recommend the safer option and say why. A question without that line is not sent.
 
-**Close:** coverage table (areas → D#), then the decision table `D# | Decision | Answer`, `Open:` and `Facts used:` with sources. Ask for **explicit confirmation** of the whole list; nothing acts on unconfirmed decisions. A choice that should outlive this launch → `Proposed for the profile:` as ready lines `- D<n> | <decision> | <YYYY-MM-DD>`; the owner saves them, this skill never writes the profile.
+Use AskUserQuestion only for a round of ≤ 4 questions with discrete options. Never ask an answered decision again; an answer that contradicts a closed decision → re-ask that one first. **Never widen the scope:** no product, market, campaign type, network or budget the owner did not name; bigger ideas go under the heading `Out of scope — later?`, word for word. This holds when the owner asks for it too ("add Germany and Performance Max as well"): another market is its own launch, PMax / remarketing a later pass — they are listed under that heading in the chat and in `plan.md`, never written as a `D<n>` of this launch. **Never compute, estimate or show a budget amount, a minimum or a range** — the approver writes the budget. Edge-case pass before closing: leads outside working hours or in a language nobody speaks; a form that breaks; overspend (one day may reach 2 × the daily budget [GOOGLE:HC-1704443]); a disapproved ad; leads not reaching the CRM.
+
+**Close only when nothing is open:** each of the 11 areas has a `D<n>` the owner answered or an `n/a (owner)` the owner said. An area not yet discussed, a ❌ in the coverage table, or a default the owner did not state ("you did not object") → another round on just those areas, not the close.
+
+**Close — three blocks in the chat, all required, in this order, before asking for confirmation:**
+1. coverage table: each of the 11 areas → its D# or `n/a (owner)`;
+2. the decision table `D# | Decision | Answer`;
+3. `Open:` and `Facts used:` with their sources.
+
+Then ask for **explicit confirmation** of the whole list. Nothing acts on unconfirmed decisions, and the D-list is written into `plan.md` only after the owner's yes; a list shown only in a file does not count. A choice that should outlive this launch → `Proposed for the profile:` as ready lines `- D<n> | <decision> | <YYYY-MM-DD>`; the owner saves them, this skill never writes the profile.
 
 ## 4. Status table (show at every stop)
 
@@ -104,6 +120,10 @@ Next: unit-economics gate
 
 - Never invent prices, rates, CPCs, volumes, IDs, URLs or claims; unknown → `{placeholder}` + ⏸️ with the question.
 - Facts are looked up; decisions belong to the approver.
+- Every interview question has its `➡️ Recommended:` line; the interview closes only when all 11 areas have an owner's `D<n>` or `n/a (owner)`.
+- Only the exact words "approve plan" approve the plan; only a yes that names the daily amount enables spend. Any other wording → ask again.
+- Never compute, propose or show a budget amount, minimum or range [RULE].
+- Never overwrite an existing `plan.md` or `launch-log.md`; `launch-log.md` is append-only [RULE].
 - Nothing is published before "approve plan"; everything stays paused or unpublished; activation and every budget, bid, geo or keyword change need their own explicit yes [RULE].
 - Never delete campaigns, ads, keywords, audiences or conversions; pause instead [RULE].
 - Never store raw CRM exports in the work folder [RULE].

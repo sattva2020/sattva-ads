@@ -2,6 +2,17 @@
 
 All notable changes to this plugin. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.6.3] — 2026-12-07
+
+### Fixed
+- google-start: plan approval only on the exact words "approve plan"; activation only on a yes that names the daily amount, followed by the activation row and the control-day dates in `launch-log.md`.
+- google-start: work-folder names (product and market slugs, market = country name in English); find an existing launch by file before creating one; resume an exact match without asking, ask on an older market spelling or several hits; never overwrite `plan.md`, `launch-log.md` is append-only.
+- google-start decision interview: at most 8 questions a round, each with its own `➡️ Recommended:` line; closes only when every one of the 11 areas has an owner's `D<n>` or `n/a (owner)`; three required blocks in the chat before confirmation, the D-list goes into `plan.md` only after the yes; no budget amount, minimum or range; markets and campaign types the owner did not plan for this launch go under `Out of scope — later?`, even when the owner asks for them.
+
+### Known limitations
+- The menu (AskUserQuestion, `Stop here`) and the plugin's appearance in the command list are not tested automatically; they need a manual check in an interactive session.
+- Headless QA after this release: every re-run case passed (3 of 3 runs each). Cases outside the last fix round were run on the previous text of `google-start` (same release, before the round-size, out-of-scope and control-day fixes).
+
 ## [0.6.2] — 2026-12-06
 
 ### Fixed
